@@ -59,7 +59,7 @@ img {
   --info-foreground: var(--accent-mid-blue-foreground);
 
   /* shadcn/ui standard tokens */
-  --background: oklch(0.9455 0.0378 86.8911);
+  --background: oklch(1 0 0);
   --foreground: oklch(0.4380 0.0343 227.9307);
   --card: oklch(1.0000 0 0);
   --card-foreground: oklch(0.4380 0.0343 227.9307);
