@@ -53,14 +53,14 @@ export function GetStartedButton({
     <>
       <Button
         variant="accent"
-        className={`group relative overflow-hidden btn-hover-lift shadow-md shadow-accent-deep-navy/20 hover:shadow-lg hover:shadow-accent-deep-navy/30 ${className}`}
+        className={`group relative overflow-hidden btn-hover-lift rounded-full font-semibold h-auto ${isSmall ? 'px-6 py-2.5' : 'px-8 py-3.5 text-base'} bg-accent-golden text-accent-golden-foreground hover:bg-accent-golden hover:brightness-[0.94] ${className}`}
         size={size}
         onClick={handleClick}
       >
         <span className={`transition-opacity duration-500 group-hover:opacity-0 ${isSmall ? 'mr-6' : 'mr-8'}`}>
           {children}
         </span>
-        <i className={`absolute right-1 top-1 bottom-1 rounded-sm z-10 grid place-items-center transition-all duration-500 bg-accent-deep-navy-foreground/10 group-hover:w-[calc(100%-0.5rem)] group-active:scale-95 text-accent-deep-navy-foreground ${isSmall ? 'w-1/5' : 'w-1/4'}`}>
+        <i className={`absolute right-1 top-1 bottom-1 rounded-full z-10 grid place-items-center transition-all duration-500 bg-accent-golden-foreground/10 group-hover:w-[calc(100%-0.5rem)] group-active:scale-95 text-accent-golden-foreground ${isSmall ? 'w-1/5' : 'w-1/4'}`}>
           <ChevronRight size={isSmall ? 14 : 16} strokeWidth={2} aria-hidden="true" />
         </i>
       </Button>

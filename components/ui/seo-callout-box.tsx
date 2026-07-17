@@ -12,7 +12,7 @@ interface SEOCalloutBoxProps {
 export function SEOCalloutBox({ title, description, href, className }: SEOCalloutBoxProps) {
   return (
     <div className={cn(
-      "my-8 p-6 bg-muted/50 border-l-4 border-l-primary rounded-r-lg",
+      "my-8 p-6 md:p-8 bg-tertiary text-tertiary-foreground rounded-panel",
       className
     )}>
       <p className="text-sm font-semibold text-primary mb-2">Related insight</p>

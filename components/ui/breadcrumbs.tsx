@@ -61,6 +61,7 @@ export function generateBreadcrumbs(pathname: string): BreadcrumbItem[] {
     'fractional-marketing-services': 'Fractional Marketing Services',
     'what-is-fractional-cmo': 'What is a Fractional CMO?',
     'benefits-of-fractional-cmo': 'Benefits of Fractional CMO',
+    'sprint-vs-fractional-cmo': 'Sprint vs. Fractional CMO',
   }
 
   const breadcrumbs: BreadcrumbItem[] = []

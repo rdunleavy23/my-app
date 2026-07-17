@@ -110,7 +110,7 @@ export default function StyleguidePage() {
           <CardTitle className="text-base">Surface & Elevation</CardTitle>
         </CardHeader>
         <CardContent className="grid gap-4 md:grid-cols-3">
-          <div className="rounded-lg border bg-card p-4 shadow-sm">
+          <div className="rounded-card border border-primary/10 bg-card p-4 shadow-card">
             <div className="text-sm text-muted-foreground">bg-card + border</div>
             <div className="mt-2 text-foreground">Card content sample</div>
           </div>

@@ -1,6 +1,5 @@
 import Link from "next/link"
 import { ArrowRight, BookOpen, Users, DollarSign, Clock, Target, CheckCircle } from "lucide-react"
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { cn } from "@/lib/utils"
 import fs from 'fs'
 import path from 'path'
@@ -327,32 +326,28 @@ export default function RelatedContent({
 
       <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
         {displayLinks.map((link, index) => (
-          <Card key={index} className="group hover:shadow-md transition-all duration-200 hover:-translate-y-0.5">
-            <CardHeader className="pb-3">
-              <div className="flex items-start gap-3">
-                <div className="flex-shrink-0 p-2 rounded-lg bg-primary/10 text-primary group-hover:bg-primary group-hover:text-primary-foreground transition-colors">
-                  {link.icon}
-                </div>
-                <div className="flex-1 min-w-0">
-                  <CardTitle className="text-base leading-tight group-hover:text-primary transition-colors">
-                    {link.title}
-                  </CardTitle>
-                </div>
+          <div key={index} className="group rounded-panel bg-tertiary text-tertiary-foreground p-6">
+            <div className="flex items-start gap-3 mb-3">
+              <div className="flex-shrink-0 p-2 rounded-full bg-primary/10 text-primary group-hover:bg-primary group-hover:text-primary-foreground transition-colors">
+                {link.icon}
               </div>
-            </CardHeader>
-            <CardContent className="pt-0">
-              <p className="text-sm text-muted-foreground leading-relaxed">
-                {link.description}
-              </p>
-              <Link
-                href={link.href}
-                className="inline-flex items-center gap-1 text-sm font-medium text-primary hover:text-primary/80 transition-colors mt-3 group-hover:gap-2"
-              >
-                Read more
-                <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
-              </Link>
-            </CardContent>
-          </Card>
+              <div className="flex-1 min-w-0">
+                <h4 className="text-base font-semibold leading-tight group-hover:text-primary transition-colors">
+                  {link.title}
+                </h4>
+              </div>
+            </div>
+            <p className="text-sm text-muted-foreground leading-relaxed">
+              {link.description}
+            </p>
+            <Link
+              href={link.href}
+              className="inline-flex items-center gap-1 text-sm font-medium text-primary hover:text-primary/80 transition-colors mt-3 group-hover:gap-2"
+            >
+              Read more
+              <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+            </Link>
+          </div>
         ))}
       </div>
     </div>

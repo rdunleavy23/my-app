@@ -1,16 +1,14 @@
 // app/about/page.tsx
 import type { Metadata } from "next"
-import Link from "next/link"
 import Image from "next/image"
-import { Card, CardHeader, CardContent, CardTitle } from "@/components/ui/card"
-import { Avatar, AvatarImage, AvatarFallback } from "@/components/ui/avatar"
-import { Button } from "@/components/ui/button"
-import { GetStartedButton } from "@/components/ui/get-started-button"
-import { Badge } from "@/components/ui/badge"
-import { Separator } from "@/components/ui/separator"
-import { ArrowRight, Users, Target, Zap } from "lucide-react"
+import { Users, Target, Zap } from "lucide-react"
 import Breadcrumbs from "@/components/ui/breadcrumbs"
 import { ErrorBoundary } from "@/components/error-boundary"
+import { SectionHeader } from "@/components/marketing/SectionHeader"
+import { MarketingSection } from "@/components/marketing/MarketingSection"
+import { PageHero } from "@/components/marketing/PageHero"
+import { Panel } from "@/components/marketing/Panel"
+import { CtaBand } from "@/components/marketing/CtaBand"
 import { createPersonSchema, createOrganizationSchema, createBreadcrumbListSchema } from "@/lib/schemas"
 
 export const metadata: Metadata = {
@@ -167,151 +165,107 @@ export default function AboutPage() {
       />
       <div className="min-h-screen bg-background">
       {/* Hero Section */}
-      <section className="container mx-auto px-4 py-16 sm:py-20 bg-tertiary rounded-3xl">
-        <div className="max-w-4xl mx-auto">
-          <Breadcrumbs items={[{ label: 'About' }]} />
-          
-          <div className="text-center space-y-6">
-            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-foreground tracking-tight leading-tight">
-              Meet the Team
-            </h1>
-            
-            <div className="w-20 h-px bg-primary mx-auto" />
-            
-            <p className="text-base sm:text-lg text-foreground max-w-3xl mx-auto leading-relaxed font-medium">
-              We're two senior partners who embed in your business and treat it like our own. We commit our full attention to one thing: understanding your company deeply enough to build the strategy that fits your reality and earns your trust.
-            </p>
-          </div>
-        </div>
-      </section>
-
-      <Separator />
+      <PageHero
+        top={<Breadcrumbs items={[{ label: 'About' }]} className="mb-0" />}
+        eyebrow="The team"
+        title="Meet the Team"
+        subhead={
+          <>We&rsquo;re two senior partners who embed in your business and treat it like our own. We commit our full attention to one thing: understanding your company deeply enough to build the strategy that fits your reality and earns your trust.</>
+        }
+      />
 
       {/* Team Section */}
-      <section className="container mx-auto px-4 py-16 sm:py-20">
-        <div className="max-w-6xl mx-auto">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12">
+      <MarketingSection variant="base">
+        <div className="mx-auto max-w-page px-6 lg:px-8">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-8">
             {team.map((member, index) => (
-              <Card key={member.name} className="group card-hover-lift border-border/50">
-                <CardHeader className="text-center space-y-6 pb-6">
-                  <div className="relative">
-                    <div className="relative size-32 md:size-36 mx-auto bg-tertiary rounded-full p-1">
-                      <Image
-                        src={member.photo}
-                        alt={`${member.name}, ${member.role} at Pattern Growth`}
-                        width={144}
-                        height={144}
-                        className="rounded-full object-cover ring-2 ring-primary/30 group-hover:ring-primary/50 transition-all duration-300"
-                        unoptimized
-                        priority={index === 0}
-                      />
-                    </div>
-                  </div>
-                  
-                  <div className="space-y-2">
-                    <CardTitle className="text-2xl text-foreground">
-                      {member.name}
-                    </CardTitle>
-                    <p className="text-sm uppercase tracking-wider text-muted-foreground font-medium">
-                      {member.role}
-                    </p>
-                  </div>
-                </CardHeader>
-                
-                <CardContent>
-                  <p className="text-base leading-relaxed text-foreground text-center">
-                    {member.bio}
-                  </p>
-                </CardContent>
-              </Card>
+              <Panel key={member.name} tone="warm" className="text-center">
+                <div className="size-32 md:size-36 mx-auto mb-6">
+                  <Image
+                    src={member.photo}
+                    alt={`${member.name}, ${member.role} at Pattern Growth`}
+                    width={144}
+                    height={144}
+                    className="rounded-full object-cover"
+                    unoptimized
+                    priority={index === 0}
+                  />
+                </div>
+
+                <h2 className="text-title font-semibold text-foreground mb-1">
+                  {member.name}
+                </h2>
+                <p className="eyebrow mb-6">
+                  {member.role}
+                </p>
+
+                <p className="text-base leading-relaxed text-foreground">
+                  {member.bio}
+                </p>
+              </Panel>
             ))}
           </div>
         </div>
-      </section>
-
-      <Separator />
+      </MarketingSection>
 
       {/* Values Section */}
-      <section className="container mx-auto px-4 py-16 sm:py-20 bg-primary/5 rounded-3xl">
-        <div className="max-w-5xl mx-auto">
-          <div className="text-center space-y-4 mb-12">
-            <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-foreground">
-              Our Approach
-            </h2>
-            <p className="text-base sm:text-lg text-muted-foreground max-w-2xl mx-auto">
-              What makes us different
-            </p>
-          </div>
-          
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8">
-            {values.map((value, index) => (
-              <Card key={value.title} className="text-center card-hover-lift border-border/50">
-                <CardHeader className="space-y-4">
-                  <div className="w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center mx-auto">
-                    <value.icon className="h-6 w-6 text-primary" aria-hidden="true" />
-                  </div>
-                  <CardTitle className="text-xl font-semibold">
-                    {value.title}
-                  </CardTitle>
-                </CardHeader>
-                <CardContent>
-                  <p className="text-sm text-foreground leading-relaxed">
-                    {value.description}
-                  </p>
-                </CardContent>
-              </Card>
+      <MarketingSection variant="warm">
+        <div className="mx-auto max-w-page px-6 lg:px-8">
+          <SectionHeader
+            align="center"
+            eyebrow="Values"
+            title="Our Approach"
+            subhead="What makes us different"
+          />
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-10 md:gap-8 text-center">
+            {values.map((value) => (
+              <div key={value.title}>
+                <div className="w-12 h-12 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-5">
+                  <value.icon className="h-6 w-6 text-primary" aria-hidden="true" />
+                </div>
+                <h3 className="text-title font-semibold text-foreground mb-3">
+                  {value.title}
+                </h3>
+                <p className="text-base text-muted-foreground leading-relaxed max-w-[38ch] mx-auto">
+                  {value.description}
+                </p>
+              </div>
             ))}
           </div>
         </div>
-      </section>
-
-      <Separator />
+      </MarketingSection>
 
       {/* Story Section */}
-      <section className="container mx-auto px-4 py-16 sm:py-20">
-        <div className="max-w-4xl mx-auto">
-          <Card className="bg-secondary text-secondary-foreground border-0">
-            <CardContent className="p-8 md:p-12 text-center space-y-6">
-              <div className="w-16 h-px bg-primary mx-auto" />
-              
-              <h2 className="text-3xl font-bold text-foreground">
-                Why We Built Pattern Growth
-              </h2>
-              
-              <div className="space-y-4 text-secondary-foreground leading-relaxed">
-                <p className="text-base sm:text-lg">
-                  We built Pattern Growth for leaders who want a trusted partner—someone senior who learns the business deeply and treats it like their own.
-                </p>
-                <p className="text-base sm:text-lg">
-                  We saw too many growth-stage companies handed junior teams and pre-packaged playbooks, when what they needed was real strategic partnership and senior judgment they could rely on.
-                </p>
-                <p className="text-base sm:text-lg">
-                  The name comes from what we kept seeing: the companies that win at growth marketing aren't doing wildly different things industry to industry. They're running the same patterns—just adapted to their context. Once you see it, you can't unsee it.
-                </p>
-              </div>
-            </CardContent>
-          </Card>
-        </div>
-      </section>
+      <MarketingSection variant="base">
+        <div className="mx-auto max-w-4xl px-6 lg:px-8">
+          <Panel tone="navy" className="text-center space-y-6 md:p-16">
+            <p className="eyebrow text-accent-deep-navy-foreground/70">Our story</p>
+            <h2 className="text-display-2 text-accent-deep-navy-foreground">
+              Why We Built Pattern Growth
+            </h2>
 
-      <Separator />
+            <div className="space-y-4 text-accent-deep-navy-foreground/90 leading-relaxed max-w-[65ch] mx-auto">
+              <p className="text-base sm:text-lg">
+                We built Pattern Growth for leaders who want a trusted partner—someone senior who learns the business deeply and treats it like their own.
+              </p>
+              <p className="text-base sm:text-lg">
+                We saw too many growth-stage companies handed junior teams and pre-packaged playbooks, when what they needed was real strategic partnership and senior judgment they could rely on.
+              </p>
+              <p className="text-base sm:text-lg">
+                The name comes from what we kept seeing: the companies that win at growth marketing aren't doing wildly different things industry to industry. They're running the same patterns—just adapted to their context. Once you see it, you can't unsee it.
+              </p>
+            </div>
+          </Panel>
+        </div>
+      </MarketingSection>
 
       {/* CTA Section */}
-      <section className="container mx-auto px-4 py-16 sm:py-20">
-        <div className="max-w-3xl mx-auto text-center space-y-8 bg-primary text-primary-foreground rounded-3xl px-8 py-12">
-          <div className="space-y-4">
-            <h2 className="text-3xl font-bold text-primary-foreground">
-              Ready to Get Started?
-            </h2>
-            <p className="text-base sm:text-lg text-primary-foreground/80 leading-relaxed">
-              Let's talk about whether an 8-week sprint makes sense for you.
-            </p>
-          </div>
-          
-          <GetStartedButton className="btn-hover-lift bg-accent-golden text-accent-golden-foreground hover:bg-accent-golden/90 font-semibold" />
-          
-        </div>
-      </section>
+      <CtaBand
+        title="Ready to Get Started?"
+        body="Let's talk about whether an 8-week sprint makes sense for you."
+        note={null}
+      />
       </div>
     </ErrorBoundary>
   )

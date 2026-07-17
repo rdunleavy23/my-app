@@ -20,7 +20,16 @@ import { CalBookingModal } from "@/components/cal-booking-modal"
 export default function Navbar() {
   const [open, setOpen] = useState(false)
   const [isBookingModalOpen, setIsBookingModalOpen] = useState(false)
+  const [scrolled, setScrolled] = useState(false)
   const pathname = usePathname()
+
+  // Show bottom border only once the page is scrolled
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 8)
+    onScroll()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => window.removeEventListener('scroll', onScroll)
+  }, [])
 
   // Auto-open modal if ?schedule=true is in URL (client-side only)
   useEffect(() => {
@@ -118,7 +127,7 @@ export default function Navbar() {
   };
 
   return (
-    <header className="sticky top-0 z-[60] border-b bg-primary dark:bg-accent-deep-navy backdrop-blur header-navy">
+    <header className={`sticky top-0 z-[60] border-b transition-colors duration-200 ${scrolled ? 'border-primary-foreground/10' : 'border-transparent'} bg-primary dark:bg-accent-deep-navy backdrop-blur header-navy`}>
       <div className="mx-auto w-full max-w-6xl pl-3 pr-4 sm:pl-8 sm:pr-6">
         <div className="flex h-14 items-center justify-between gap-6">
           {/* Logo: 44px mobile (~211px wide, accounts for 4.79:1 wordmark), 56px desktop - Pattern Growth is 4.8x wider than Superside */}
@@ -130,14 +139,16 @@ export default function Navbar() {
           <nav className="hidden md:flex items-center space-x-6" aria-label="Primary navigation">
             <Link
               href="/about"
-              className="text-sm text-tertiary hover:text-tertiary/80 h-12 flex items-center px-3 py-2 rounded-md hover:bg-primary-foreground/10 transition-colors"
+              className={`text-sm h-12 flex items-center px-4 py-2 rounded-full hover:bg-primary-foreground/10 transition-colors duration-200 ${pathname === '/about' ? 'text-tertiary underline underline-offset-8 decoration-2 decoration-accent-golden' : 'text-tertiary/80 hover:text-tertiary'}`}
+              aria-current={pathname === '/about' ? 'page' : undefined}
               onClick={() => handleNavClick('About', '/about')}
             >
               About
             </Link>
             <Link
               href="/process"
-              className="text-sm text-tertiary hover:text-tertiary/80 h-12 flex items-center px-3 py-2 rounded-md hover:bg-primary-foreground/10 transition-colors"
+              className={`text-sm h-12 flex items-center px-4 py-2 rounded-full hover:bg-primary-foreground/10 transition-colors duration-200 ${pathname === '/process' ? 'text-tertiary underline underline-offset-8 decoration-2 decoration-accent-golden' : 'text-tertiary/80 hover:text-tertiary'}`}
+              aria-current={pathname === '/process' ? 'page' : undefined}
               onClick={() => handleNavClick('Process', '/process')}
             >
               Process

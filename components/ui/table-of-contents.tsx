@@ -14,7 +14,7 @@ interface TableOfContentsProps {
 export function TableOfContents({ title = "Table of Contents", items, className }: TableOfContentsProps) {
   return (
     <nav
-      className={`rounded-lg border border-border bg-muted/30 p-6 ${className ?? ""}`}
+      className={`rounded-panel bg-tertiary text-tertiary-foreground p-6 md:p-8 ${className ?? ""}`}
       aria-label="Table of contents"
     >
       <h2 className="text-lg font-semibold text-foreground mb-4">{title}</h2>

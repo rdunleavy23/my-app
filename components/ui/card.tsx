@@ -3,8 +3,8 @@ import * as React from "react"
 import { cn } from "@/lib/utils"
 
 const cardVariantClasses: Record<"default" | "warm" | "outline" | "accent", string> = {
-  default: "border border-border bg-card text-card-foreground",
-  warm: "border border-primary/40 bg-tertiary text-tertiary-foreground",
+  default: "border border-primary/10 bg-card text-card-foreground",
+  warm: "border border-primary/10 bg-tertiary text-tertiary-foreground",
   outline: "border-2 border-primary bg-background text-foreground",
   accent: "border border-primary bg-primary text-primary-foreground",
 }
@@ -19,7 +19,7 @@ const Card = React.forwardRef<
   <div
     ref={ref}
     className={cn(
-      "rounded-xl shadow-sm",
+      "rounded-card",
       cardVariantClasses[variant],
       hover && "card-hover-lift",
       className

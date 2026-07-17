@@ -14,8 +14,8 @@ const socialLinks = [
 
 export default function SiteFooter() {
   return (
-    <footer className="border-t border-border bg-muted/20">
-      <div className="mx-auto w-full max-w-6xl px-4 sm:px-6">
+    <footer className="border-t border-primary/10 bg-muted/20">
+      <div className="mx-auto w-full max-w-page px-6 lg:px-8">
         {/* Top band: brand + link columns */}
         <div className="grid grid-cols-1 gap-10 py-12 md:grid-cols-12 md:gap-8">
           <div className="md:col-span-5">
@@ -117,7 +117,7 @@ export default function SiteFooter() {
         </div>
 
         {/* Bottom bar */}
-        <div className="flex flex-col gap-2 border-t border-border py-6 text-xs text-muted-foreground sm:flex-row sm:items-center sm:justify-between">
+        <div className="flex flex-col gap-2 border-t border-primary/10 py-6 text-xs text-muted-foreground sm:flex-row sm:items-center sm:justify-between">
           <p>© {new Date().getFullYear()} Pattern Growth. All rights reserved.</p>
           <Link href="/privacy" className="w-fit transition-colors hover:text-primary">
             Privacy Policy

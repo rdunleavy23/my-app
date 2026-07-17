@@ -20,18 +20,18 @@ export function LearnMoreSection({
   className 
 }: LearnMoreSectionProps) {
   return (
-    <section className={cn("mt-16 pt-8 border-t", className)}>
+    <section className={cn("mt-16 pt-8 border-t border-primary/10", className)}>
       <div className="flex items-center gap-3 mb-6">
         <BookOpen className="h-6 w-6 text-primary" />
-        <h2 className="text-2xl font-semibold text-foreground">{title}</h2>
+        <h2 className="text-title font-semibold text-foreground">{title}</h2>
       </div>
-      
-      <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+
+      <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
         {links.map((link) => (
           <Link
             key={link.href}
             href={link.href}
-            className="group p-4 rounded-lg border border-border hover:border-primary/50 hover:bg-muted/30 transition-all"
+            className="group p-6 rounded-panel bg-tertiary text-tertiary-foreground hover:bg-tertiary/70 transition-colors"
           >
             <h3 className="font-semibold text-foreground mb-2 group-hover:text-primary transition-colors">
               {link.title}

@@ -1,5 +1,6 @@
-import { Card } from "@/components/ui/card"
+import { Panel } from "@/components/marketing/Panel"
 import { MarketingSection } from "@/components/marketing/MarketingSection"
+import { SectionHeader } from "@/components/marketing/SectionHeader"
 import { cn } from "@/lib/utils"
 
 interface Testimonial {
@@ -68,12 +69,24 @@ function TestimonialCard({
   title,
   company,
   highlightClass,
-}: Testimonial) {
+  featured = false,
+}: Testimonial & { featured?: boolean }) {
   const parts = splitOnce(quote, highlight)
 
   return (
-    <Card className="h-full p-6 border-l-4 border-l-primary hover:shadow-lg hover:-translate-y-0.5 transition-all flex flex-col text-left">
-      <blockquote className="text-base text-foreground leading-relaxed mb-6 text-left">
+    <Panel
+      tone="warm"
+      className={cn(
+        "h-full p-7 lg:p-9 flex flex-col text-left",
+        featured && "lg:col-span-2 lg:row-span-2"
+      )}
+    >
+      <blockquote
+        className={cn(
+          "text-foreground leading-relaxed mb-6 text-left",
+          featured ? "text-body-lg" : "text-base"
+        )}
+      >
         {parts.matched ? (
           <>
             &ldquo;{parts.before}
@@ -86,31 +99,50 @@ function TestimonialCard({
           <>&ldquo;{quote}&rdquo;</>
         )}
       </blockquote>
-      <footer className="mt-auto not-italic border-t border-border/50 pt-5">
-        <p className="text-base font-semibold text-foreground leading-tight">
+      <footer className="mt-auto not-italic pt-5">
+        <p className="text-base font-semibold text-primary leading-tight">
           {name}
         </p>
-        <p className="text-sm text-muted-foreground mt-1">
+        <p className="text-sm text-primary/60 mt-1">
           {title}, {company}
         </p>
       </footer>
-    </Card>
+    </Panel>
   )
 }
 
-export function Testimonials() {
-  return (
-    <MarketingSection variant="default">
-      <div className="mx-auto max-w-6xl px-6 lg:px-8">
-        <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-foreground mb-3 text-left">
-          What clients say
-        </h2>
-        <p className="text-muted-foreground mb-12 text-lg text-left max-w-2xl">
-          The three things we most want to be true&nbsp;&mdash; in our clients&rsquo; words.
-        </p>
+interface TestimonialsProps {
+  eyebrow?: string
+  title?: React.ReactNode
+  subhead?: React.ReactNode
+  variant?: "base" | "warm"
+}
 
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-10 text-left">
-          {testimonials.map((t) => (
+export function Testimonials({
+  eyebrow = "Proof",
+  title = "What clients say",
+  subhead = (
+    <>The three things we most want to be true&nbsp;&mdash; in our clients&rsquo; words.</>
+  ),
+  variant = "base",
+}: TestimonialsProps = {}) {
+  // Feature the longest quote: it leads and spans two columns on desktop
+  const featuredIndex = testimonials.reduce(
+    (longest, t, i) =>
+      t.quote.length > testimonials[longest].quote.length ? i : longest,
+    0
+  )
+  const featured = testimonials[featuredIndex]
+  const rest = testimonials.filter((_, i) => i !== featuredIndex)
+
+  return (
+    <MarketingSection variant={variant}>
+      <div className="mx-auto max-w-page px-6 lg:px-8">
+        <SectionHeader eyebrow={eyebrow} title={title} subhead={subhead} />
+
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 text-left">
+          <TestimonialCard {...featured} featured />
+          {rest.map((t) => (
             <TestimonialCard key={t.name} {...t} />
           ))}
         </div>

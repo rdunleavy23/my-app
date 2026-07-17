@@ -1,8 +1,10 @@
 import { Metadata } from 'next'
 import Link from 'next/link'
-import { ArrowRight, CheckCircle2, XCircle, Clock, DollarSign, Users } from 'lucide-react'
-import { GetStartedButton } from '@/components/ui/get-started-button'
-import Breadcrumbs, { generateBreadcrumbs } from '@/components/ui/breadcrumbs'
+import { CheckCircle2, XCircle, Clock, DollarSign, Users } from 'lucide-react'
+import { FaqList } from '@/components/marketing/FaqList'
+import { ArticleLayout, ArticleSection } from '@/components/marketing/ArticleLayout'
+import { Panel } from '@/components/marketing/Panel'
+import { CtaBand } from '@/components/marketing/CtaBand'
 import RelatedContent from '@/components/ui/related-content'
 import { SEOCalloutBox } from '@/components/ui/seo-callout-box'
 import { LearnMoreSection } from '@/components/ui/learn-more-section'
@@ -202,47 +204,36 @@ export default function WhatIsFractionalCMO() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
       />
       
-      <div className="bg-background">
-        {/* Breadcrumbs */}
-        <div className="border-b border-border">
-          <div className="mx-auto max-w-4xl px-6 lg:px-8 py-4">
-            <Breadcrumbs items={generateBreadcrumbs('/what-is-fractional-cmo')} />
-          </div>
-        </div>
-
-        {/* Hero Section */}
-        <section className="py-16 sm:py-20 lg:py-24">
-          <div className="mx-auto max-w-4xl px-6 lg:px-8">
-            <div className="flex items-center justify-between mb-4">
-              <p className="text-sm uppercase tracking-wide text-muted-foreground">
-                Last refreshed: October 2025
-              </p>
-              <a
-                href="#table-of-contents"
-                className="text-sm font-medium text-primary hover:underline"
-              >
-                Jump to sections
-              </a>
-            </div>
-            <h1 className="text-4xl font-bold tracking-tight text-foreground sm:text-5xl mb-6">
-              What is a Fractional CMO?
-            </h1>
-            
-            <p className="text-xl text-muted-foreground mb-8">
-              A fractional CMO is a part-time Chief Marketing Officer who provides strategic marketing leadership to multiple companies. But is ongoing consulting really what your business needs?
-            </p>
-
-            <div className="bg-accent/50 border border-border rounded-lg p-6 mb-12">
-              <p className="text-foreground font-medium mb-2">
-                <strong>TL;DR:</strong> A fractional CMO offers part-time executive expertise across several companies. Pattern Growth takes a different approach: senior partners embed in your business, learn it deeply, and build a custom strategy your team owns—a true partnership, scoped to exactly what you need.
-              </p>
-            </div>
-          </div>
-        </section>
-
+      <ArticleLayout
+        path="/what-is-fractional-cmo"
+        eyebrow="Last refreshed: October 2025"
+        heroAside={
+          <a
+            href="#table-of-contents"
+            className="text-sm font-medium text-primary hover:underline shrink-0"
+          >
+            Jump to sections
+          </a>
+        }
+        title="What is a Fractional CMO?"
+        subhead={
+          <>A fractional CMO is a part-time Chief Marketing Officer who provides strategic marketing leadership to multiple companies. But is ongoing consulting really what your business needs?</>
+        }
+        tldr={
+          <p className="text-foreground font-medium">
+            <strong>TL;DR:</strong> A fractional CMO offers part-time executive expertise across several companies. Pattern Growth takes a different approach: senior partners embed in your business, learn it deeply, and build a custom strategy your team owns—a true partnership, scoped to exactly what you need.
+          </p>
+        }
+        cta={
+          <CtaBand
+            title="Ready for a Senior Marketing Partner You Can Trust?"
+            body="Senior partners embed in your business and build a custom strategy your team owns. Let's talk about fit."
+            note={null}
+          />
+        }
+      >
         {/* Definition Section */}
-        <section className="py-12 sm:py-16 bg-muted/30" id="table-of-contents">
-          <div className="mx-auto max-w-4xl px-6 lg:px-8">
+        <ArticleSection id="table-of-contents">
             <TableOfContents
               items={[
                 { href: '#definition', label: 'What is a fractional CMO? (Definition)' },
@@ -255,58 +246,56 @@ export default function WhatIsFractionalCMO() {
               className="mb-10"
             />
 
-            <h2 className="text-3xl font-bold text-foreground mb-6" id="definition">
+            <h2 className="text-display-2 text-foreground mb-6" id="definition">
               What is a fractional CMO?
             </h2>
 
-            <div className="bg-purple-50 border-l-4 border-purple-400 p-4 mb-6">
+            <Panel tone="sand" className="p-6 md:p-8 mb-6">
               <h3 className="font-semibold text-foreground mb-2">Definition</h3>
               <p className="text-foreground">
                 A fractional CMO (Chief Marketing Officer) is an experienced marketing executive who works with multiple companies on a part-time or contract basis, providing strategic marketing leadership without the commitment or cost of a full-time CMO hire.
               </p>
-            </div>
+            </Panel>
 
-            <p className="text-lg text-foreground mb-6">
+            <p className="text-body-lg text-foreground mb-6">
               Rather than hiring a full-time CMO, companies get access to senior-level strategic expertise for a fraction of the time and cost.
               <sup><a href="#footnote-2" className="text-primary hover:underline text-xs">[2]</a></sup>
             </p>
 
-            <div className="grid sm:grid-cols-3 gap-6 mb-8">
-              <div className="bg-background border border-border rounded-lg p-6">
+            <div className="grid sm:grid-cols-3 gap-4 mb-8">
+              <Panel tone="warm" className="p-6">
                 <Clock className="h-8 w-8 text-primary mb-3" />
                 <h3 className="font-semibold text-foreground mb-2">Part-Time</h3>
                 <p className="text-sm text-muted-foreground">
                   Typically 10-20 hours per week across multiple clients
                 </p>
-              </div>
-              
-              <div className="bg-background border border-border rounded-lg p-6">
+              </Panel>
+
+              <Panel tone="warm" className="p-6">
                 <DollarSign className="h-8 w-8 text-primary mb-3" />
                 <h3 className="font-semibold text-foreground mb-2">Cost</h3>
                 <p className="text-sm text-muted-foreground">
                   $5K-$15K/month vs. $200K+ annually for full-time
                 </p>
-              </div>
-              
-              <div className="bg-background border border-border rounded-lg p-6">
+              </Panel>
+
+              <Panel tone="warm" className="p-6">
                 <Users className="h-8 w-8 text-primary mb-3" />
                 <h3 className="font-semibold text-foreground mb-2">Multiple Clients</h3>
                 <p className="text-sm text-muted-foreground">
                   Works with 3-5 companies simultaneously
                 </p>
-              </div>
+              </Panel>
             </div>
-          </div>
-        </section>
+        </ArticleSection>
 
         {/* What They Do */}
-        <section className="py-12 sm:py-16" id="responsibilities">
-          <div className="mx-auto max-w-4xl px-6 lg:px-8">
-            <h2 className="text-3xl font-bold text-foreground mb-6">
+        <ArticleSection id="responsibilities">
+            <h2 className="text-display-2 text-foreground mb-6">
               What Does a Fractional CMO Do?
             </h2>
             
-            <p className="text-lg text-muted-foreground mb-8">
+            <p className="text-body-lg text-muted-foreground mb-8">
               Fractional CMOs provide strategic marketing leadership. Their <Link href="/fractional-cmo-responsibilities" className="text-primary hover:underline font-medium">typical responsibilities</Link> include:
             </p>
 
@@ -330,29 +319,27 @@ export default function WhatIsFractionalCMO() {
                 </div>
               ))}
             </div>
-          </div>
-        </section>
+        </ArticleSection>
 
         {/* Cost Section */}
-        <section className="py-12 sm:py-16 bg-muted/30" id="cost">
-          <div className="mx-auto max-w-4xl px-6 lg:px-8">
-            <h2 className="text-3xl font-bold text-foreground mb-6">
+        <ArticleSection id="cost">
+            <h2 className="text-display-2 text-foreground mb-6">
               How much does a fractional CMO cost?
             </h2>
 
-            <div className="bg-red-50 border-l-4 border-red-400 p-4 mb-6">
+            <Panel tone="sand" className="p-6 md:p-8 mb-6">
               <h3 className="font-semibold text-foreground mb-2">Cost Range</h3>
               <p className="text-foreground">
                 Fractional CMOs typically cost between $5,000-$15,000 per month for 10-20 hours of work weekly. Annual costs range from $60,000-$180,000 depending on experience level and time commitment.
                 <sup><a href="#footnote-1" className="text-primary hover:underline text-xs">[1]</a></sup>
               </p>
-            </div>
-            
-            <div className="bg-background border border-border rounded-lg p-8 mb-6">
+            </Panel>
+
+            <Panel tone="warm" className="p-8 mb-6">
               <div className="grid sm:grid-cols-2 gap-8">
                 <div>
                   <h3 className="font-semibold text-foreground mb-3">Monthly Retainer</h3>
-                  <p className="text-3xl font-bold text-primary mb-2">$5K - $15K</p>
+                  <p className="text-display-2 font-serif text-primary mb-2">$5K - $15K</p>
                   <p className="text-sm text-muted-foreground">
                     For 10-20 hours per week. More experienced fractional CMOs charge higher rates.
                   </p>
@@ -360,22 +347,21 @@ export default function WhatIsFractionalCMO() {
                 
                 <div>
                   <h3 className="font-semibold text-foreground mb-3">Annual Investment</h3>
-                  <p className="text-3xl font-bold text-primary mb-2">$60K - $180K</p>
+                  <p className="text-display-2 font-serif text-primary mb-2">$60K - $180K</p>
                   <p className="text-sm text-muted-foreground">
                     Typical 12-month engagement. Compare to $200K+ for full-time CMO salary.
                   </p>
                 </div>
               </div>
-            </div>
+            </Panel>
 
             <p className="text-muted-foreground">
               <strong>Hidden costs:</strong> Most <Link href="/fractional-cmo-hourly-rate" className="text-primary hover:underline font-medium">fractional CMO engagements</Link> require 6-12 month commitments, and their time is often split across several companies. <Link href="/blog/fractional-cmo-vs-strategy-sprint" className="text-primary hover:underline font-medium">Compare this to a senior-led, embedded partnership</Link> that builds a custom strategy your team owns.
             </p>
-          </div>
-        </section>
+        </ArticleSection>
 
         {/* SEO Callout Box */}
-        <div className="mx-auto max-w-4xl px-6 lg:px-8">
+        <div className="mx-auto max-w-3xl px-6 lg:px-8">
           <SEOCalloutBox
             title="Why we built a senior-led, embedded growth partnership"
             description="Many growth-stage companies want a senior partner who learns the business deeply and builds a custom strategy their team owns. See how this compares to traditional fractional models."
@@ -384,15 +370,14 @@ export default function WhatIsFractionalCMO() {
         </div>
 
         {/* Benefits vs Drawbacks */}
-        <section className="py-12 sm:py-16" id="benefits">
-          <div className="mx-auto max-w-4xl px-6 lg:px-8">
-            <h2 className="text-3xl font-bold text-foreground mb-8">
+        <ArticleSection id="benefits">
+            <h2 className="text-display-2 text-foreground mb-8">
               Benefits vs. Reality Check
             </h2>
             
-            <div className="grid sm:grid-cols-2 gap-6">
+            <div className="grid sm:grid-cols-2 gap-4">
               {/* Benefits */}
-              <div className="bg-accent/30 border border-border rounded-lg p-6">
+              <Panel tone="warm" className="p-6 md:p-8">
                 <h3 className="font-semibold text-foreground mb-4 flex items-center gap-2">
                   <CheckCircle2 className="h-5 w-5 text-primary" />
                   Benefits of Fractional CMOs
@@ -411,10 +396,10 @@ export default function WhatIsFractionalCMO() {
                     </li>
                   ))}
                 </ul>
-              </div>
+              </Panel>
 
               {/* Drawbacks */}
-              <div className="bg-background border border-destructive/50 rounded-lg p-6">
+              <Panel tone="sand" className="p-6 md:p-8">
                 <h3 className="font-semibold text-foreground mb-4 flex items-center gap-2">
                   <XCircle className="h-5 w-5 text-destructive" />
                   Drawbacks to Consider
@@ -433,25 +418,24 @@ export default function WhatIsFractionalCMO() {
                     </li>
                   ))}
                 </ul>
-              </div>
+              </Panel>
             </div>
-          </div>
-        </section>
+        </ArticleSection>
 
         {/* Alternatives & Decision Framework */}
-        <section className="py-12 sm:py-16 bg-muted/30" id="alternatives">
-          <div className="mx-auto max-w-4xl px-6 lg:px-8 space-y-8">
+        <ArticleSection id="alternatives">
+          <div className="space-y-8">
             <header>
-              <h2 className="text-3xl font-bold text-foreground mb-4">
+              <h2 className="text-display-2 text-foreground mb-4">
                 Fractional CMO Alternatives & Decision Framework
               </h2>
-              <p className="text-lg text-muted-foreground">
+              <p className="text-body-lg text-muted-foreground">
                 Fractional CMOs work for companies that need executive oversight without building internal leadership. If you need strategic architecture with internal ownership, evaluate these models.
               </p>
             </header>
 
-            <div className="grid gap-6 sm:grid-cols-2">
-              <div className="rounded-lg border border-border bg-background p-6">
+            <div className="grid gap-4 sm:grid-cols-2">
+              <Panel tone="warm" className="p-6 md:p-8">
                 <h3 className="text-xl font-semibold text-foreground mb-3">
                   Senior-Led Growth Strategy Partner
                 </h3>
@@ -461,8 +445,8 @@ export default function WhatIsFractionalCMO() {
                   <li>• Custom strategy your team owns</li>
                   <li>• Scoped to exactly what you need</li>
                 </ul>
-              </div>
-              <div className="rounded-lg border border-border bg-background p-6">
+              </Panel>
+              <Panel tone="warm" className="p-6 md:p-8">
                 <h3 className="text-xl font-semibold text-foreground mb-3">
                   Fractional CMO Retainer
                 </h3>
@@ -472,10 +456,10 @@ export default function WhatIsFractionalCMO() {
                   <li>• Ongoing dependency on consultant</li>
                   <li>• Cost: $5K-$20K monthly</li>
                 </ul>
-              </div>
+              </Panel>
             </div>
 
-            <div className="rounded-lg border border-border bg-background p-6">
+            <Panel tone="sand" className="p-6 md:p-8">
               <h3 className="text-lg font-semibold text-foreground mb-4">
                 Decision Snapshot
               </h3>
@@ -505,110 +489,86 @@ export default function WhatIsFractionalCMO() {
                   </ul>
                 </div>
               </div>
-            </div>
+            </Panel>
 
-            <div className="rounded-lg border border-border bg-background p-6">
+            <Panel tone="warm" className="p-6 md:p-8">
               <h3 className="text-lg font-semibold text-foreground mb-3">
                 Further Reading
               </h3>
               <p className="text-sm text-muted-foreground">
                 For a narrative breakdown of why Pattern Growth built a senior-led, embedded partnership, read our <Link href="/blog/fractional-cmo-alternative" className="text-primary hover:underline">perspective on the model</Link>. It builds on the analysis here; this pillar will remain the canonical definition and comparison resource.
               </p>
-            </div>
+            </Panel>
           </div>
-        </section>
+        </ArticleSection>
 
         {/* FAQ Section */}
-        <section className="py-12 sm:py-16" id="faq">
-          <div className="mx-auto max-w-4xl px-6 lg:px-8">
-            <h2 className="text-3xl font-bold text-foreground mb-8">
+        <ArticleSection id="faq">
+            <h2 className="text-display-2 text-foreground mb-8">
               Frequently Asked Questions About Fractional CMOs
             </h2>
 
-            <div className="space-y-6">
-              <div className="border border-border rounded-lg p-6">
-                <h3 className="font-semibold text-foreground mb-3">
-                  What is a fractional CMO?
-                </h3>
-                <p className="text-muted-foreground">
-                  A fractional CMO (Chief Marketing Officer) is an experienced marketing executive who works with multiple companies on a part-time or contract basis. They provide strategic marketing leadership without the commitment or cost of a full-time CMO hire.
-                </p>
-              </div>
-
-              <div className="border border-border rounded-lg p-6">
-                <h3 className="font-semibold text-foreground mb-3">
-                  How much does a fractional CMO cost?
-                </h3>
-                <p className="text-muted-foreground">
-                  Fractional CMOs typically cost between $5,000-$15,000 per month for 10-20 hours of work weekly. Annual costs range from $60,000-$180,000 depending on experience level and time commitment.
-                </p>
-              </div>
-
-              <div className="border border-border rounded-lg p-6">
-                <h3 className="font-semibold text-foreground mb-3">
-                  What&apos;s the difference between a fractional CMO and a marketing consultant?
-                </h3>
-                <p className="text-muted-foreground">
-                  A fractional CMO acts as an executive leader within your organization, making strategic decisions and overseeing marketing operations. A marketing consultant typically provides advice and recommendations but doesn&apos;t take on leadership responsibility.
-                </p>
-              </div>
-
-              <div className="border border-border rounded-lg p-6">
-                <h3 className="font-semibold text-foreground mb-3">
-                  When should a company hire a fractional CMO?
-                </h3>
-                <p className="text-muted-foreground">
-                  Companies typically hire fractional CMOs when they need strategic marketing leadership but can&apos;t justify full-time CMO economics, often during growth stages between $1-10M in annual revenue. However, consider whether you need ongoing consulting or a one-time strategic system you can own and execute yourself.
-                </p>
-              </div>
-
-              <div className="border border-border rounded-lg p-6">
-                <h3 className="font-semibold text-foreground mb-3">
-                  What&apos;s better than a fractional CMO?
-                </h3>
-                <p className="text-muted-foreground">
-                  For growth-stage companies who want a senior, trusted partner, an embedded growth strategy engagement builds your strategic frameworks in 8 weeks. You get a custom strategy, measurement systems, and campaign playbooks your team owns—so you can run them with confidence, with a partner available whenever you want support.
-                </p>
-              </div>
-
-
-              <div className="border border-border rounded-lg p-6">
-                <h3 className="font-semibold text-foreground mb-3">
-                  What are typical fractional CMO contract terms?
-                </h3>
-                <p className="text-muted-foreground">
-                  Most fractional CMO engagements require 6-12 month minimum commitments with 30-60 day notice periods. Contracts typically include specific deliverables, weekly hour commitments (10-20 hours), and performance metrics. Some include non-compete clauses and intellectual property ownership terms.
-                </p>
-              </div>
-
-              <div className="border border-border rounded-lg p-6">
-                <h3 className="font-semibold text-foreground mb-3">
-                  How do fractional CMOs typically work with internal teams?
-                </h3>
-                <p className="text-muted-foreground">
-                  Fractional CMOs usually work as strategic leaders, setting direction and overseeing execution rather than doing tactical work. They attend key meetings, provide strategic guidance, manage agency relationships, and help with hiring decisions. The internal team handles day-to-day execution while the fractional CMO provides oversight and course corrections.
-                </p>
-              </div>
-
-              <div className="border border-border rounded-lg p-6">
-                <h3 className="font-semibold text-foreground mb-3">
-                  What are the benefits of hiring a fractional CMO?
-                </h3>
-                <p className="text-muted-foreground">
-                  Benefits include lower cost than full-time hire, immediate senior expertise, no recruiting process, broader industry experience, and scalable commitment. However, drawbacks include ongoing dependency, limited availability (10-20 hours/week), long-term commitment requirements, and loss of knowledge when they leave.
-                </p>
-              </div>
-            </div>
-          </div>
-        </section>
+            <FaqList
+              items={[
+                {
+                  question: "What is a fractional CMO?",
+                  answer: (
+                    <p>A fractional CMO (Chief Marketing Officer) is an experienced marketing executive who works with multiple companies on a part-time or contract basis. They provide strategic marketing leadership without the commitment or cost of a full-time CMO hire.</p>
+                  ),
+                },
+                {
+                  question: "How much does a fractional CMO cost?",
+                  answer: (
+                    <p>Fractional CMOs typically cost between $5,000-$15,000 per month for 10-20 hours of work weekly. Annual costs range from $60,000-$180,000 depending on experience level and time commitment.</p>
+                  ),
+                },
+                {
+                  question: "What's the difference between a fractional CMO and a marketing consultant?",
+                  answer: (
+                    <p>A fractional CMO acts as an executive leader within your organization, making strategic decisions and overseeing marketing operations. A marketing consultant typically provides advice and recommendations but doesn&apos;t take on leadership responsibility.</p>
+                  ),
+                },
+                {
+                  question: "When should a company hire a fractional CMO?",
+                  answer: (
+                    <p>Companies typically hire fractional CMOs when they need strategic marketing leadership but can&apos;t justify full-time CMO economics, often during growth stages between $1-10M in annual revenue. However, consider whether you need ongoing consulting or a one-time strategic system you can own and execute yourself.</p>
+                  ),
+                },
+                {
+                  question: "What's better than a fractional CMO?",
+                  answer: (
+                    <p>For growth-stage companies who want a senior, trusted partner, an embedded growth strategy engagement builds your strategic frameworks in 8 weeks. You get a custom strategy, measurement systems, and campaign playbooks your team owns—so you can run them with confidence, with a partner available whenever you want support.</p>
+                  ),
+                },
+                {
+                  question: "What are typical fractional CMO contract terms?",
+                  answer: (
+                    <p>Most fractional CMO engagements require 6-12 month minimum commitments with 30-60 day notice periods. Contracts typically include specific deliverables, weekly hour commitments (10-20 hours), and performance metrics. Some include non-compete clauses and intellectual property ownership terms.</p>
+                  ),
+                },
+                {
+                  question: "How do fractional CMOs typically work with internal teams?",
+                  answer: (
+                    <p>Fractional CMOs usually work as strategic leaders, setting direction and overseeing execution rather than doing tactical work. They attend key meetings, provide strategic guidance, manage agency relationships, and help with hiring decisions. The internal team handles day-to-day execution while the fractional CMO provides oversight and course corrections.</p>
+                  ),
+                },
+                {
+                  question: "What are the benefits of hiring a fractional CMO?",
+                  answer: (
+                    <p>Benefits include lower cost than full-time hire, immediate senior expertise, no recruiting process, broader industry experience, and scalable commitment. However, drawbacks include ongoing dependency, limited availability (10-20 hours/week), long-term commitment requirements, and loss of knowledge when they leave.</p>
+                  ),
+                },
+              ]}
+            />
+        </ArticleSection>
 
         {/* Related Content */}
-        <div className="mx-auto max-w-4xl px-6 lg:px-8">
-          <RelatedContent currentPage="/what-is-fractional-cmo" className="py-12 sm:py-16" />
+        <div className="mx-auto max-w-3xl px-6 lg:px-8">
+          <RelatedContent currentPage="/what-is-fractional-cmo" className="py-14 sm:py-20" />
         </div>
 
         {/* Learn More Section */}
-        <div className="mx-auto max-w-4xl px-6 lg:px-8">
+        <div className="mx-auto max-w-3xl px-6 lg:px-8">
           <LearnMoreSection
             title="Explore fractional CMO services and alternatives"
             links={[
@@ -647,8 +607,8 @@ export default function WhatIsFractionalCMO() {
         </div>
 
         {/* Citations */}
-        <div className="mx-auto max-w-4xl px-6 lg:px-8 py-12">
-          <div className="border-t border-border pt-8">
+        <div className="mx-auto max-w-3xl px-6 lg:px-8 py-12">
+          <div className="border-t border-primary/10 pt-8">
             <h3 className="text-sm font-semibold text-foreground mb-4">Citations</h3>
             <div className="space-y-2 text-xs text-muted-foreground">
               <div id="footnote-1">
@@ -664,28 +624,7 @@ export default function WhatIsFractionalCMO() {
           </div>
         </div>
 
-        {/* CTA Section */}
-        <section className="py-16 sm:py-20 bg-primary text-primary-foreground">
-          <div className="mx-auto max-w-4xl px-6 lg:px-8 text-center">
-            <h2 className="text-3xl font-bold mb-4">
-              Ready for a Senior Marketing Partner You Can Trust?
-            </h2>
-            <p className="text-xl opacity-90 mb-8">
-              Senior partners embed in your business and build a custom strategy your team owns. Let's talk about fit.
-            </p>
-            <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <GetStartedButton className="bg-background text-foreground hover:bg-background/90" />
-              <Link 
-                href="/process" 
-                className="inline-flex items-center justify-center gap-2 border-2 border-background text-background px-8 py-4 rounded-lg font-semibold hover:bg-background/10 transition-colors"
-              >
-                See How It Works
-                <ArrowRight className="h-5 w-5" />
-              </Link>
-            </div>
-          </div>
-        </section>
-      </div>
+      </ArticleLayout>
     </>
   )
 }
