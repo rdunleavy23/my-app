@@ -196,12 +196,23 @@ let allH1Pass = true;
 h1Pages.forEach(({ file, name }) => {
   const filePath = path.join(process.cwd(), file);
   if (fs.existsSync(filePath)) {
-    const content = fs.readFileSync(filePath, 'utf-8');
+    // Prefer the prerendered HTML (H1s may render via shared templates like PageHero/ArticleLayout)
+    const route = file === 'app/page.tsx' ? 'index' : file.replace(/^app\//, '').replace(/\/page\.tsx$/, '');
+    const builtHtmlPath = path.join(process.cwd(), '.next/server/app', `${route}.html`);
+    let content;
+    let source;
+    if (fs.existsSync(builtHtmlPath)) {
+      content = fs.readFileSync(builtHtmlPath, 'utf-8');
+      source = 'built HTML';
+    } else {
+      content = fs.readFileSync(filePath, 'utf-8');
+      source = 'source (run `npm run build` for accurate results)';
+    }
     const h1Matches = content.match(/<h1[^>]*>([\s\S]*?)<\/h1>/gi) || [];
     const h1Count = h1Matches.length;
     const h1Text = h1Matches[0] ? h1Matches[0].replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim().substring(0, 60) : 'NONE';
     const passes = h1Count === 1;
-    console.log(`  ${name}: ${h1Count} H1 - "${h1Text}${h1Text.length >= 60 ? '...' : ''}" ${passes ? '✓' : '✗'}`);
+    console.log(`  ${name}: ${h1Count} H1 [${source}] - "${h1Text}${h1Text.length >= 60 ? '...' : ''}" ${passes ? '✓' : '✗'}`);
     if (!passes) allH1Pass = false;
   }
 });

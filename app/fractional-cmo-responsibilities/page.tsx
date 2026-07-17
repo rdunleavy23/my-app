@@ -1,6 +1,8 @@
 import { Metadata } from 'next'
 import Link from 'next/link'
 import { GetStartedButton } from '@/components/ui/get-started-button'
+import { ArticleLayout, ArticleSection } from '@/components/marketing/ArticleLayout'
+import { Panel } from '@/components/marketing/Panel'
 import { createServiceSchema, createBreadcrumbListSchema } from '@/lib/schemas'
 
 export const metadata: Metadata = {
@@ -50,29 +52,22 @@ export default function FractionalCMOResponsibilitiesPage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
       />
-      <div className="bg-background">
-      <section className="border-b border-border">
-        <div className="max-w-4xl mx-auto px-4 py-16 sm:py-20 lg:py-24">
-          <h1 className="text-4xl md:text-5xl font-bold text-foreground mb-6">
-            Fractional CMO Responsibilities: What They Do (And Don't Do)
-          </h1>
-          <p className="text-xl text-muted-foreground leading-relaxed">
-            Fractional CMOs handle strategic marketing leadership—positioning, team oversight, measurement systems. They don't execute campaigns. Understanding scope prevents costly mismatches.
-          </p>
-        </div>
-      </section>
+      <ArticleLayout
+        path="/fractional-cmo-responsibilities"
+        title="Fractional CMO Responsibilities: What They Do (And Don't Do)"
+        subhead={
+          <>Fractional CMOs handle strategic marketing leadership—positioning, team oversight, measurement systems. They don't execute campaigns. Understanding scope prevents costly mismatches.</>
+        }
+      >
+        <ArticleSection>
+          <h2 className="text-display-2 text-foreground mb-6">Core Fractional CMO Responsibilities</h2>
 
-      <article className="max-w-4xl mx-auto px-4 py-12 sm:py-16">
-        
-        <section className="mb-16">
-          <h2 className="text-3xl font-bold text-foreground mb-6">Core Fractional CMO Responsibilities</h2>
-          
-          <p className="text-lg text-foreground mb-6 leading-relaxed">
+          <p className="text-body-lg text-foreground mb-6 leading-relaxed">
             Fractional CMOs operate at the strategic and oversight level. They set direction, guide decisions, and ensure marketing aligns with business goals—but they don't build campaigns or manage daily operations.
           </p>
 
           <div className="grid md:grid-cols-2 gap-6 mb-8">
-            <div className="bg-accent/30 p-6 rounded-lg">
+            <Panel tone="sand" className="p-6 md:p-8">
               <h3 className="text-lg font-semibold text-foreground mb-3">✓ Fractional CMOs DO:</h3>
               <ul className="space-y-2 text-foreground text-sm">
                 <li>• Develop marketing strategy and positioning</li>
@@ -82,9 +77,9 @@ export default function FractionalCMOResponsibilitiesPage() {
                 <li>• Present to board and executive team</li>
                 <li>• Advise on budget allocation and priorities</li>
               </ul>
-            </div>
+            </Panel>
 
-            <div className="bg-muted p-6 rounded-lg border-l-4 border-border">
+            <Panel tone="warm" className="p-6 md:p-8">
               <h3 className="text-lg font-semibold text-foreground mb-3">✗ Fractional CMOs DON'T:</h3>
               <ul className="space-y-2 text-foreground text-sm">
                 <li>• Build campaigns or create content</li>
@@ -94,24 +89,24 @@ export default function FractionalCMOResponsibilitiesPage() {
                 <li>• Replace entire marketing function</li>
                 <li>• Guarantee specific growth outcomes</li>
               </ul>
-            </div>
+            </Panel>
           </div>
 
           <p className="text-foreground italic">
             Critical distinction: Fractional CMOs guide what and why. Your internal team or agencies handle how and when.
           </p>
-        </section>
+        </ArticleSection>
 
-        <section className="mb-16">
-          <h2 className="text-3xl font-bold text-foreground mb-6">Strategy Development Responsibilities</h2>
-          
+        <ArticleSection>
+          <h2 className="text-display-2 text-foreground mb-6">Strategy Development Responsibilities</h2>
+
           <div className="space-y-8">
             <div>
               <h3 className="text-xl font-semibold text-foreground mb-3">Market Positioning and Competitive Analysis</h3>
               <p className="text-foreground mb-4 leading-relaxed">
                 Fractional CMOs define how your company positions against competitors. They analyze market dynamics, identify differentiation opportunities, and articulate value propositions that resonate with target buyers.
               </p>
-              <div className="bg-muted p-4 rounded-lg">
+              <Panel tone="warm" className="p-4">
                 <p className="text-sm font-semibold text-foreground mb-2">Typical deliverables:</p>
                 <ul className="text-sm text-foreground space-y-1">
                   <li>• Competitive positioning maps and analysis</li>
@@ -119,7 +114,7 @@ export default function FractionalCMOResponsibilitiesPage() {
                   <li>• Messaging hierarchy documents</li>
                   <li>• Market segmentation strategies</li>
                 </ul>
-              </div>
+              </Panel>
             </div>
 
             <div>
@@ -127,7 +122,7 @@ export default function FractionalCMOResponsibilitiesPage() {
               <p className="text-foreground mb-4 leading-relaxed">
                 Defining ideal customer profiles drives efficient marketing. Fractional CMOs analyze customer data, identify high-value segments, and create targeting frameworks that guide channel selection and campaign development.
               </p>
-              <div className="bg-muted p-4 rounded-lg">
+              <Panel tone="warm" className="p-4">
                 <p className="text-sm font-semibold text-foreground mb-2">Typical deliverables:</p>
                 <ul className="text-sm text-foreground space-y-1">
                   <li>• ICP documentation with firmographics and psychographics</li>
@@ -135,7 +130,7 @@ export default function FractionalCMOResponsibilitiesPage() {
                   <li>• Customer journey maps</li>
                   <li>• Disqualification criteria for sales efficiency</li>
                 </ul>
-              </div>
+              </Panel>
             </div>
 
             <div>
@@ -143,7 +138,7 @@ export default function FractionalCMOResponsibilitiesPage() {
               <p className="text-foreground mb-4 leading-relaxed">
                 Determining which channels deserve investment requires strategic judgment. Fractional CMOs evaluate channel performance, allocate budgets across paid, owned, and earned media, and prioritize based on expected ROI.
               </p>
-              <div className="bg-muted p-4 rounded-lg">
+              <Panel tone="warm" className="p-4">
                 <p className="text-sm font-semibold text-foreground mb-2">Typical deliverables:</p>
                 <ul className="text-sm text-foreground space-y-1">
                   <li>• Channel strategy documents with prioritization</li>
@@ -151,7 +146,7 @@ export default function FractionalCMOResponsibilitiesPage() {
                   <li>• Test-and-learn frameworks for new channels</li>
                   <li>• Expected ROI projections by channel</li>
                 </ul>
-              </div>
+              </Panel>
             </div>
 
             <div>
@@ -159,7 +154,7 @@ export default function FractionalCMOResponsibilitiesPage() {
               <p className="text-foreground mb-4 leading-relaxed">
                 While fractional CMOs don't execute campaigns, they design campaign architecture—the strategic framework you execute against. This includes messaging pillars, campaign themes, and creative direction.
               </p>
-              <div className="bg-muted p-4 rounded-lg">
+              <Panel tone="warm" className="p-4">
                 <p className="text-sm font-semibold text-foreground mb-2">Typical deliverables:</p>
                 <ul className="text-sm text-foreground space-y-1">
                   <li>• Campaign templates and frameworks</li>
@@ -167,25 +162,25 @@ export default function FractionalCMOResponsibilitiesPage() {
                   <li>• Creative briefs and strategic direction</li>
                   <li>• Campaign calendar and sequencing strategy</li>
                 </ul>
-              </div>
+              </Panel>
             </div>
           </div>
-        </section>
+        </ArticleSection>
 
-        <section className="mb-16">
-          <h2 className="text-3xl font-bold text-foreground mb-6">Team Leadership Responsibilities</h2>
-          
+        <ArticleSection>
+          <h2 className="text-display-2 text-foreground mb-6">Team Leadership Responsibilities</h2>
+
           <div className="space-y-8">
             <div>
               <h3 className="text-xl font-semibold text-foreground mb-3">Marketing Team Structure and Hiring</h3>
               <p className="text-foreground mb-4 leading-relaxed">
                 Fractional CMOs advise on team composition, when to hire, and what roles to prioritize. They provide hiring criteria, interview guidance, and recommendations on internal vs. agency resource allocation.
               </p>
-              <div className="bg-muted p-4 rounded-lg">
+              <Panel tone="warm" className="p-4">
                 <p className="text-sm text-foreground">
                   Note: They guide hiring decisions but don't manage daily team operations. Your internal leadership handles people management, performance reviews, and day-to-day coordination.
                 </p>
-              </div>
+              </Panel>
             </div>
 
             <div>
@@ -200,7 +195,7 @@ export default function FractionalCMOResponsibilitiesPage() {
               <p className="text-foreground mb-4 leading-relaxed">
                 Efficient marketing requires documented processes. Fractional CMOs establish workflows for campaign development, approval chains, budget management, and reporting cadences that scale as teams grow.
               </p>
-              <div className="bg-muted p-4 rounded-lg">
+              <Panel tone="warm" className="p-4">
                 <p className="text-sm font-semibold text-foreground mb-2">Process areas they typically address:</p>
                 <ul className="text-sm text-foreground space-y-1">
                   <li>• Campaign planning and approval workflows</li>
@@ -208,7 +203,7 @@ export default function FractionalCMOResponsibilitiesPage() {
                   <li>• Budget request and allocation procedures</li>
                   <li>• Performance review and reporting cadences</li>
                 </ul>
-              </div>
+              </Panel>
             </div>
 
             <div>
@@ -218,18 +213,18 @@ export default function FractionalCMOResponsibilitiesPage() {
               </p>
             </div>
           </div>
-        </section>
+        </ArticleSection>
 
-        <section className="mb-16">
-          <h2 className="text-3xl font-bold text-foreground mb-6">Measurement and Analytics Responsibilities</h2>
-          
+        <ArticleSection>
+          <h2 className="text-display-2 text-foreground mb-6">Measurement and Analytics Responsibilities</h2>
+
           <div className="space-y-8">
             <div>
               <h3 className="text-xl font-semibold text-foreground mb-3">KPI Framework and Reporting Cadence</h3>
               <p className="text-foreground mb-4 leading-relaxed">
                 Defining what to measure and how to report it drives accountability. Fractional CMOs establish KPI hierarchies, set targets, determine reporting frequency, and ensure metrics align with business objectives.
               </p>
-              <div className="bg-muted p-4 rounded-lg">
+              <Panel tone="warm" className="p-4">
                 <p className="text-sm font-semibold text-foreground mb-2">Framework components:</p>
                 <ul className="text-sm text-foreground space-y-1">
                   <li>• North star metrics tied to revenue</li>
@@ -237,7 +232,7 @@ export default function FractionalCMOResponsibilitiesPage() {
                   <li>• Measurement system specifications and data sources</li>
                   <li>• Weekly, monthly, quarterly reporting templates</li>
                 </ul>
-              </div>
+              </Panel>
             </div>
 
             <div>
@@ -264,94 +259,96 @@ export default function FractionalCMOResponsibilitiesPage() {
               </p>
             </div>
           </div>
-        </section>
+        </ArticleSection>
 
-        <section className="mb-16 bg-muted p-8 rounded-lg">
-          <h2 className="text-3xl font-bold text-foreground mb-6">What Fractional CMOs Don't Handle</h2>
-          
-          <p className="text-lg text-foreground mb-6 leading-relaxed">
+        <ArticleSection>
+          <h2 className="text-display-2 text-foreground mb-6">What Fractional CMOs Don't Handle</h2>
+
+          <p className="text-body-lg text-foreground mb-6 leading-relaxed">
             Understanding what fractional CMOs don't do is as important as knowing their responsibilities. Mismatched expectations create expensive disappointments.
           </p>
 
           <div className="space-y-6">
-            <div className="border-l-4 border-border pl-4">
+            <Panel tone="sand" className="p-6 md:p-8">
               <h3 className="font-semibold text-foreground mb-2">Tactical Campaign Execution</h3>
               <p className="text-foreground text-sm">
                 Fractional CMOs don't write copy, design graphics, build landing pages, or manage ad accounts. They provide strategic direction; you or your agencies execute.
               </p>
-            </div>
+            </Panel>
 
-            <div className="border-l-4 border-border pl-4">
+            <Panel tone="sand" className="p-6 md:p-8">
               <h3 className="font-semibold text-foreground mb-2">Daily Team Management</h3>
               <p className="text-foreground text-sm">
                 They don't handle day-to-day people management, resolve interpersonal conflicts, conduct 1:1s, or manage performance improvement plans. Internal leadership handles operational management.
               </p>
-            </div>
+            </Panel>
 
-            <div className="border-l-4 border-border pl-4">
+            <Panel tone="sand" className="p-6 md:p-8">
               <h3 className="font-semibold text-foreground mb-2">24/7 Availability</h3>
               <p className="text-foreground text-sm">
                 Part-time consultants work with 3-5 companies. You get scheduled time and structured check-ins, not immediate access during crises or urgent situations.
               </p>
-            </div>
+            </Panel>
 
-            <div className="border-l-4 border-border pl-4">
+            <Panel tone="sand" className="p-6 md:p-8">
               <h3 className="font-semibold text-foreground mb-2">Technical Implementation</h3>
               <p className="text-foreground text-sm">
                 They specify what systems need but don't configure marketing automation, integrate data sources, or build technical infrastructure. Marketing ops or technical resources handle implementation.
               </p>
-            </div>
+            </Panel>
 
-            <div className="border-l-4 border-border pl-4">
+            <Panel tone="sand" className="p-6 md:p-8">
               <h3 className="font-semibold text-foreground mb-2">Guaranteed Outcomes</h3>
               <p className="text-foreground text-sm">
                 Fractional CMOs provide strategic guidance, not performance guarantees. Marketing results depend on execution quality, product-market fit, pricing, sales effectiveness, and market conditions beyond their control.
               </p>
-            </div>
+            </Panel>
           </div>
-        </section>
+        </ArticleSection>
 
-        <section className="mb-16 bg-primary/10 border-2 border-primary p-8 rounded-lg">
-          <h2 className="text-3xl font-bold text-foreground mb-6">How Pattern Growth Delivers These Responsibilities</h2>
-          
-          <p className="text-lg text-foreground mb-6 leading-relaxed">
-            We deliver this strategic leadership as a senior partner who embeds in your business and treats it like our own—then leaves you with documented systems your team owns, not guidance that lives only in someone else's head.
-          </p>
+        <ArticleSection>
+          <Panel tone="sand" className="p-6 md:p-8">
+            <h2 className="text-display-2 text-foreground mb-6">How Pattern Growth Delivers These Responsibilities</h2>
 
-          <div className="bg-background p-6 rounded-lg mb-6">
-            <p className="font-semibold text-foreground mb-4">As your embedded partner, we deliver all core CMO responsibilities as systems your team keeps:</p>
-            <div className="grid md:grid-cols-2 gap-4 text-sm">
-              <ul className="space-y-2 text-foreground">
-                <li>• Strategy docs (not meeting notes)</li>
-                <li>• Competitive positioning frameworks</li>
-                <li>• ICP documentation and journey maps</li>
-                <li>• Channel strategy and budget models</li>
-                <li>• Campaign templates and playbooks</li>
-              </ul>
-              <ul className="space-y-2 text-foreground">
-                <li>• Working measurement system with data integration</li>
-                <li>• KPI frameworks and reporting templates</li>
-                <li>• Process documentation for scale</li>
-                <li>• Team training for confident execution</li>
-                <li>• Complete knowledge transfer your team keeps</li>
-              </ul>
-            </div>
-          </div>
-
-          <div className="space-y-4">
-            <p className="text-lg text-foreground">
-              Senior partners, deeply embedded, scoped to exactly what your business needs.
+            <p className="text-body-lg text-foreground mb-6 leading-relaxed">
+              We deliver this strategic leadership as a senior partner who embeds in your business and treats it like our own—then leaves you with documented systems your team owns, not guidance that lives only in someone else's head.
             </p>
-            <GetStartedButton />
-            <Link href="/fractional-cmo-services" className="inline-block text-primary hover:underline font-medium">
-              Compare models →
-            </Link>
-          </div>
-        </section>
 
-        <section>
-          <h2 className="text-3xl font-bold text-foreground mb-6">Frequently Asked Questions</h2>
-          
+            <Panel tone="warm" className="p-6 mb-6">
+              <p className="font-semibold text-foreground mb-4">As your embedded partner, we deliver all core CMO responsibilities as systems your team keeps:</p>
+              <div className="grid md:grid-cols-2 gap-4 text-sm">
+                <ul className="space-y-2 text-foreground">
+                  <li>• Strategy docs (not meeting notes)</li>
+                  <li>• Competitive positioning frameworks</li>
+                  <li>• ICP documentation and journey maps</li>
+                  <li>• Channel strategy and budget models</li>
+                  <li>• Campaign templates and playbooks</li>
+                </ul>
+                <ul className="space-y-2 text-foreground">
+                  <li>• Working measurement system with data integration</li>
+                  <li>• KPI frameworks and reporting templates</li>
+                  <li>• Process documentation for scale</li>
+                  <li>• Team training for confident execution</li>
+                  <li>• Complete knowledge transfer your team keeps</li>
+                </ul>
+              </div>
+            </Panel>
+
+            <div className="space-y-4">
+              <p className="text-body-lg text-foreground">
+                Senior partners, deeply embedded, scoped to exactly what your business needs.
+              </p>
+              <GetStartedButton />
+              <Link href="/fractional-cmo-services" className="inline-block text-primary hover:underline font-medium">
+                Compare models →
+              </Link>
+            </div>
+          </Panel>
+        </ArticleSection>
+
+        <ArticleSection>
+          <h2 className="text-display-2 text-foreground mb-6">Frequently Asked Questions</h2>
+
           <div className="space-y-6">
             <div>
               <h3 className="text-xl font-semibold text-foreground mb-2">What does a fractional CMO actually do?</h3>
@@ -381,10 +378,8 @@ export default function FractionalCMOResponsibilitiesPage() {
               </p>
             </div>
           </div>
-        </section>
-
-      </article>
-      </div>
+        </ArticleSection>
+      </ArticleLayout>
     </>
   )
 }

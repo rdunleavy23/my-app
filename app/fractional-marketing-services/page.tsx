@@ -1,6 +1,9 @@
 import { Metadata } from 'next'
 import Link from 'next/link'
 import { GetStartedButton } from '@/components/ui/get-started-button'
+import { ArticleLayout, ArticleSection } from '@/components/marketing/ArticleLayout'
+import { Panel } from '@/components/marketing/Panel'
+import { FaqList } from '@/components/marketing/FaqList'
 import { createServiceSchema, createBreadcrumbListSchema } from '@/lib/schemas'
 
 export const metadata: Metadata = {
@@ -50,28 +53,21 @@ export default function FractionalMarketingServicesPage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
       />
-      <div className="bg-background">
-      <section className="border-b border-border">
-        <div className="max-w-4xl mx-auto px-4 py-16 sm:py-20 lg:py-24">
-          <h1 className="text-4xl md:text-5xl font-bold text-foreground mb-6">
-            Fractional Marketing Services: Strategy + Execution Combined
-          </h1>
-          <p className="text-xl text-muted-foreground leading-relaxed">
-            Fractional marketing services blend strategic leadership with tactical execution at $8K-25K/month. Learn scope differences from fractional CMOs and alternatives that deliver faster.
-          </p>
-        </div>
-      </section>
+      <ArticleLayout
+        path="/fractional-marketing-services"
+        title="Fractional Marketing Services: Strategy + Execution Combined"
+        subhead={
+          <>Fractional marketing services blend strategic leadership with tactical execution at $8K-25K/month. Learn scope differences from fractional CMOs and alternatives that deliver faster.</>
+        }
+      >
+        <ArticleSection>
+          <h2 className="text-display-2 text-foreground mb-6">What Are Fractional Marketing Services?</h2>
 
-      <article className="max-w-4xl mx-auto px-4 py-12 sm:py-16">
-        
-        <section className="mb-16">
-          <h2 className="text-3xl font-bold text-foreground mb-6">What Are Fractional Marketing Services?</h2>
-          
-          <p className="text-lg text-foreground mb-6 leading-relaxed">
+          <p className="text-body-lg text-foreground mb-6">
             Fractional marketing services combine strategic marketing leadership with hands-on tactical execution. Unlike <Link href="/fractional-cmo-services" className="text-primary hover:underline">pure fractional CMO services</Link> that focus on strategy and oversight, fractional marketing teams handle both planning and implementation.
           </p>
 
-          <div className="bg-muted p-6 rounded-lg mb-6">
+          <Panel tone="warm" className="p-6 md:p-8 mb-6">
             <h3 className="text-xl font-semibold text-foreground mb-4">Key Characteristics</h3>
             <ul className="space-y-3 text-foreground">
               <li>• Strategic direction plus campaign execution</li>
@@ -80,68 +76,68 @@ export default function FractionalMarketingServicesPage() {
               <li>• 6-12 month minimum engagements typical</li>
               <li>• Replaces both fractional CMO and agency</li>
             </ul>
-          </div>
+          </Panel>
 
-          <p className="text-lg text-foreground leading-relaxed">
+          <p className="text-body-lg text-foreground">
             Fractional marketing services appeal to companies needing both strategic guidance and execution bandwidth but lacking internal resources for full marketing teams.
           </p>
-        </section>
+        </ArticleSection>
 
-        <section className="mb-16">
-          <h2 className="text-3xl font-bold text-foreground mb-6">Fractional Marketing Services vs. Fractional CMO</h2>
-          
+        <ArticleSection>
+          <h2 className="text-display-2 text-foreground mb-6">Fractional Marketing Services vs. Fractional CMO</h2>
+
           <div className="overflow-x-auto mb-6">
-            <table className="w-full border-collapse">
+            <table className="w-full">
               <thead>
-                <tr className="bg-muted">
-                  <th className="border border-border p-3 text-left">Factor</th>
-                  <th className="border border-border p-3 text-left">Fractional CMO</th>
-                  <th className="border border-border p-3 text-left">Fractional Marketing Services</th>
+                <tr className="bg-tertiary text-tertiary-foreground">
+                  <th className="p-3 text-left">Factor</th>
+                  <th className="p-3 text-left">Fractional CMO</th>
+                  <th className="p-3 text-left">Fractional Marketing Services</th>
                 </tr>
               </thead>
               <tbody>
-                <tr>
-                  <td className="border border-border p-3 font-semibold">Primary Role</td>
-                  <td className="border border-border p-3">Strategic leadership</td>
-                  <td className="border border-border p-3">Strategy + execution</td>
+                <tr className="border-t border-primary/10">
+                  <td className="p-3 font-semibold">Primary Role</td>
+                  <td className="p-3">Strategic leadership</td>
+                  <td className="p-3">Strategy + execution</td>
                 </tr>
-                <tr>
-                  <td className="border border-border p-3 font-semibold">Deliverables</td>
-                  <td className="border border-border p-3">Frameworks, guidance, oversight</td>
-                  <td className="border border-border p-3">Plans + implemented campaigns</td>
+                <tr className="border-t border-primary/10">
+                  <td className="p-3 font-semibold">Deliverables</td>
+                  <td className="p-3">Frameworks, guidance, oversight</td>
+                  <td className="p-3">Plans + implemented campaigns</td>
                 </tr>
-                <tr>
-                  <td className="border border-border p-3 font-semibold">Team Structure</td>
-                  <td className="border border-border p-3">Single executive</td>
-                  <td className="border border-border p-3">Multi-specialist team</td>
+                <tr className="border-t border-primary/10">
+                  <td className="p-3 font-semibold">Team Structure</td>
+                  <td className="p-3">Single executive</td>
+                  <td className="p-3">Multi-specialist team</td>
                 </tr>
-                <tr>
-                  <td className="border border-border p-3 font-semibold">You Need</td>
-                  <td className="border border-border p-3">Execution resources required</td>
-                  <td className="border border-border p-3">Minimal internal requirements</td>
+                <tr className="border-t border-primary/10">
+                  <td className="p-3 font-semibold">You Need</td>
+                  <td className="p-3">Execution resources required</td>
+                  <td className="p-3">Minimal internal requirements</td>
                 </tr>
-                <tr>
-                  <td className="border border-border p-3 font-semibold">Monthly Investment</td>
-                  <td className="border border-border p-3">$5K-15K</td>
-                  <td className="border border-border p-3">$8K-25K</td>
+                <tr className="border-t border-primary/10">
+                  <td className="p-3 font-semibold">Monthly Investment</td>
+                  <td className="p-3">$5K-15K</td>
+                  <td className="p-3">$8K-25K</td>
                 </tr>
-                <tr>
-                  <td className="border border-border p-3 font-semibold">Best For</td>
-                  <td className="border border-border p-3">Companies with execution teams</td>
-                  <td className="border border-border p-3">Companies needing full service</td>
+                <tr className="border-t border-primary/10">
+                  <td className="p-3 font-semibold">Best For</td>
+                  <td className="p-3">Companies with execution teams</td>
+                  <td className="p-3">Companies needing full service</td>
                 </tr>
               </tbody>
             </table>
           </div>
 
-          <p className="text-lg text-foreground leading-relaxed">
+          <p className="text-body-lg text-foreground">
             The higher cost of fractional marketing services reflects broader scope. You're buying a full marketing function, not just executive guidance.
           </p>
-        </section>
+        </ArticleSection>
 
-        <section className="mb-16">
-          <h2 className="text-3xl font-bold text-foreground mb-6">What Fractional Marketing Services Include</h2>
-          
+        <ArticleSection>
+          <h2 className="text-display-2 text-foreground mb-6">What Fractional Marketing Services Include</h2>
+
           <div className="space-y-8">
             <div>
               <h3 className="text-xl font-semibold text-foreground mb-4">Strategic Planning and Direction</h3>
@@ -155,7 +151,7 @@ export default function FractionalMarketingServicesPage() {
               <p className="text-foreground mb-3 leading-relaxed">
                 Unlike pure advisory, fractional marketing teams build and launch campaigns. This includes content creation, ad development, landing page design, email sequences, and campaign management.
               </p>
-              <div className="bg-muted p-4 rounded-lg">
+              <Panel tone="warm" className="p-6">
                 <p className="text-sm font-semibold text-foreground mb-2">Typical execution work:</p>
                 <ul className="text-sm text-foreground space-y-1">
                   <li>• Content writing and design</li>
@@ -165,7 +161,7 @@ export default function FractionalMarketingServicesPage() {
                   <li>• Social media management</li>
                   <li>• SEO and content marketing</li>
                 </ul>
-              </div>
+              </Panel>
             </div>
 
             <div>
@@ -189,13 +185,13 @@ export default function FractionalMarketingServicesPage() {
               </p>
             </div>
           </div>
-        </section>
+        </ArticleSection>
 
-        <section className="mb-16">
-          <h2 className="text-3xl font-bold text-foreground mb-6">Fractional Marketing Services Pricing Models</h2>
-          
+        <ArticleSection>
+          <h2 className="text-display-2 text-foreground mb-6">Fractional Marketing Services Pricing Models</h2>
+
           <div className="space-y-6 mb-8">
-            <div className="border border-border p-6 rounded-lg">
+            <Panel tone="warm" className="p-6 md:p-8">
               <div className="flex justify-between items-start mb-3">
                 <h3 className="text-lg font-semibold text-foreground">Basic Package</h3>
                 <span className="text-xl font-bold text-foreground">$8K-12K/month</span>
@@ -206,9 +202,9 @@ export default function FractionalMarketingServicesPage() {
               <p className="text-xs text-muted-foreground">
                 Best for: Companies needing strategic guidance with some execution help
               </p>
-            </div>
+            </Panel>
 
-            <div className="border border-border p-6 rounded-lg bg-accent/20">
+            <Panel tone="sand" className="p-6 md:p-8">
               <div className="flex justify-between items-start mb-3">
                 <h3 className="text-lg font-semibold text-foreground">Standard Package</h3>
                 <span className="text-xl font-bold text-foreground">$12K-18K/month</span>
@@ -219,9 +215,9 @@ export default function FractionalMarketingServicesPage() {
               <p className="text-xs text-muted-foreground">
                 Best for: Most growth-stage companies replacing full marketing function
               </p>
-            </div>
+            </Panel>
 
-            <div className="border border-border p-6 rounded-lg">
+            <Panel tone="warm" className="p-6 md:p-8">
               <div className="flex justify-between items-start mb-3">
                 <h3 className="text-lg font-semibold text-foreground">Premium Package</h3>
                 <span className="text-xl font-bold text-foreground">$18K-25K+/month</span>
@@ -232,10 +228,10 @@ export default function FractionalMarketingServicesPage() {
               <p className="text-xs text-muted-foreground">
                 Best for: Companies needing extensive marketing operations with minimal internal resources
               </p>
-            </div>
+            </Panel>
           </div>
 
-          <div className="bg-muted p-6 rounded-lg">
+          <Panel tone="warm" className="p-6 md:p-8">
             <h3 className="font-semibold text-foreground mb-3">What Drives Pricing Variation</h3>
             <ul className="space-y-2 text-foreground text-sm">
               <li>• Number of channels managed simultaneously</li>
@@ -245,14 +241,14 @@ export default function FractionalMarketingServicesPage() {
               <li>• Reporting sophistication and frequency</li>
               <li>• Level of strategic support included</li>
             </ul>
-          </div>
-        </section>
+          </Panel>
+        </ArticleSection>
 
-        <section className="mb-16">
-          <h2 className="text-3xl font-bold text-foreground mb-6">When Fractional Marketing Services Make Sense</h2>
-          
+        <ArticleSection>
+          <h2 className="text-display-2 text-foreground mb-6">When Fractional Marketing Services Make Sense</h2>
+
           <div className="grid md:grid-cols-2 gap-6 mb-6">
-            <div className="bg-accent/30 p-6 rounded-lg">
+            <Panel tone="warm" className="p-6 md:p-8">
               <h3 className="font-semibold text-foreground mb-4">Choose fractional marketing services if:</h3>
               <ul className="space-y-2 text-foreground text-sm">
                 <li>• You lack internal marketing resources entirely</li>
@@ -262,9 +258,9 @@ export default function FractionalMarketingServicesPage() {
                 <li>• Budget supports $10K-20K monthly ongoing</li>
                 <li>• You're comfortable with 12+ month commitment</li>
               </ul>
-            </div>
+            </Panel>
 
-            <div className="bg-muted p-6 rounded-lg border-l-4 border-border">
+            <Panel tone="sand" className="p-6 md:p-8">
               <h3 className="font-semibold text-foreground mb-4">Consider a senior partnership if:</h3>
               <ul className="space-y-2 text-foreground text-sm">
                 <li>• You have a strong execution team and need strategy</li>
@@ -274,19 +270,19 @@ export default function FractionalMarketingServicesPage() {
                 <li>• Deep understanding of your business matters</li>
                 <li>• You want an engagement scoped to your needs</li>
               </ul>
-            </div>
+            </Panel>
           </div>
-        </section>
+        </ArticleSection>
 
-        <section className="mb-16 bg-primary/10 border-2 border-primary p-8 rounded-lg">
-          <h2 className="text-3xl font-bold text-foreground mb-6">The Pattern Growth Partnership</h2>
-          
-          <p className="text-lg text-foreground mb-6 leading-relaxed">
-            Fractional marketing services solve the resource problem, but they often work at a distance. Pattern Growth takes a different approach: senior partners embed in your business, learn it deeply, and build a custom strategy your team owns—so the value stays with you.
-          </p>
+        <ArticleSection>
+          <Panel tone="sand" className="p-6 md:p-8">
+            <h2 className="text-display-2 text-foreground mb-6">The Pattern Growth Partnership</h2>
 
-          <div className="bg-background p-6 rounded-lg mb-6">
-            <div className="grid md:grid-cols-2 gap-6">
+            <p className="text-body-lg text-foreground mb-6">
+              Fractional marketing services solve the resource problem, but they often work at a distance. Pattern Growth takes a different approach: senior partners embed in your business, learn it deeply, and build a custom strategy your team owns—so the value stays with you.
+            </p>
+
+            <div className="grid md:grid-cols-2 gap-6 mb-6">
               <div>
                 <h3 className="font-semibold text-foreground mb-3">Fractional Marketing Services</h3>
                 <ul className="space-y-2 text-foreground text-sm">
@@ -298,8 +294,8 @@ export default function FractionalMarketingServicesPage() {
                   <li>• Stops when contract ends</li>
                 </ul>
               </div>
-              
-              <div className="bg-primary/10 p-4 rounded">
+
+              <Panel tone="warm" className="p-4">
                 <h3 className="font-semibold text-foreground mb-3">Pattern Growth Partnership</h3>
                 <ul className="space-y-2 text-foreground text-sm">
                   <li>• Custom-scoped to your needs</li>
@@ -309,94 +305,99 @@ export default function FractionalMarketingServicesPage() {
                   <li>• Systems that stay with you</li>
                   <li>• A partner you can call on</li>
                 </ul>
-              </div>
+              </Panel>
             </div>
-          </div>
+
+            <div className="space-y-4">
+              <p className="text-body-lg text-foreground">
+                Senior expertise. Deep understanding. A custom strategy your team owns—and a partner you can call on.
+              </p>
+              <GetStartedButton />
+              <Link
+                href="/#contact"
+                className="inline-block text-primary hover:underline font-medium"
+              >
+                Schedule Fit Call →
+              </Link>
+            </div>
+          </Panel>
+        </ArticleSection>
+
+        <ArticleSection>
+          <h2 className="text-display-2 text-foreground mb-6">Evaluating Fractional Marketing Service Providers</h2>
 
           <div className="space-y-4">
-            <p className="text-lg text-foreground">
-              Senior expertise. Deep understanding. A custom strategy your team owns—and a partner you can call on.
-            </p>
-            <GetStartedButton />
-            <Link 
-              href="/#contact" 
-              className="inline-block text-primary hover:underline font-medium"
-            >
-              Schedule Fit Call →
-            </Link>
-          </div>
-        </section>
-
-        <section className="mb-16">
-          <h2 className="text-3xl font-bold text-foreground mb-6">Evaluating Fractional Marketing Service Providers</h2>
-          
-          <div className="space-y-4">
-            <div className="border-l-4 border-primary pl-4">
+            <Panel tone="sand" className="p-6 md:p-8">
               <h3 className="font-semibold text-foreground mb-2">What deliverables do I actually own?</h3>
               <p className="text-foreground text-sm">
                 Most fractional marketing services provide execution but limited documentation. When contracts end, processes and knowledge leave with the team. Demand frameworks, playbooks, and systems you can run independently.
               </p>
-            </div>
+            </Panel>
 
-            <div className="border-l-4 border-primary pl-4">
+            <Panel tone="sand" className="p-6 md:p-8">
               <h3 className="font-semibold text-foreground mb-2">Who's actually doing the work?</h3>
               <p className="text-foreground text-sm">
                 Some providers use senior strategists for sales but junior execution teams for delivery. Understand exactly who handles strategy vs. implementation and their experience levels.
               </p>
-            </div>
+            </Panel>
 
-            <div className="border-l-4 border-primary pl-4">
+            <Panel tone="sand" className="p-6 md:p-8">
               <h3 className="font-semibold text-foreground mb-2">What's the transition plan if this ends?</h3>
               <p className="text-foreground text-sm">
                 Ask how knowledge transfers, what documentation you receive, and whether you can continue execution independently. Poor handoff processes create expensive dependencies.
               </p>
-            </div>
+            </Panel>
 
-            <div className="border-l-4 border-primary pl-4">
+            <Panel tone="sand" className="p-6 md:p-8">
               <h3 className="font-semibold text-foreground mb-2">How do you measure success?</h3>
               <p className="text-foreground text-sm">
                 Demand specific KPIs, reporting cadence, and accountability structures. Vague success criteria enable mediocre performance without consequences.
               </p>
-            </div>
+            </Panel>
           </div>
-        </section>
+        </ArticleSection>
 
-        <section>
-          <h2 className="text-3xl font-bold text-foreground mb-6">Frequently Asked Questions</h2>
-          
-          <div className="space-y-6">
-            <div>
-              <h3 className="text-xl font-semibold text-foreground mb-2">What's the difference between fractional marketing services and agencies?</h3>
-              <p className="text-foreground leading-relaxed">
-                Fractional marketing services act as your marketing department, providing strategy plus execution. Agencies execute campaigns you direct. Fractional services offer strategic leadership agencies don't, but cost more than pure execution vendors.
-              </p>
-            </div>
+        <ArticleSection>
+          <h2 className="text-display-2 text-foreground mb-6">Frequently Asked Questions</h2>
 
-            <div>
-              <h3 className="text-xl font-semibold text-foreground mb-2">How much do fractional marketing services typically cost?</h3>
-              <p className="text-foreground leading-relaxed">
-                Typical pricing ranges from $8K-25K monthly depending on scope, channels managed, and service complexity. Basic packages start around $8K-12K, standard full-service runs $12K-18K, and premium comprehensive services reach $18K-25K+. Most require 6-12 month minimum commitments.
-              </p>
-            </div>
-
-            <div>
-              <h3 className="text-xl font-semibold text-foreground mb-2">Can fractional marketing services replace a full marketing team?</h3>
-              <p className="text-foreground leading-relaxed">
-                Fractional services can replace or supplement internal marketing teams for companies lacking resources to hire full departments. They provide strategy, execution, and reporting that would typically require multiple full-time employees, but you remain dependent on the vendor relationship.
-              </p>
-            </div>
-
-            <div>
-              <h3 className="text-xl font-semibold text-foreground mb-2">What happens when fractional marketing contracts end?</h3>
-              <p className="text-foreground leading-relaxed">
-                When contracts end, execution stops unless you've built internal capabilities or hired replacements. The transition quality depends on documentation and knowledge transfer provided. Many companies find themselves needing to re-engage vendors or start from scratch, creating expensive cycles.
-              </p>
-            </div>
-          </div>
-        </section>
-
-      </article>
-      </div>
+          <FaqList
+            items={[
+              {
+                question: "What's the difference between fractional marketing services and agencies?",
+                answer: (
+                  <p>
+                    Fractional marketing services act as your marketing department, providing strategy plus execution. Agencies execute campaigns you direct. Fractional services offer strategic leadership agencies don't, but cost more than pure execution vendors.
+                  </p>
+                ),
+              },
+              {
+                question: "How much do fractional marketing services typically cost?",
+                answer: (
+                  <p>
+                    Typical pricing ranges from $8K-25K monthly depending on scope, channels managed, and service complexity. Basic packages start around $8K-12K, standard full-service runs $12K-18K, and premium comprehensive services reach $18K-25K+. Most require 6-12 month minimum commitments.
+                  </p>
+                ),
+              },
+              {
+                question: "Can fractional marketing services replace a full marketing team?",
+                answer: (
+                  <p>
+                    Fractional services can replace or supplement internal marketing teams for companies lacking resources to hire full departments. They provide strategy, execution, and reporting that would typically require multiple full-time employees, but you remain dependent on the vendor relationship.
+                  </p>
+                ),
+              },
+              {
+                question: "What happens when fractional marketing contracts end?",
+                answer: (
+                  <p>
+                    When contracts end, execution stops unless you've built internal capabilities or hired replacements. The transition quality depends on documentation and knowledge transfer provided. Many companies find themselves needing to re-engage vendors or start from scratch, creating expensive cycles.
+                  </p>
+                ),
+              },
+            ]}
+          />
+        </ArticleSection>
+      </ArticleLayout>
     </>
   )
 }

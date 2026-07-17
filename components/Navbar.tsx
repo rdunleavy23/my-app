@@ -127,9 +127,9 @@ export default function Navbar() {
   };
 
   return (
-    <header className={`sticky top-0 z-[60] border-b transition-colors duration-200 ${scrolled ? 'border-primary-foreground/10' : 'border-transparent'} bg-primary dark:bg-accent-deep-navy backdrop-blur header-navy`}>
-      <div className="mx-auto w-full max-w-6xl pl-3 pr-4 sm:pl-8 sm:pr-6">
-        <div className="flex h-14 items-center justify-between gap-6">
+    <header className={`sticky top-0 z-[60] border-b transition-colors duration-200 ${scrolled ? 'border-primary/10' : 'border-transparent'} bg-tertiary dark:bg-accent-deep-navy backdrop-blur`}>
+      <div className="mx-auto w-full max-w-page px-6 lg:px-8">
+        <div className="flex h-16 md:h-20 items-center justify-between gap-6">
           {/* Logo: 44px mobile (~211px wide, accounts for 4.79:1 wordmark), 56px desktop - Pattern Growth is 4.8x wider than Superside */}
           {/* Left padding: 12px mobile (closer to corner with breathing room), 32px desktop; increased gap to hamburger menu (24px) */}
           {/* Logo container constrained to prevent overflow */}
@@ -139,7 +139,7 @@ export default function Navbar() {
           <nav className="hidden md:flex items-center space-x-6" aria-label="Primary navigation">
             <Link
               href="/about"
-              className={`text-sm h-12 flex items-center px-4 py-2 rounded-full hover:bg-primary-foreground/10 transition-colors duration-200 ${pathname === '/about' ? 'text-tertiary underline underline-offset-8 decoration-2 decoration-accent-golden' : 'text-tertiary/80 hover:text-tertiary'}`}
+              className={`text-sm h-12 flex items-center px-4 py-2 rounded-full hover:bg-primary/5 transition-colors duration-200 ${pathname === '/about' ? 'text-foreground underline underline-offset-8 decoration-2 decoration-accent-golden' : 'text-foreground/70 hover:text-foreground'}`}
               aria-current={pathname === '/about' ? 'page' : undefined}
               onClick={() => handleNavClick('About', '/about')}
             >
@@ -147,7 +147,7 @@ export default function Navbar() {
             </Link>
             <Link
               href="/process"
-              className={`text-sm h-12 flex items-center px-4 py-2 rounded-full hover:bg-primary-foreground/10 transition-colors duration-200 ${pathname === '/process' ? 'text-tertiary underline underline-offset-8 decoration-2 decoration-accent-golden' : 'text-tertiary/80 hover:text-tertiary'}`}
+              className={`text-sm h-12 flex items-center px-4 py-2 rounded-full hover:bg-primary/5 transition-colors duration-200 ${pathname === '/process' ? 'text-foreground underline underline-offset-8 decoration-2 decoration-accent-golden' : 'text-foreground/70 hover:text-foreground'}`}
               aria-current={pathname === '/process' ? 'page' : undefined}
               onClick={() => handleNavClick('Process', '/process')}
             >
@@ -180,7 +180,7 @@ export default function Navbar() {
               <SheetContent
                 side="top"
                 showClose={false}
-                className="w-screen rounded-none border-0 p-0 bg-primary !top-14 max-h-[calc(100vh-104px)] overflow-y-auto"
+                className="w-screen rounded-none border-0 p-0 bg-tertiary !top-16 max-h-[calc(100vh-104px)] overflow-y-auto"
                 id="mobile-menu"
                 role="dialog"
                 aria-modal="true"
@@ -199,7 +199,7 @@ export default function Navbar() {
                           closeMenu();
                           handleMobileNavClick('About', '/about');
                         }}
-                        className="mobile-menu-item mobile-menu-focus block text-[26px] font-semibold transition-colors focus:outline-none focus:ring-2 focus:ring-primary-foreground focus:ring-offset-2 py-6 border-b border-border/30 text-primary-foreground"
+                        className="mobile-menu-item mobile-menu-focus block text-[26px] font-semibold transition-colors focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 py-6 border-b border-primary/10 text-foreground"
                         aria-current={pathname === '/about' ? 'page' : undefined}
                       >
                         About
@@ -210,7 +210,7 @@ export default function Navbar() {
                           closeMenu();
                           handleMobileNavClick('Process', '/process');
                         }}
-                        className="mobile-menu-item mobile-menu-focus block text-[26px] font-semibold transition-colors focus:outline-none focus:ring-2 focus:ring-primary-foreground focus:ring-offset-2 py-6 border-b border-border/30 text-primary-foreground"
+                        className="mobile-menu-item mobile-menu-focus block text-[26px] font-semibold transition-colors focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 py-6 border-b border-primary/10 text-foreground"
                         aria-current={pathname === '/process' ? 'page' : undefined}
                       >
                         Process

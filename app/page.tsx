@@ -131,18 +131,18 @@ export default function HomePage() {
           }
           cta={<GetStartedButton />}
         >
-          <div className="mt-14 grid grid-cols-1 sm:grid-cols-3 gap-8 text-sm">
-            <div className="border-t-2 border-primary pt-4">
-              <p className="text-primary font-semibold mb-1">Senior partners only</p>
-              <p className="text-primary/80">The person you meet on the first call is the person doing the work. No handoffs, no junior teams.</p>
+          <div className="mt-20 lg:mt-28 grid grid-cols-1 sm:grid-cols-3 gap-10 sm:gap-8 text-sm">
+            <div className="border-t border-primary/20 pt-5">
+              <p className="eyebrow mb-2">Senior partners only</p>
+              <p className="text-muted-foreground leading-relaxed">The person you meet on the first call is the person doing the work. No handoffs, no junior teams.</p>
             </div>
-            <div className="border-t-2 border-primary pt-4">
-              <p className="text-primary font-semibold mb-1">Deeply embedded</p>
-              <p className="text-primary/80">We learn your business&nbsp;&mdash; your product, your customers, your numbers&nbsp;&mdash; until we think like you do.</p>
+            <div className="border-t border-primary/20 pt-5">
+              <p className="eyebrow mb-2">Deeply embedded</p>
+              <p className="text-muted-foreground leading-relaxed">We learn your business&nbsp;&mdash; your product, your customers, your numbers&nbsp;&mdash; until we think like you do.</p>
             </div>
-            <div className="border-t-2 border-primary pt-4">
-              <p className="text-primary font-semibold mb-1">Yours, always</p>
-              <p className="text-primary/80">The strategy, playbooks, and systems: built in your voice, living in your tools, yours to keep.</p>
+            <div className="border-t border-primary/20 pt-5">
+              <p className="eyebrow mb-2">Yours, always</p>
+              <p className="text-muted-foreground leading-relaxed">The strategy, playbooks, and systems: built in your voice, living in your tools, yours to keep.</p>
             </div>
           </div>
         </PageHero>

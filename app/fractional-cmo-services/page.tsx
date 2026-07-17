@@ -1,8 +1,9 @@
 // app/fractional-cmo-services/page.tsx
 import type { Metadata } from "next"
 import { createServiceSchema, createWebPageSchema, createFAQSchema, createBreadcrumbListSchema } from "@/lib/schemas"
-import Breadcrumbs from "@/components/ui/breadcrumbs"
-import { GetStartedButton } from "@/components/ui/get-started-button"
+import { ArticleLayout, ArticleSection } from "@/components/marketing/ArticleLayout"
+import { Panel } from "@/components/marketing/Panel"
+import { CtaBand } from "@/components/marketing/CtaBand"
 
 export const metadata: Metadata = {
   title: "Which Businesses Should Choose an 8-Week Marketing Sprint",
@@ -148,28 +149,30 @@ export default function FractionalCMOServicesPage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(additionalFAQSchema) }}
       />
 
-      <Breadcrumbs
-        items={[
-          { label: "Home", href: "/" },
-          { label: "Fractional CMO Services", href: "/fractional-cmo-services" }
-        ]}
-      />
+      <ArticleLayout
+        path="/fractional-cmo-services"
+        title="Which Businesses Should Choose an 8-Week Marketing Sprint"
+        subhead={
+          <>Not every company needs ongoing CMO services. An 8-week marketing sprint works best for businesses ready to build complete marketing infrastructure without permanent executive overhead.</>
+        }
+        cta={
+          <CtaBand
+            title={<>See if we&apos;re a fit</>}
+            body={
+              <>Let&apos;s talk about where you are, where you need to be, and whether a senior, embedded partnership makes sense for your business.</>
+            }
+            note={null}
+          />
+        }
+      >
+        <ArticleSection>
+          <h2 className="text-display-2 text-foreground mb-6">Businesses That Should Choose an 8-Week Sprint</h2>
 
-      <section className="container mx-auto max-w-4xl px-4 py-16 sm:py-20">
-        <h1 className="text-4xl font-bold tracking-tight mb-6">Which Businesses Should Choose an 8-Week Marketing Sprint</h1>
-
-        <div className="prose prose-lg max-w-none">
-          <p className="text-xl text-muted-foreground mb-8 leading-relaxed">
-            Not every company needs ongoing CMO services. An 8-week marketing sprint works best for businesses ready to build complete marketing infrastructure without permanent executive overhead.
-          </p>
-
-          <h2 className="text-3xl font-bold text-foreground mb-6">Businesses That Should Choose an 8-Week Sprint</h2>
-
-          <p className="text-lg text-foreground mb-8">
+          <p className="text-body-lg text-foreground mb-8">
             We focus on $1M-$5M companies that need a "Pattern Breaker" to build marketing infrastructure without the permanent executive overhead. These are businesses where traditional fractional CMO retainers create more problems than they solve.
           </p>
 
-          <div className="bg-muted/50 border border-border rounded-lg p-6 mb-8">
+          <Panel tone="warm" className="p-6 md:p-8 mb-8">
             <h3 className="text-xl font-semibold text-foreground mb-4">Fractional CMO Retainer Model</h3>
             <ul className="space-y-3 text-foreground">
               <li className="flex items-start gap-3">
@@ -185,9 +188,9 @@ export default function FractionalCMOServicesPage() {
                 <span>Includes "hidden coordination tax" of 3-5 hours/week of internal team time</span>
               </li>
             </ul>
-          </div>
+          </Panel>
 
-          <div className="bg-primary/5 border border-primary/20 rounded-lg p-6 mb-8">
+          <Panel tone="sand" className="p-6 md:p-8 mb-8">
             <h3 className="text-xl font-semibold text-foreground mb-4">Pattern Growth Partnership Model</h3>
             <ul className="space-y-3 text-foreground">
               <li className="flex items-start gap-3">
@@ -203,59 +206,51 @@ export default function FractionalCMOServicesPage() {
                 <span>A complete, custom marketing strategy in 8 weeks, scoped to exactly what you need</span>
               </li>
             </ul>
-          </div>
+          </Panel>
 
-          <h2 className="text-3xl font-bold text-foreground mb-6">The Comparison That Matters</h2>
+          <h2 className="text-display-2 text-foreground mb-6">The Comparison That Matters</h2>
 
           <div className="overflow-x-auto">
-            <table className="w-full border-collapse border border-border bg-card">
+            <table className="w-full border-collapse border border-primary/10 bg-card">
               <thead>
                 <tr className="bg-muted/50">
-                  <th className="border border-border p-4 text-left font-semibold">What Matters</th>
-                  <th className="border border-border p-4 text-left font-semibold">Fractional CMO Retainer</th>
-                  <th className="border border-border p-4 text-left font-semibold">8-Week Strategy Sprint</th>
+                  <th className="border border-primary/10 p-4 text-left font-semibold">What Matters</th>
+                  <th className="border border-primary/10 p-4 text-left font-semibold">Fractional CMO Retainer</th>
+                  <th className="border border-primary/10 p-4 text-left font-semibold">8-Week Strategy Sprint</th>
                 </tr>
               </thead>
               <tbody>
                 <tr>
-                  <td className="border border-border p-4 font-medium">Speed to Value</td>
-                  <td className="border border-border p-4 text-muted-foreground">3-6 months to provide full value</td>
-                  <td className="border border-border p-4 text-primary font-medium">Dashboard live by week 6</td>
+                  <td className="border border-primary/10 p-4 font-medium">Speed to Value</td>
+                  <td className="border border-primary/10 p-4 text-muted-foreground">3-6 months to provide full value</td>
+                  <td className="border border-primary/10 p-4 text-primary font-medium">Dashboard live by week 6</td>
                 </tr>
                 <tr className="bg-muted/20">
-                  <td className="border border-border p-4 font-medium">Ownership</td>
-                  <td className="border border-border p-4 text-muted-foreground">Dependent on consultant</td>
-                  <td className="border border-border p-4 text-primary font-medium">You own frameworks, dashboards, playbooks</td>
+                  <td className="border border-primary/10 p-4 font-medium">Ownership</td>
+                  <td className="border border-primary/10 p-4 text-muted-foreground">Dependent on consultant</td>
+                  <td className="border border-primary/10 p-4 text-primary font-medium">You own frameworks, dashboards, playbooks</td>
                 </tr>
                 <tr>
-                  <td className="border border-border p-4 font-medium">Pricing Approach</td>
-                  <td className="border border-border p-4 text-muted-foreground">$5k-$15k/month, open-ended</td>
-                  <td className="border border-border p-4 text-primary font-medium">Custom-scoped to your needs</td>
+                  <td className="border border-primary/10 p-4 font-medium">Pricing Approach</td>
+                  <td className="border border-primary/10 p-4 text-muted-foreground">$5k-$15k/month, open-ended</td>
+                  <td className="border border-primary/10 p-4 text-primary font-medium">Custom-scoped to your needs</td>
                 </tr>
                 <tr className="bg-muted/20">
-                  <td className="border border-border p-4 font-medium">Documentation Handoff</td>
-                  <td className="border border-border p-4 text-muted-foreground">Knowledge leaves with consultant</td>
-                  <td className="border border-border p-4 text-primary font-medium">Complete system your team owns and runs</td>
+                  <td className="border border-primary/10 p-4 font-medium">Documentation Handoff</td>
+                  <td className="border border-primary/10 p-4 text-muted-foreground">Knowledge leaves with consultant</td>
+                  <td className="border border-primary/10 p-4 text-primary font-medium">Complete system your team owns and runs</td>
                 </tr>
               </tbody>
             </table>
           </div>
 
-          <div className="mt-8 p-6 bg-tertiary/50 border border-tertiary rounded-lg">
+          <Panel tone="warm" className="p-6 md:p-8 mt-8">
             <p className="text-foreground font-medium mb-2">
               <strong>The Pattern Growth Difference:</strong> Senior partners embed in your business and treat it like their own, then leave your team with a custom system you own—a lasting partnership, scoped to exactly what you need.
             </p>
-          </div>
-
-          <div className="mt-12 text-center">
-            <h2 className="text-2xl font-bold text-foreground mb-3">See if we&apos;re a fit</h2>
-            <p className="text-muted-foreground mb-6 max-w-2xl mx-auto">
-              Let&apos;s talk about where you are, where you need to be, and whether a senior, embedded partnership makes sense for your business.
-            </p>
-            <GetStartedButton />
-          </div>
-        </div>
-      </section>
+          </Panel>
+        </ArticleSection>
+      </ArticleLayout>
     </>
   )
 }

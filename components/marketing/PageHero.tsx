@@ -49,7 +49,7 @@ export function PageHero({
       )}
       <div
         className={cn(
-          "relative mx-auto px-6 lg:px-8 pt-16 pb-20 lg:pt-24 lg:pb-28",
+          "relative mx-auto px-6 lg:px-8 pt-16 pb-20 lg:pt-28 lg:pb-32",
           width === "page" ? "max-w-page" : "max-w-3xl"
         )}
       >
