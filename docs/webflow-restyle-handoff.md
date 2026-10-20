@@ -9,39 +9,18 @@ Webflow Designer already persists unpublished work. This file is the chat handof
 
 ## Where we stopped
 
-**Paused 2026-10-19 ~22:57 CT.** Another Cursor agent is still running step 6. Do not write to Webflow until that finishes (risk of double Global Styles inserts / fighting Navbar variants).
+**2026-10-19 ~23:00 CT.** Steps 6–10 written. Designer MCP timed out after About snapshots. **Not published.**
 
-Read-only snapshot from this session (no writes):
+Reopen Designer: [Pattern 3.0 with MCP app](https://pattern-3-0.design.webflow.com?app=dc8209c65e3ec02254d15275ca056539c89f6d15741893a0adf29ad6f381eb99)
 
-| Page | Global Styles | Navbar variant |
-|---|---|---|
-| Home | yes | Quiet `3bf0a794…` |
-| About `6a7959909f5eb4341d05ef98` | yes (`2b1ef118…`) | Quiet |
-| Case Study | yes (`fc727bcc…`) | Quiet (`92ca7342…`) |
-| Terms | yes (`0f7808ff…`) | Quiet (`df1b1092…`) |
-| Privacy | yes (`b8b99d8c…`) | **still Base** (`b28ec4cf…`) |
-| 404 `6a76384b2e7350a26c98d036` | query errored | unknown |
-
-About sections still Relume schemes (next after step 6 is clean):
-- header28 `52796f6c…ea32` → `section_header28 color-scheme-2`
-- layout373 `50b9a536…eb41b` → `section_layout373 color-scheme-5` (navy)
-- layout485 `71bf1009…0515` → `section_layout485 color-scheme-2`
-- testimonial17 `b0eac534…ff87` and `970326fe…641e` → `color-scheme-3`
-- H1 is an h1 tag with class `heading-style-h1` (`52796f6c…ea29`)
-
-| Step | What | Status |
-|---|---|---|
-| Styles | `pg-*` combos created, Relume bases untouched | Done |
-| Nav | Quiet cream bar | Home, About, Case Study, Terms. Privacy still Base. Inner Quiet logo/hamburger did not paint via MCP |
-| Hero | White, DM Sans 58/400 H1, ghost pill, See Our Work hidden | Done |
-| Benefits / Process / Testimonials / CTA | Home restyled | Done (Home only) |
-| Footer | `pg-footer-cream` on definition | Done (all 5) |
-| 6 | GS + Quiet as default | In progress on other agent. Privacy nav may still need Quiet |
-| 7–8 | About sections + type/buttons | After 6 |
-| 9 | Case Study type/buttons | After About |
-| 10 | Terms / Privacy headings | After Case Study |
-| 11 | Nav contrast in Designer | Logo Brightness 0, Contact Daintree, hamburger Daintree, Quiet selected |
-| 13 | Cleanup + publish | Only when user says publish |
+| Step | Status |
+|---|---|
+| 6 GS + Quiet default | Done. GS on CS/Terms/Privacy/404 too. All 5 Navbars Quiet. 404 has no Navbar. |
+| 7–8 About | Classes written. Hero `pg-hero-white` + `pg-hero-title`. Team testimonials `pg-testimonials-white` (avoids cream-on-cream). How we work `pg-benefits-cream`. Process `pg-process-white`. Bottom testimonials `pg-testimonials-cream`. h2s `pg-section-title`. h3s `pg-card-title-sm`. Typeform `button pg-pill-solid`. **Canvas snapshot of How we work still looked navy** — likely stale; no `color-scheme-5` remains on About. Reload canvas and check. |
+| 9 Case Study | H1 `pg-hero-title`, tagline `pg-kicker`, h2s `pg-section-title`, h3s `pg-card-title-sm`, Book a call `pg-pill-solid`, Typeform `pg-pill`. Slug still `camp-huawni`. |
+| 10 Legal | `legal-h1` / `legal-h2` now Heading font + weight 400 (affects Terms and Privacy). |
+| 11 Nav contrast | Still Designer-only on Quiet: logo Brightness 0, Contact Daintree, hamburger Daintree, cream mobile panel. White logo/Contact/hamburger on cream on all 5 pages. |
+| 13 Publish | Only when user types `publish` |
 
 ## Locked system
 
@@ -66,7 +45,7 @@ About sections still Relume schemes (next after step 6 is clean):
 | Thing | Id |
 |---|---|
 | Home | `6a76384b2e7350a26c98d033` |
-| About | (list_pages) |
+| About | `6a7959909f5eb4341d05ef98` |
 | Case Study | `6a795e171ba24d9d601abb49` |
 | Terms | `6a88aa3ffb198900b4bbb572` |
 | Privacy | `6a88aa3eb041b0f3fb455f7d` |
@@ -112,7 +91,8 @@ Home element prefix: `5545568a-f09d-80c9-6912-537b62c2`
 | `pg-kicker` | standalone | Process taglines |
 | `pg-process-white` | combo on `section_layout485` | Home Process |
 | `pg-process-number` | combo on `layout485_number` (+ mobile chain) | Koromiko 400 |
-| `pg-testimonials-cream` | combo on `section_testimonial17` | Home |
+| `pg-testimonials-cream` | combo on `section_testimonial17` | Home + About bottom |
+| `pg-testimonials-white` | combo on `section_testimonial17` | About team block (so it doesn't stack cream with How we work) |
 | `pg-cta-white` | combo on `section_cta45` | Home |
 | `pg-cta-card` | combo on `cta45_card` | Home |
 | `pg-footer-cream` | combo on `footer7_component` | all 5 pages |
