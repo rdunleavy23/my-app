@@ -1,4 +1,5 @@
 import { Metadata } from 'next'
+import { openGraphImages, twitterImages } from "@/lib/social"
 import Link from 'next/link'
 import { GetStartedButton } from '@/components/ui/get-started-button'
 import { createServiceSchema, createBreadcrumbListSchema } from '@/lib/schemas'
@@ -11,10 +12,12 @@ export const metadata: Metadata = {
     url: 'https://www.patterngrowth.com/fractional-marketing-services',
     title: 'Fractional Marketing Services: Retainers vs Complete Sprints',
     description: 'Fractional marketing services: part-time expertise on retainer. Compare with 8-week sprints delivering complete systems with full ownership transfer.',
-    siteName: 'Pattern Growth'
+    siteName: 'Pattern Growth',
+    images: openGraphImages,
   },
   twitter: {
     card: 'summary_large_image',
+    images: twitterImages,
     title: 'Fractional Marketing Services: Retainers vs Complete Sprints',
     description: 'Fractional marketing services: part-time expertise on retainer. Compare with 8-week sprints delivering complete systems with full ownership transfer.'
   },

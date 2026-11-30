@@ -1,4 +1,5 @@
 import type { Metadata } from "next"
+import { openGraphImages } from "@/lib/social"
 import Link from "next/link"
 import { ChevronDown } from "lucide-react"
 import { GetStartedButton } from "@/components/ui/get-started-button"
@@ -27,6 +28,7 @@ export const metadata: Metadata = {
     description: "Senior partners only, no agency layers. We learn your business, build the strategy with you, and take marketing off your plate.",
     type: "website",
     siteName: "Pattern Growth",
+    images: openGraphImages,
   },
 }
 

@@ -1,4 +1,5 @@
 import { Metadata } from 'next'
+import { openGraphImages, twitterImages } from "@/lib/social"
 import Link from 'next/link'
 import { GetStartedButton } from '@/components/ui/get-started-button'
 import Breadcrumbs, { generateBreadcrumbs } from '@/components/ui/breadcrumbs'
@@ -17,10 +18,12 @@ export const metadata: Metadata = {
     url: 'https://www.patterngrowth.com/fractional-cmo-hourly-rate',
     title: 'Fractional CMO Cost: Hourly Rates vs Fixed-Price Sprints',
     description: 'Fractional CMO cost: $200-500/hr or $5K-15K/month retainer. See how a senior-led, embedded growth partnership compares for growth-stage B2B companies.',
-    siteName: 'Pattern Growth'
+    siteName: 'Pattern Growth',
+    images: openGraphImages,
   },
   twitter: {
     card: 'summary_large_image',
+    images: twitterImages,
     title: 'Fractional CMO Cost: Hourly Rates vs Fixed-Price Sprints',
     description: 'Fractional CMO cost: $200-500/hr or $5K-15K/month retainer. See how a senior-led, embedded growth partnership compares for growth-stage B2B companies.'
   },

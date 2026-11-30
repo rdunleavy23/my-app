@@ -1,5 +1,6 @@
 // app/blog/page.tsx
 import type { Metadata } from "next"
+import { openGraphImages, twitterImages } from "@/lib/social"
 import Link from "next/link"
 import { GetStartedButton } from "@/components/ui/get-started-button"
 import { getAllPosts } from "@/lib/blog"
@@ -21,9 +22,11 @@ export const metadata: Metadata = {
     description:
       "Growth strategy insights for scaling companies. Practical guides on marketing strategy, marketing ops, and building a foundation your team owns.",
     siteName: "Pattern Growth",
+    images: openGraphImages,
   },
   twitter: {
     card: "summary_large_image",
+    images: twitterImages,
     title: "Growth Strategy Insights | Pattern Growth Blog",
     description:
       "Growth strategy insights for scaling companies. Practical guides on marketing strategy, marketing ops, and building a foundation your team owns.",

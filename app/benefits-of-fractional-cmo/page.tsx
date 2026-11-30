@@ -1,4 +1,5 @@
 import { Metadata } from 'next'
+import { openGraphImages, twitterImages } from "@/lib/social"
 import Link from 'next/link'
 import { GetStartedButton } from '@/components/ui/get-started-button'
 import { createServiceSchema, createBreadcrumbListSchema } from '@/lib/schemas'
@@ -11,10 +12,12 @@ export const metadata: Metadata = {
     url: 'https://www.patterngrowth.com/benefits-of-fractional-cmo',
     title: 'Fractional CMO Benefits vs Sprint Advantages',
     description: 'Fractional CMO benefits: flexibility, cost savings, expertise. See how a senior-led, embedded growth partnership compares for growth-stage B2B companies.',
-    siteName: 'Pattern Growth'
+    siteName: 'Pattern Growth',
+    images: openGraphImages,
   },
   twitter: {
     card: 'summary_large_image',
+    images: twitterImages,
     title: 'Fractional CMO Benefits vs Sprint Advantages',
     description: 'Fractional CMO benefits: flexibility, cost savings, expertise. See how a senior-led, embedded growth partnership compares for growth-stage B2B companies.'
   },

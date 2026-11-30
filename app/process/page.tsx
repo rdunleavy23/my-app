@@ -1,4 +1,5 @@
 import type { Metadata } from "next"
+import { openGraphImages, twitterImages } from "@/lib/social"
 import Link from "next/link"
 import dynamic from "next/dynamic"
 import { ChevronDown } from "lucide-react"
@@ -32,9 +33,11 @@ export const metadata: Metadata = {
     title: processMetadata.title,
     description: processMetadata.description,
     siteName: "Pattern Growth",
+    images: openGraphImages,
   },
   twitter: {
     card: "summary_large_image",
+    images: twitterImages,
     title: processMetadata.title,
     description: processMetadata.description,
   },

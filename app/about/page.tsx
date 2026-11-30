@@ -12,6 +12,7 @@ import { ArrowRight, Users, Target, Zap } from "lucide-react"
 import Breadcrumbs from "@/components/ui/breadcrumbs"
 import { ErrorBoundary } from "@/components/error-boundary"
 import { createPersonSchema, createOrganizationSchema, createBreadcrumbListSchema } from "@/lib/schemas"
+import { openGraphImages, twitterImages } from "@/lib/social"
 
 export const metadata: Metadata = {
   title: "Meet Our Senior Growth Strategists | Pattern Growth Team",
@@ -29,27 +30,14 @@ export const metadata: Metadata = {
     description:
       "Meet the senior partners behind Pattern Growth. Ryan and William embed with your leadership and treat your business like their own, building a custom growth strategy your team owns.",
     siteName: "Pattern Growth",
-    images: [
-      {
-        url: "https://www.patterngrowth.com/team/ryan.png",
-        width: 400,
-        height: 400,
-        alt: "Ryan, Partner at Pattern Growth",
-      },
-      {
-        url: "https://www.patterngrowth.com/team/william.png", 
-        width: 400,
-        height: 400,
-        alt: "William, Partner at Pattern Growth",
-      },
-    ],
+    images: openGraphImages,
   },
   twitter: {
     card: "summary_large_image",
     title: "Our Team: Two Senior Growth Strategists | Pattern Growth",
     description:
       "Meet Ryan & William: two senior strategists who embed with your leadership, learn your business deeply, and build a custom growth strategy your team owns.",
-    images: ["https://www.patterngrowth.com/team/ryan.png"],
+    images: twitterImages,
   },
   robots: { index: true, follow: true },
   verification: {
