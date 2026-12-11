@@ -3,9 +3,8 @@ title: "Fractional CMO Services: What's Included vs NOT Included (The $60K Mista
 description: "Paying $12K/month but NOT getting execution? Here's exactly what fractional CMO services include (strategy, oversight) vs what they don't (content, ads, daily work). Avoid costly surprises."
 publishedAt: "2025-10-05"
 author:
-  name: "Ryan"
-  title: "Partner"
-  image: "/team/ryan.png"
+  name: "Pattern Growth Team"
+  title: "Senior Partners"
 seo:
   title: "Fractional CMO Services 2025: What's Included vs NOT (Scope Guide)"
   description: "Fractional CMO scope breakdown: Strategy, oversight, board reporting INCLUDED. Content, ads, execution NOT INCLUDED. Know exactly what $10K-$15K/month buys before you hire."

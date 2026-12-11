@@ -3,9 +3,8 @@ title: "Scaling Revenue Without Scale Debt"
 description: "How to grow fast without paying for it later."
 publishedAt: "2025-09-10"
 author:
-  name: "Ryan"
-  title: "Partner"
-  image: "/images/ryan.jpg"
+  name: "Pattern Growth Team"
+  title: "Senior Partners"
 seo:
   title: "Scaling Revenue Without Scale Debt"
   description: "Avoid the operational bottlenecks that kill growth-stage momentum."

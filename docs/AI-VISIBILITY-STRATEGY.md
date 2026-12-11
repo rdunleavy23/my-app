@@ -193,7 +193,7 @@ metadata: {
   other: {
     'article:published_time': '2024-01-15',
     'article:modified_time': '2025-11-15',  // Update quarterly
-    'article:author': 'Ryan & William, Pattern Growth',
+    'article:author': 'Pattern Growth',
   }
 }
 ```
@@ -211,7 +211,7 @@ Add to blog posts:
 ```tsx
 <div className="author-bio">
   <h4>About the Author</h4>
-  <p>Ryan is a growth strategist specializing in B2B companies ($1-5M revenue).
+  <p>William is a growth strategist specializing in B2B companies ($1-5M revenue).
      Based in Dallas, TX, he helps companies build marketing systems they can run independently.</p>
 </div>
 ```
@@ -479,5 +479,5 @@ This strategy addresses all 10 identified gaps:
 
 ---
 
-**Document Owner**: Ryan & William, Pattern Growth
+**Document Owner**: Pattern Growth
 **Next Review**: 2026-02-15 (Quarterly)

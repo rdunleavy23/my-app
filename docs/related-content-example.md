@@ -16,7 +16,7 @@ title: "B2B SaaS Marketing Strategy: Complete Guide"
 description: "Build a complete marketing strategy for your B2B SaaS company without expensive agencies or fractional CMOs"
 publishedAt: "2025-10-25"
 author:
-  name: "Ryan"
+  name: "Pattern Growth Team"
   title: "Founder"
 seo:
   keywords: ["b2b saas marketing", "saas marketing strategy", "growth strategy", "marketing consulting"]

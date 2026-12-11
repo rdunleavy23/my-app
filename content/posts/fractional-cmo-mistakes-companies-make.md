@@ -3,9 +3,8 @@ title: "9 Fractional CMO Mistakes That Waste $60K-$150K (Most Companies Make #1)
 description: "Mistake #1: $0 execution budget beyond CMO fee. Strategy sits in docs, nothing launches. Plus: expecting tactics, hiring pre-PMF, no clear goals. How to avoid all 9."
 publishedAt: "2025-01-20"
 author:
-  name: "Ryan"
-  title: "Partner"
-  image: "/team/ryan.png"
+  name: "Pattern Growth Team"
+  title: "Senior Partners"
 seo:
   title: "Fractional CMO Mistakes 2025: 9 Errors That Waste $60K-$150K (Avoid These)"
   description: "9 fractional CMO mistakes: #1 No execution budget, #2 Expecting strategy+tactics, #3 Hiring pre-PMF, #4 Unrealistic timelines, #5 No goals. Cost: $60K-$150K wasted + 6-12 months lost."

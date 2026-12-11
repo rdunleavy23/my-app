@@ -41,7 +41,6 @@ export const siteConfig = {
     instagram: "https://instagram.com/patterngrowthco",
     linkedin: "https://linkedin.com/company/patterngrowth",
     twitter: "https://twitter.com/patterngrowth",
-    github: "https://github.com/rdunleavy",
     docs: "https://www.patterngrowth.com",
   },
 }

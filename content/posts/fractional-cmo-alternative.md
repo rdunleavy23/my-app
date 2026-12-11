@@ -4,9 +4,8 @@ title: "Why We Don't Offer Fractional CMO Services (And What We Built Instead)"
 description: "Fractional CMOs solve the wrong problem for growth-stage companies. Here's why—and the senior-led, embedded approach we built instead."
 publishedAt: "2025-10-02"
 author:
-  name: "Ryan"
-  title: "Partner"
-  image: "/images/ryan.jpg"
+  name: "Pattern Growth Team"
+  title: "Senior Partners"
 seo:
   title: "Fractional CMO Alternative | Pattern Growth"
   description: "Most growth-stage companies don't need ongoing CMO leadership—they need architecture. See why 2-month strategy sprints outperform traditional fractional models."
@@ -184,16 +183,9 @@ Choose a fractional CMO if you need someone managing day-to-day operations, vend
   "headline": "Why We Don't Offer Fractional CMO Services (And What We Built Instead)",
   "description": "Fractional CMOs optimize for ongoing advisory when growth-stage companies need strategic architecture. Here's why 2-month sprints outperform traditional models.",
   "author": {
-    "@type": "Person",
-    "name": "Ryan",
-    "jobTitle": "Partner",
-    "url": "https://www.patterngrowth.com/about",
-    "image": "https://www.patterngrowth.com/images/ryan.jpg",
-    "worksFor": {
-      "@type": "Organization",
-      "name": "Pattern Growth",
-      "url": "https://www.patterngrowth.com"
-    }
+    "@type": "Organization",
+    "name": "Pattern Growth",
+    "url": "https://www.patterngrowth.com"
   },
   "datePublished": "2025-10-02",
   "dateModified": "2025-10-02",

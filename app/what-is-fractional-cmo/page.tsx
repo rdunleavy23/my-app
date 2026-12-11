@@ -1,4 +1,5 @@
 import { Metadata } from 'next'
+import { openGraphImages, twitterImages } from "@/lib/social"
 import Link from 'next/link'
 import { CheckCircle2, XCircle, Clock, DollarSign, Users } from 'lucide-react'
 import { FaqList } from '@/components/marketing/FaqList'
@@ -20,10 +21,12 @@ export const metadata: Metadata = {
     url: 'https://www.patterngrowth.com/what-is-fractional-cmo',
     title: 'What is a Fractional CMO? Definition & Alternatives',
     description: 'What is a Fractional CMO? A part-time marketing exec on retainer. See how a senior-led, embedded growth partnership compares for growth-stage B2B companies.',
-    siteName: 'Pattern Growth'
+    siteName: 'Pattern Growth',
+    images: openGraphImages,
   },
   twitter: {
     card: 'summary_large_image',
+    images: twitterImages,
     title: 'What is a Fractional CMO? Definition & Alternatives',
     description: 'What is a Fractional CMO? A part-time marketing exec on retainer. See how a senior-led, embedded growth partnership compares for growth-stage B2B companies.'
   },

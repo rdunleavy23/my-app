@@ -3,9 +3,8 @@ title: "Fractional CMO vs Strategy Sprint: Which Growth Model Fits Your Stage?"
 description: "Compare fractional CMO retainers vs project-based strategy sprints. Learn which approach delivers faster results for $1-5M companies."
 publishedAt: "2025-10-23"
 author:
-  name: "Ryan"
-  title: "Partner"
-  image: "/team/ryan.png"
+  name: "Pattern Growth Team"
+  title: "Senior Partners"
 seo:
   title: "Fractional CMO vs Strategy Sprint | Pattern Growth"
   description: "Fractional CMO vs strategy sprint comparison: costs, timelines, deliverables. See which growth model fits your $1-5M company stage."
@@ -176,8 +175,8 @@ With fractional CMO, you're committed to 6-12 months minimum and lose institutio
   "headline": "Fractional CMO vs Strategy Sprint: Which Growth Model Fits Your Stage?",
   "description": "Compare fractional CMO retainers vs project-based strategy sprints. Learn which approach delivers faster results for $1-5M companies.",
   "author": {
-    "@type": "Person",
-    "name": "Ryan"
+    "@type": "Organization",
+    "name": "Pattern Growth"
   },
   "datePublished": "2025-10-23",
   "publisher": {

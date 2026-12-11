@@ -271,7 +271,7 @@ class SEOOptimizer {
       '/benefits-of-fractional-cmo': `Fractional CMO benefits and comparison with project-based approach. When you need complete strategy built from data vs ongoing leadership oversight.`,
       '/sprint-vs-fractional-cmo': `Strategy sprint vs fractional CMO: project-based vs retainer. Fixed scope with ownership transfer vs ongoing oversight. Choose the right model for your needs.`,
       '/process': `8-week growth strategy sprint process: strategic foundation, tactical framework, dashboards, and team handoff. Complete project-based marketing consulting.`,
-      '/about': `Meet Ryan & William: growth strategists who build marketing strategy from your data. 8-week project-based sprint with complete ownership transfer to your team.`,
+      '/about': `Meet the Pattern Growth team: growth strategists who build marketing strategy from your data. 8-week project-based sprint with complete ownership transfer to your team.`,
     };
 
     return templates[route] || currentDescription;

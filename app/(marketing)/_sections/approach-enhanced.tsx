@@ -1,5 +1,4 @@
 import { CheckCircle2 } from "lucide-react"
-import { Panel } from "@/components/marketing/Panel"
 import { SectionHeader } from "@/components/marketing/SectionHeader"
 
 const APPROACH_ITEMS = [
@@ -51,9 +50,9 @@ export default function ApproachEnhanced() {
           }
         />
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-10 md:gap-8">
           {APPROACH_ITEMS.map((item) => (
-            <Panel key={item.key} tone="warm" className="h-full p-7 lg:p-9 flex flex-col">
+            <div key={item.key} className="h-full pt-6 border-t border-primary/20 flex flex-col">
               <span
                 className="font-serif text-[5rem] lg:text-[6rem] leading-none text-primary/[0.13] select-none -mb-3"
                 aria-hidden="true"
@@ -77,7 +76,7 @@ export default function ApproachEnhanced() {
                   </div>
                 ))}
               </div>
-            </Panel>
+            </div>
           ))}
         </div>
       </div>

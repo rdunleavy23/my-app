@@ -3,9 +3,8 @@ title: "Fractional CMO for B2B: Why B2C Experience Fails (120-Day Sales Cycles, 
 description: "Hiring a B2C fractional CMO for B2B? They'll optimize for 3-day conversion, not 120-180 day enterprise sales. What B2B CMOs MUST know: ABM, multi-stakeholder buying, sales alignment."
 publishedAt: "2025-01-13"
 author:
-  name: "Ryan"
-  title: "Partner"
-  image: "/team/ryan.png"
+  name: "Pattern Growth Team"
+  title: "Senior Partners"
 seo:
   title: "Fractional CMO for B2B 2025: Why B2C Experience Fails (Sales Cycle Guide)"
   description: "B2B fractional CMO requirements: 120-180 day sales cycle expertise, ABM program management (Tier 1/2/3), 6-8 stakeholder buying process, sales-marketing alignment. Why B2C doesn't translate."

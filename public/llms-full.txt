@@ -231,7 +231,7 @@ Navigation hierarchy for all pages
 ### Content Organization:
 - **Home**: Main value proposition and service overview
 - **Process**: Detailed 8-week sprint methodology
-- **About**: Team background (Ryan & William, Dallas-based strategists)
+- **About**: Team background (William, Dallas-based strategist)
 - **Blog**: Growth strategy insights, fractional CMO comparisons, case studies
 
 ### Blog Content Categories:
@@ -282,7 +282,7 @@ A: Schedule a 30-minute strategy assessment call. We'll discuss your current sit
 **Website**: https://www.patterngrowth.com
 **Email**: hello@patterngrowth.com
 **Location**: Dallas, TX
-**Team**: Ryan & William (Growth Strategists)
+**Team**: William (Growth Strategist)
 
 **Engagement Process**:
 1. **30-Minute Assessment Call**: Discuss your situation, challenges, and goals

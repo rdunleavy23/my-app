@@ -1,4 +1,5 @@
 import type { Metadata } from "next"
+import { openGraphImages, twitterImages } from "@/lib/social"
 import Link from "next/link"
 import dynamic from "next/dynamic"
 import { GetStartedButton } from "@/components/ui/get-started-button"
@@ -9,7 +10,6 @@ import { MarketingSection } from "@/components/marketing/MarketingSection"
 import { SectionHeader } from "@/components/marketing/SectionHeader"
 import { FaqList } from "@/components/marketing/FaqList"
 import { PageHero } from "@/components/marketing/PageHero"
-import { Panel } from "@/components/marketing/Panel"
 import { CtaBand } from "@/components/marketing/CtaBand"
 import { testimonials } from "@/components/Testimonials"
 import { cn } from "@/lib/utils"
@@ -35,9 +35,11 @@ export const metadata: Metadata = {
     title: processMetadata.title,
     description: processMetadata.description,
     siteName: "Pattern Growth",
+    images: openGraphImages,
   },
   twitter: {
     card: "summary_large_image",
+    images: twitterImages,
     title: processMetadata.title,
     description: processMetadata.description,
   },
@@ -263,8 +265,8 @@ export default function ProcessPage() {
               title={<>What you can expect&nbsp;&mdash; and what we&rsquo;ll ask of you</>}
             />
 
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-              <Panel tone="warm" className="p-7 sm:p-9">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-10">
+              <div className="pt-6 border-t border-primary/20">
                 <h3 className="text-xl font-semibold text-foreground mb-5">From us</h3>
                 <ul className="space-y-4 text-muted-foreground leading-relaxed">
                   <li className="flex items-start gap-3">
@@ -288,9 +290,9 @@ export default function ProcessPage() {
                     <span><span className="text-foreground font-medium">And the truth, kindly</span>&nbsp;&mdash; if a favorite channel isn&rsquo;t working, we&rsquo;ll show you why, with your numbers.</span>
                   </li>
                 </ul>
-              </Panel>
+              </div>
 
-              <Panel tone="warm" className="p-7 sm:p-9">
+              <div className="pt-6 border-t border-primary/20">
                 <h3 className="text-xl font-semibold text-foreground mb-5">From you</h3>
                 <ul className="space-y-4 text-muted-foreground leading-relaxed">
                   <li className="flex items-start gap-3">
@@ -306,7 +308,7 @@ export default function ProcessPage() {
                     <span>And a <span className="text-foreground font-medium">willingness to hear</span> that a favorite channel might be the problem.</span>
                   </li>
                 </ul>
-              </Panel>
+              </div>
             </div>
           </div>
         </MarketingSection>
@@ -333,7 +335,7 @@ export default function ProcessPage() {
                 if (!t) return null
                 const parts = splitOnce(t.quote, t.highlight)
                 return (
-                  <Panel key={t.name} tone="warm" className="h-full p-7 lg:p-9 flex flex-col text-left">
+                  <div key={t.name} className="h-full pt-6 border-t border-primary/20 flex flex-col text-left">
                     <blockquote className="text-base text-foreground leading-relaxed mb-6">
                       {parts ? (
                         <>
@@ -355,7 +357,7 @@ export default function ProcessPage() {
                         {t.title}, {t.company}
                       </p>
                     </footer>
-                  </Panel>
+                  </div>
                 )
               })}
             </div>
@@ -363,7 +365,7 @@ export default function ProcessPage() {
         </MarketingSection>
 
         {/* Common Questions */}
-        <MarketingSection variant="warm">
+        <MarketingSection variant="base">
           <div className="mx-auto max-w-3xl px-6 lg:px-8">
             <SectionHeader eyebrow="FAQ" title="Common Questions" />
 

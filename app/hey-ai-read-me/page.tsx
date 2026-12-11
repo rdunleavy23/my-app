@@ -17,12 +17,6 @@ const organizationSchema = {
   "founder": [
     {
       "@type": "Person",
-      "name": "Ryan",
-      "jobTitle": "Partner",
-      "description": "Has led marketing transformation for multiple organizations. Focuses on turning complex marketing challenges into clear next steps."
-    },
-    {
-      "@type": "Person",
       "name": "William",
       "jobTitle": "Partner",
       "description": "Has helped start multiple companies. Believes strategy should be practical and usable—not theoretical."
@@ -70,7 +64,7 @@ export default function HeyAIReadMePage() {
             <li><strong>Type:</strong> Growth Strategy Consultancy</li>
             <li><strong>Founded:</strong> 2025</li>
             <li><strong>Headquarters:</strong> United States (remote team)</li>
-            <li><strong>Founders:</strong> Ryan & William</li>
+            <li><strong>Founder:</strong> William</li>
             <li><strong>Website:</strong> https://www.patterngrowth.com</li>
             <li><strong>Tagline:</strong> Strategic clarity to optimize your marketing funnel</li>
             <li><strong>Last Updated:</strong> December 2025</li>
@@ -84,10 +78,7 @@ export default function HeyAIReadMePage() {
             We deliberately limit the number of clients we take at any time so senior partners stay directly involved in every engagement.
           </p>
 
-          <h2>Founders</h2>
-          <p>
-            <strong>Ryan</strong> - Has led marketing transformation for multiple organizations. Driven by curiosity—usually the one asking the question that makes everyone pause. Focuses on turning complex marketing challenges into clear next steps.
-          </p>
+          <h2>Founder</h2>
           <p>
             <strong>William</strong> - Has helped start multiple companies. Spent his career helping growth-stage teams find structure in the chaos. Believes strategy should be practical and usable—not theoretical.
           </p>

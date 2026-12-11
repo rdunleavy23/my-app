@@ -1,4 +1,5 @@
 import type { Metadata } from "next"
+import { openGraphImages } from "@/lib/social"
 import Link from "next/link"
 import { GetStartedButton } from "@/components/ui/get-started-button"
 import dynamic from "next/dynamic"
@@ -11,6 +12,7 @@ import { FaqList } from "@/components/marketing/FaqList"
 import { PageHero } from "@/components/marketing/PageHero"
 import { CtaBand } from "@/components/marketing/CtaBand"
 import { Testimonials, testimonials } from "@/components/Testimonials"
+import { Square, CheckCircle2 } from "lucide-react"
 
 const Approach = dynamic(() => import("./(marketing)/_sections/approach-enhanced").then(mod => mod.default), {
   loading: () => <ApproachSkeleton />,
@@ -30,6 +32,7 @@ export const metadata: Metadata = {
     description: "Senior partners only, no agency layers. We learn your business, build the strategy with you, and take marketing off your plate.",
     type: "website",
     siteName: "Pattern Growth",
+    images: openGraphImages,
   },
 }
 
@@ -147,56 +150,145 @@ export default function HomePage() {
           </div>
         </PageHero>
 
-        {/* Their Situation */}
+        {/* The Engagement — pricing/package overview */}
         <MarketingSection variant="base">
-          <div className="mx-auto max-w-3xl px-6 lg:px-8">
+          <div className="mx-auto max-w-page px-6 lg:px-8">
             <SectionHeader
-              eyebrow="The situation"
-              title={<>You shouldn&rsquo;t have to carry marketing alone.</>}
+              eyebrow="The engagement"
+              title="One partnership. No packages."
+              subhead={
+                <>We don&rsquo;t sell tiers, because your business isn&rsquo;t a tier. Here&rsquo;s how the engagement is shaped&nbsp;&mdash; and how the price is set.</>
+              }
             />
-            <div className="space-y-4 text-body-lg text-muted-foreground max-w-[65ch]">
-              <p>
-                If you run a boutique business, marketing probably lives on your plate by default. You know it matters. Maybe you&rsquo;ve tried handing it off&nbsp;&mdash; and got an account manager instead of a thinker, or a freelancer who needed more managing than the work saved. So it stays with you, wedged between everything only you can do.
-              </p>
-              <p>
-                What you need isn&rsquo;t a vendor. It&rsquo;s a partner you trust enough to hand it to.
-              </p>
+
+            <div className="rounded-panel border border-primary/15 p-8 md:p-12">
+              <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16">
+                <div>
+                  <h3 className="text-title font-semibold text-foreground mb-4">
+                    Embedded marketing partnership
+                  </h3>
+                  <p className="text-body-lg text-muted-foreground mb-6">
+                    A senior partner learns your business, builds the strategy with you, and takes marketing off your plate. Every engagement is scoped on the first call to what your business actually needs&nbsp;&mdash; nothing more.
+                  </p>
+                  <ul className="space-y-3 text-muted-foreground">
+                    <li className="flex items-start gap-3">
+                      <CheckCircle2 className="h-5 w-5 text-primary shrink-0 mt-0.5" aria-hidden="true" />
+                      <span>A senior partner start to finish&nbsp;&mdash; the person you meet is the person doing the work</span>
+                    </li>
+                    <li className="flex items-start gap-3">
+                      <CheckCircle2 className="h-5 w-5 text-primary shrink-0 mt-0.5" aria-hidden="true" />
+                      <span>Everything in plain language, documented in your voice</span>
+                    </li>
+                    <li className="flex items-start gap-3">
+                      <CheckCircle2 className="h-5 w-5 text-primary shrink-0 mt-0.5" aria-hidden="true" />
+                      <span>Nothing held hostage&nbsp;&mdash; it all lives in your tools, under your logins</span>
+                    </li>
+                  </ul>
+                </div>
+
+                <div className="lg:border-l lg:border-primary/10 lg:pl-16">
+                  <p className="eyebrow mb-3">The investment</p>
+                  <p className="text-display-2 font-serif text-primary mb-3">Custom-scoped</p>
+                  <p className="text-muted-foreground mb-6">
+                    You&rsquo;ll know the exact number before we start, and you&rsquo;ll never pay for things your business doesn&rsquo;t need.
+                  </p>
+                  <p className="text-sm text-muted-foreground mb-8">
+                    Weighing your options first? Here&rsquo;s our{" "}
+                    <Link href="/sprint-vs-fractional-cmo" className="text-primary hover:underline font-medium">
+                      honest take on all of them
+                    </Link>
+                    &nbsp;&mdash; and if we&rsquo;re not your answer, we&rsquo;ll say so on the first call.
+                  </p>
+                  <GetStartedButton location="content" />
+                </div>
+              </div>
             </div>
           </div>
         </MarketingSection>
 
-        {/* The Partnership */}
+        {/* Self-qualification */}
+        <MarketingSection variant="warm">
+          <div className="mx-auto max-w-3xl px-6 lg:px-8">
+            <SectionHeader
+              eyebrow="Sound familiar?"
+              title={<>You shouldn&rsquo;t have to carry marketing alone.</>}
+              subhead="Check all that apply."
+            />
+
+            <ul className="space-y-5 mb-10">
+              <li className="flex items-start gap-4">
+                <Square className="h-5 w-5 text-primary/50 shrink-0 mt-1" aria-hidden="true" />
+                <span className="text-body-lg text-foreground">Marketing lives on your plate by default, wedged between everything only you can do.</span>
+              </li>
+              <li className="flex items-start gap-4">
+                <Square className="h-5 w-5 text-primary/50 shrink-0 mt-1" aria-hidden="true" />
+                <span className="text-body-lg text-foreground">You&rsquo;ve tried an agency&nbsp;&mdash; and got an account manager instead of a thinker.</span>
+              </li>
+              <li className="flex items-start gap-4">
+                <Square className="h-5 w-5 text-primary/50 shrink-0 mt-1" aria-hidden="true" />
+                <span className="text-body-lg text-foreground">A freelancer helped, but needed more managing than the work saved.</span>
+              </li>
+              <li className="flex items-start gap-4">
+                <Square className="h-5 w-5 text-primary/50 shrink-0 mt-1" aria-hidden="true" />
+                <span className="text-body-lg text-foreground">There&rsquo;s no team to lead and no brief to hand off&nbsp;&mdash; marketing is just&hellip; you.</span>
+              </li>
+              <li className="flex items-start gap-4">
+                <Square className="h-5 w-5 text-primary/50 shrink-0 mt-1" aria-hidden="true" />
+                <span className="text-body-lg text-foreground">You know it matters. It happens in the gaps&nbsp;&mdash; nights, weekends, whenever the real work lets up.</span>
+              </li>
+            </ul>
+
+            <p className="text-body-lg text-muted-foreground max-w-[65ch]">
+              Checked more than one? That&rsquo;s exactly who we built this for. What you need isn&rsquo;t a vendor&nbsp;&mdash; it&rsquo;s a partner you trust enough to hand it to.
+            </p>
+          </div>
+        </MarketingSection>
+
+        {/* Deliverables */}
+        <MarketingSection variant="base">
+          <div className="mx-auto max-w-page px-6 lg:px-8">
+            <SectionHeader
+              eyebrow="Deliverables"
+              title="What you actually get"
+              subhead="Not advice that evaporates after the call. Working assets, built with you, yours to keep."
+            />
+
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-10">
+              <div className="pt-6 border-t border-primary/20">
+                <h3 className="text-title font-semibold text-foreground mb-3">A complete strategy, in your voice</h3>
+                <p className="text-muted-foreground leading-relaxed">
+                  Positioning, focus, and message&nbsp;&mdash; documented in plain language. If you can&rsquo;t explain it back to us, we haven&rsquo;t finished the job.
+                </p>
+              </div>
+              <div className="pt-6 border-t border-primary/20">
+                <h3 className="text-title font-semibold text-foreground mb-3">Campaign playbooks</h3>
+                <p className="text-muted-foreground leading-relaxed">
+                  The campaigns and messaging, templated step by step so they can be run with confidence&nbsp;&mdash; by you, your team, or whoever comes next.
+                </p>
+              </div>
+              <div className="pt-6 border-t border-primary/20">
+                <h3 className="text-title font-semibold text-foreground mb-3">Measurement you trust</h3>
+                <p className="text-muted-foreground leading-relaxed">
+                  Dashboards that answer &ldquo;is it working?&rdquo;&nbsp;&mdash; living in your tools, under your logins.
+                </p>
+              </div>
+              <div className="pt-6 border-t border-primary/20">
+                <h3 className="text-title font-semibold text-foreground mb-3">A long-term roadmap</h3>
+                <p className="text-muted-foreground leading-relaxed">
+                  What to do next, in what order, and why&nbsp;&mdash; so momentum doesn&rsquo;t depend on us being in the room.
+                </p>
+              </div>
+            </div>
+          </div>
+        </MarketingSection>
+
+        {/* Process */}
         <Suspense fallback={<ApproachSkeleton />}>
           <Approach />
         </Suspense>
 
         {/* Proof */}
         <Testimonials />
-
-        {/* Honest Counsel */}
-        <MarketingSection variant="warm">
-          <div className="mx-auto max-w-3xl px-6 lg:px-8">
-            <SectionHeader
-              eyebrow="Our stance"
-              title="A senior partner, not another vendor."
-            />
-            <div className="space-y-4 text-body-lg text-muted-foreground max-w-[65ch]">
-              <p>
-                If marketing at your company is a department, hire a full-time CMO. If you have a team of marketers who need leadership, a fractional CMO is worth every penny. If you know exactly what you need and want volume, an agency can produce it.
-              </p>
-              <p>
-                But if you&rsquo;re the one carrying marketing&nbsp;&mdash; no team to lead, no brief to hand an agency&nbsp;&mdash; what you need is a senior partner who learns your business, thinks alongside you, and takes it off your plate. That&rsquo;s what we&rsquo;re built for.
-              </p>
-              <p>
-                Weighing your options? Here&rsquo;s our{" "}
-                <Link href="/sprint-vs-fractional-cmo" className="text-primary hover:underline font-medium">
-                  honest take on all of them
-                </Link>
-                . And if we&rsquo;re not your answer, we&rsquo;ll say so on the first call.
-              </p>
-            </div>
-          </div>
-        </MarketingSection>
 
         {/* Common Questions */}
         <MarketingSection variant="base">

@@ -3,9 +3,8 @@ title: "Fractional CMO Cost: Real Pricing Data You Can Trust [2025]"
 description: "Actual fractional CMO pricing from industry research: $3K-$15K/month ranges, what drives costs up or down, hidden expenses most companies miss, and how to calculate true total cost."
 publishedAt: "2025-10-08"
 author:
-  name: "Ryan"
-  title: "Partner"
-  image: "/team/ryan.png"
+  name: "Pattern Growth Team"
+  title: "Senior Partners"
 seo:
   title: "Fractional CMO Cost 2025: Real Pricing Data & Hidden Costs"
   description: "Real fractional CMO pricing from 2024-2025 market research: $3K-$15K/month average, $200-$400/hour rates, hidden costs analysis, and total investment breakdown vs alternatives."

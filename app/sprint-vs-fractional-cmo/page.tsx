@@ -1,5 +1,6 @@
 // app/sprint-vs-fractional-cmo/page.tsx
 import type { Metadata } from "next"
+import { openGraphImages, twitterImages } from "@/lib/social"
 import Link from "next/link"
 import { Check, X, Clock, Package, Users, Zap, FileText, ExternalLink } from "lucide-react"
 import { ArticleLayout, ArticleSection } from "@/components/marketing/ArticleLayout"
@@ -29,9 +30,11 @@ export const metadata: Metadata = {
     description:
       "8-week sprint vs fractional CMO retainer: cost, timeline, ownership compared. Honest analysis of when each model works—and when it doesn't.",
     siteName: "Pattern Growth",
+    images: openGraphImages,
   },
   twitter: {
     card: "summary_large_image",
+    images: twitterImages,
     title: "Strategy Sprint vs Fractional CMO: An Honest Comparison",
     description:
       "8-week sprint vs fractional CMO retainer: cost, timeline, ownership compared. Honest analysis of when each model works—and when it doesn't.",

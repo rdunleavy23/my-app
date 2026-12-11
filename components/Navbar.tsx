@@ -139,7 +139,7 @@ export default function Navbar() {
           <nav className="hidden md:flex items-center space-x-6" aria-label="Primary navigation">
             <Link
               href="/about"
-              className={`text-sm h-12 flex items-center px-4 py-2 rounded-full hover:bg-primary/5 transition-colors duration-200 ${pathname === '/about' ? 'text-foreground underline underline-offset-8 decoration-2 decoration-accent-golden' : 'text-foreground/70 hover:text-foreground'}`}
+              className={`text-sm h-12 flex items-center px-4 py-2 rounded-full hover:bg-primary/5 transition-colors duration-200 ${pathname === '/about' ? 'text-foreground underline underline-offset-8 decoration-2 decoration-primary/40' : 'text-foreground/70 hover:text-foreground'}`}
               aria-current={pathname === '/about' ? 'page' : undefined}
               onClick={() => handleNavClick('About', '/about')}
             >
@@ -147,7 +147,7 @@ export default function Navbar() {
             </Link>
             <Link
               href="/process"
-              className={`text-sm h-12 flex items-center px-4 py-2 rounded-full hover:bg-primary/5 transition-colors duration-200 ${pathname === '/process' ? 'text-foreground underline underline-offset-8 decoration-2 decoration-accent-golden' : 'text-foreground/70 hover:text-foreground'}`}
+              className={`text-sm h-12 flex items-center px-4 py-2 rounded-full hover:bg-primary/5 transition-colors duration-200 ${pathname === '/process' ? 'text-foreground underline underline-offset-8 decoration-2 decoration-primary/40' : 'text-foreground/70 hover:text-foreground'}`}
               aria-current={pathname === '/process' ? 'page' : undefined}
               onClick={() => handleNavClick('Process', '/process')}
             >

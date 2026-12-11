@@ -3,9 +3,8 @@ title: "Growth Stalled? 8 Diagnostic Questions Before Hiring Anyone"
 description: "Your growth plateaued and you're not sure why. Before spending $50K+ on help, ask these 8 questions to diagnose what's actually broken—not what someone's trying to sell you."
 publishedAt: "2025-10-12"
 author:
-  name: "Ryan"
-  title: "Partner"
-  image: "/team/ryan.png"
+  name: "Pattern Growth Team"
+  title: "Senior Partners"
 seo:
   title: "Growth Stalled? 8 Questions to Ask Before Hiring Help [2025]"
   description: "Growth plateaued? Before hiring a fractional CMO, agency, or consultant, ask these 8 diagnostic questions. Find out what you actually need (not what someone's selling)."

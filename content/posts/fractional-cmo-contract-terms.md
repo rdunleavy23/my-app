@@ -3,9 +3,8 @@ title: "Fractional CMO Contract: 7 Red Flags That Cost Companies $50K+"
 description: "No exit clause? They retain IP rights? Vague scope? These contract mistakes lock you into bad engagements. What to negotiate before signing a fractional CMO contract."
 publishedAt: "2025-11-12"
 author:
-  name: "Ryan"
-  title: "Partner"
-  image: "/team/ryan.png"
+  name: "Pattern Growth Team"
+  title: "Senior Partners"
 seo:
   title: "Fractional CMO Contract 2025: 7 Red Flags & Negotiation Guide"
   description: "7 fractional CMO contract red flags: No exit clause, IP retained by consultant, vague scope, auto-renewal. What to negotiate for 30-60 day exits and 100% IP ownership."

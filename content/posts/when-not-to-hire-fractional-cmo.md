@@ -3,9 +3,8 @@ title: "When NOT to Hire a Fractional CMO: 7 Situations Where You'll Waste $60K+
 description: "Fractional CMOs don't fix broken strategy, missing execution, or unclear positioning. Research-backed guide on 7 situations where hiring one wastes $60K-$120K."
 publishedAt: "2025-11-05"
 author:
-  name: "Ryan"
-  title: "Partner"
-  image: "/team/ryan.png"
+  name: "Pattern Growth Team"
+  title: "Senior Partners"
 seo:
   title: "When NOT to Hire a Fractional CMO [7 Warning Signs You'll Waste $60K+]"
   description: "Don't hire a fractional CMO if you lack strategy, execution capability, or budget for 6-12 months. Research-backed guide on 7 situations where you'll waste $60K-$120K."

@@ -2,6 +2,7 @@
 import "./globals.css"
 
 import type { Metadata } from "next"
+import { openGraphImages, twitterImages } from "@/lib/social"
 import { DM_Sans, DM_Mono, Platypi } from "next/font/google"
 import Script from "next/script"
 import Navbar from "@/components/Navbar"
@@ -42,11 +43,13 @@ export const metadata: Metadata = {
     type: "website",
     url: "https://www.patterngrowth.com/",
     siteName: "Pattern Growth",
+    images: openGraphImages,
     title: "Pattern Growth",
     description: "A senior-led growth strategy partner that embeds with your leadership to build a custom marketing strategy your team owns — premium expertise without the overhead of a full-time hire.",
   },
   twitter: {
     card: "summary_large_image",
+    images: twitterImages,
     title: "Pattern Growth",
     description: "A senior-led growth strategy partner that embeds with your leadership to build a custom marketing strategy your team owns — premium expertise without the overhead of a full-time hire.",
   },

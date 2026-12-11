@@ -13,7 +13,7 @@ export function ApproachSkeleton() {
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           {Array.from({ length: 3 }).map((_, i) => (
-            <div key={i} className="rounded-panel bg-tertiary p-7 lg:p-9">
+            <div key={i} className="pt-6 border-t border-primary/20">
               <Skeleton className="h-20 w-12 mb-4" />
               <Skeleton className="h-6 w-3/4 mb-4" />
               <Skeleton className="h-4 w-full mb-2" />

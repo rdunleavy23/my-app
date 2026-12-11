@@ -14,7 +14,7 @@ function createSafeSlug(input: string, existing: string[]): string {
 
 export async function POST(req: Request) {
   try {
-    const { password, title, description = "", author = "Ryan", content } = await req.json();
+    const { password, title, description = "", author = "Pattern Growth Team", content } = await req.json();
 
     const PUBLISH_PASSWORD = process.env.PUBLISH_PASSWORD;
     if (!PUBLISH_PASSWORD) {

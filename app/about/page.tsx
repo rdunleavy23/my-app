@@ -10,12 +10,13 @@ import { PageHero } from "@/components/marketing/PageHero"
 import { Panel } from "@/components/marketing/Panel"
 import { CtaBand } from "@/components/marketing/CtaBand"
 import { createPersonSchema, createOrganizationSchema, createBreadcrumbListSchema } from "@/lib/schemas"
+import { openGraphImages, twitterImages } from "@/lib/social"
 
 export const metadata: Metadata = {
   title: "Meet Our Senior Growth Strategists | Pattern Growth Team",
   description:
-    "Meet the senior partners behind Pattern Growth. Ryan and William embed with your leadership and treat your business like their own, building a custom growth strategy your team owns.",
-  keywords: ["senior growth strategists", "embedded marketing partner", "custom growth strategy", "Ryan", "William", "Pattern Growth team"],
+    "Meet the senior partners behind Pattern Growth. We embed with your leadership and treat your business like our own, building a custom growth strategy your team owns.",
+  keywords: ["senior growth strategists", "embedded marketing partner", "custom growth strategy", "William", "Pattern Growth team"],
   authors: [{ name: "Pattern Growth" }],
   creator: "Pattern Growth",
   publisher: "Pattern Growth",
@@ -25,29 +26,16 @@ export const metadata: Metadata = {
     url: "https://www.patterngrowth.com/about",
     title: "Meet Our Senior Growth Strategists | Pattern Growth Team",
     description:
-      "Meet the senior partners behind Pattern Growth. Ryan and William embed with your leadership and treat your business like their own, building a custom growth strategy your team owns.",
+      "Meet the senior partners behind Pattern Growth. We embed with your leadership and treat your business like our own, building a custom growth strategy your team owns.",
     siteName: "Pattern Growth",
-    images: [
-      {
-        url: "https://www.patterngrowth.com/team/ryan.png",
-        width: 400,
-        height: 400,
-        alt: "Ryan, Partner at Pattern Growth",
-      },
-      {
-        url: "https://www.patterngrowth.com/team/william.png", 
-        width: 400,
-        height: 400,
-        alt: "William, Partner at Pattern Growth",
-      },
-    ],
+    images: openGraphImages,
   },
   twitter: {
     card: "summary_large_image",
-    title: "Our Team: Two Senior Growth Strategists | Pattern Growth",
+    title: "Our Team: Senior Growth Strategists | Pattern Growth",
     description:
-      "Meet Ryan & William: two senior strategists who embed with your leadership, learn your business deeply, and build a custom growth strategy your team owns.",
-    images: ["https://www.patterngrowth.com/team/ryan.png"],
+      "Meet the senior strategists who embed with your leadership, learn your business deeply, and build a custom growth strategy your team owns.",
+    images: twitterImages,
   },
   robots: { index: true, follow: true },
   verification: {
@@ -56,13 +44,6 @@ export const metadata: Metadata = {
 }
 
 export default function AboutPage() {
-  const ryanSchema = createPersonSchema({
-    name: "Ryan",
-    jobTitle: "Partner",
-    description: "Ryan led a full marketing transformation—brand, demand gen, sales enablement, operations—that drove 51% revenue growth and 57% more products sold in one year. Then he took on an 8-figure company across 20+ locations and rebuilt it from the ground up.",
-    image: "https://www.patterngrowth.com/team/ryan.png"
-  });
-
   const williamSchema = createPersonSchema({
     name: "William",
     jobTitle: "Growth Strategist & Partner", 
@@ -88,12 +69,6 @@ export default function AboutPage() {
       role: "Partner",
       bio: "William was the first operational hire at a growing education company—built the systems that scaled it past seven figures. Then he did it again: a transportation company doing nearly $500K a year, managed entirely remotely.",
       photo: "/team/william.png",
-    },
-    {
-      name: "Ryan",
-      role: "Partner", 
-      bio: "Ryan led a full marketing transformation—brand, demand gen, sales enablement, operations—that drove 51% revenue growth and 57% more products sold in one year. Then he took on an 8-figure company across 20+ locations and rebuilt it from the ground up.",
-      photo: "/team/ryan.png",
     },
   ]
 
@@ -145,10 +120,6 @@ export default function AboutPage() {
     <ErrorBoundary>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(ryanSchema) }}
-      />
-      <script
-        type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(williamSchema) }}
       />
       <script
@@ -170,16 +141,16 @@ export default function AboutPage() {
         eyebrow="The team"
         title="Meet the Team"
         subhead={
-          <>We&rsquo;re two senior partners who embed in your business and treat it like our own. We commit our full attention to one thing: understanding your company deeply enough to build the strategy that fits your reality and earns your trust.</>
+          <>We&rsquo;re senior partners who embed in your business and treat it like our own. We commit our full attention to one thing: understanding your company deeply enough to build the strategy that fits your reality and earns your trust.</>
         }
       />
 
       {/* Team Section */}
       <MarketingSection variant="base">
         <div className="mx-auto max-w-page px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-8">
+          <div className="grid grid-cols-1 gap-6 lg:gap-8 max-w-xl mx-auto">
             {team.map((member, index) => (
-              <Panel key={member.name} tone="warm" className="text-center">
+              <div key={member.name} className="text-center pt-8 border-t border-primary/20">
                 <div className="size-32 md:size-36 mx-auto mb-6">
                   <Image
                     src={member.photo}
@@ -202,7 +173,7 @@ export default function AboutPage() {
                 <p className="text-base leading-relaxed text-foreground">
                   {member.bio}
                 </p>
-              </Panel>
+              </div>
             ))}
           </div>
         </div>

@@ -7,7 +7,7 @@ export default function PublishPage() {
   const [password, setPassword] = useState('');
   const [title, setTitle] = useState('');
   const [description, setDescription] = useState('');
-  const [author, setAuthor] = useState('Ryan');
+  const [author, setAuthor] = useState('Pattern Growth Team');
   const [content, setContent] = useState('');
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [error, setError] = useState('');
@@ -103,7 +103,7 @@ export default function PublishPage() {
 
   const resetForm = () => {
     setPassword(''); setTitle(''); setDescription('');
-    setAuthor('Ryan'); setContent('');
+    setAuthor('Pattern Growth Team'); setContent('');
     setError(''); setPublishedUrl(''); setIsLive(false);
     setIsFormStarted(false); // Reset form start tracking
   };

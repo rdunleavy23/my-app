@@ -3,9 +3,8 @@ title: "25 Fractional CMO Interview Questions (Separate Real CMOs from $200/hr I
 description: "Most companies ask 'tell me about yourself' and hire wrong. Ask these 25 instead: Process clarity (repeatable or ad-hoc?), proof of results (numbers required), CEO references (not marketers)."
 publishedAt: "2025-01-27"
 author:
-  name: "Ryan"
-  title: "Partner"
-  image: "/team/ryan.png"
+  name: "Pattern Growth Team"
+  title: "Senior Partners"
 seo:
   title: "Fractional CMO Interview Questions 2025: 25 Questions (Avoid Imposters)"
   description: "25 fractional CMO interview questions by category: Experience (5), strategy (5), process (4), industry (3), culture (4), logistics (4). What good vs bad answers reveal. Spot imposters."

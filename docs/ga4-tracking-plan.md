@@ -154,7 +154,7 @@ These events serve specific business needs not covered by GA4 recommended events
 | Parameter | Type | Description | Example |
 |-----------|------|-------------|---------|
 | `post_title` | string | Blog post title | `GA4 Best Practices` |
-| `post_author` | string | Author name | `Ryan` |
+| `post_author` | string | Author name | `Pattern Growth Team` |
 | `post_slug` | string | URL slug | `ga4-best-practices` |
 | `page_location` | string | Current page | `/blog/ga4-best-practices` |
 

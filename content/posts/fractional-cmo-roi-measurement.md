@@ -3,9 +3,8 @@ title: "Fractional CMO ROI: Expect 50% Returns, 35% MQL Lift, 20-30% CAC Drop"
 description: "Real fractional CMO ROI data: $1.50 return per $1 invested (50% ROI), 35% MQL increase, 20-30% CAC reduction in 6-12 months. How to measure with revenue KPIs, not vanity metrics."
 publishedAt: "2025-01-06"
 author:
-  name: "Ryan"
-  title: "Partner"
-  image: "/team/ryan.png"
+  name: "Pattern Growth Team"
+  title: "Senior Partners"
 seo:
   title: "Fractional CMO ROI 2025: Benchmarks (50% ROI, 35% MQL Lift, CAC -20-30%)"
   description: "Fractional CMO ROI benchmarks from industry data: 50% ROI standard, 35% MQL increase, 20-30% CAC reduction. Timeline: 6 weeks for signals, 6-12 months for full ROI. Measurement guide."

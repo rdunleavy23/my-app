@@ -3,9 +3,8 @@ title: "Fractional CMO vs Marketing Agency: Which One Actually Solves Your Probl
 description: "Fractional CMO or marketing agency? Most companies choose wrong and waste $50K+. Here's how to decide based on your actual bottleneck, backed by research data."
 publishedAt: "2025-10-15"
 author:
-  name: "Ryan"
-  title: "Partner"
-  image: "/team/ryan.png"
+  name: "Pattern Growth Team"
+  title: "Senior Partners"
 seo:
   title: "Fractional CMO vs Marketing Agency: The Real Difference [2025]"
   description: "Fractional CMO vs agency decision guide: pricing comparison ($120K vs $120K-$240K/year), what each delivers, ROI data, and how to choose based on your needs."

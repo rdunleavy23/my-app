@@ -22,7 +22,7 @@ export const testimonials: Testimonial[] = [
     title: "Director",
     company: "Camp Huawni",
     initials: "LB",
-    highlightClass: "bg-accent-golden text-accent-golden-foreground",
+    highlightClass: "bg-primary/10 text-foreground",
   },
   {
     quote:
@@ -32,7 +32,7 @@ export const testimonials: Testimonial[] = [
     title: "Director of Marketing",
     company: "Pursuit Sales Solutions",
     initials: "KM",
-    highlightClass: "bg-accent-golden text-accent-golden-foreground",
+    highlightClass: "bg-primary/10 text-foreground",
   },
   {
     quote:
@@ -42,7 +42,7 @@ export const testimonials: Testimonial[] = [
     title: "Owner",
     company: "Magician Grant Price",
     initials: "GP",
-    highlightClass: "bg-accent-golden text-accent-golden-foreground",
+    highlightClass: "bg-primary/10 text-foreground",
   },
 ]
 
@@ -73,12 +73,16 @@ function TestimonialCard({
 }: Testimonial & { featured?: boolean }) {
   const parts = splitOnce(quote, highlight)
 
+  const Wrapper = featured ? Panel : "div"
+
   return (
-    <Panel
-      tone="warm"
+    <Wrapper
+      {...(featured ? { tone: "warm" as const } : {})}
       className={cn(
-        "h-full p-7 lg:p-9 flex flex-col text-left",
-        featured && "lg:col-span-2 lg:row-span-2"
+        "h-full flex flex-col text-left",
+        featured
+          ? "p-7 lg:p-9 lg:col-span-2 lg:row-span-2"
+          : "pt-6 border-t border-primary/20"
       )}
     >
       <blockquote
@@ -107,7 +111,7 @@ function TestimonialCard({
           {title}, {company}
         </p>
       </footer>
-    </Panel>
+    </Wrapper>
   )
 }
 

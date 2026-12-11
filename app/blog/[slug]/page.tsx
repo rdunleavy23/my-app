@@ -3,6 +3,7 @@ import { getPostBySlug, getAllPosts } from '@/lib/blog'
 import { markdownToHtml } from '@/lib/markdown'
 import { formatDate } from '@/lib/utils'
 import { Metadata } from 'next'
+import { openGraphImages, twitterImages } from "@/lib/social"
 import Script from 'next/script'
 import Link from 'next/link'
 import RelatedContent from '@/components/ui/related-content'
@@ -42,12 +43,14 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
       description: post.seo.description,
       url: `https://www.patterngrowth.com/blog/${post.slug}`,
       siteName: 'Pattern Growth',
+      images: openGraphImages,
       type: 'article',
       publishedTime: post.publishedAt,
       authors: [post.author.name],
     },
     twitter: {
       card: 'summary_large_image',
+      images: twitterImages,
       title: post.seo.title,
       description: post.seo.description,
     },

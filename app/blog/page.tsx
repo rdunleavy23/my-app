@@ -1,5 +1,6 @@
 // app/blog/page.tsx
 import type { Metadata } from "next"
+import { openGraphImages, twitterImages } from "@/lib/social"
 import Link from "next/link"
 import { GetStartedButton } from "@/components/ui/get-started-button"
 import { getAllPosts } from "@/lib/blog"
@@ -23,9 +24,11 @@ export const metadata: Metadata = {
     description:
       "Growth strategy insights for scaling companies. Practical guides on marketing strategy, marketing ops, and building a foundation your team owns.",
     siteName: "Pattern Growth",
+    images: openGraphImages,
   },
   twitter: {
     card: "summary_large_image",
+    images: twitterImages,
     title: "Growth Strategy Insights | Pattern Growth Blog",
     description:
       "Growth strategy insights for scaling companies. Practical guides on marketing strategy, marketing ops, and building a foundation your team owns.",
@@ -139,9 +142,9 @@ export default function BlogPage() {
           {posts.length > 1 && (
             <div>
               <h2 className="text-display-2 text-foreground mb-8">All Articles</h2>
-              <div className="grid gap-4">
+              <div className="grid gap-10">
                 {posts.slice(1).map((post) => (
-                  <Panel key={post.slug} tone="warm" className="p-7 md:p-9">
+                  <div key={post.slug} className="pt-6 border-t border-primary/20">
                     <div className="flex items-center gap-3 mb-4">
                       <div className="flex items-center gap-1 text-sm text-muted-foreground">
                         <Calendar className="h-4 w-4" aria-hidden="true" />
@@ -169,7 +172,7 @@ export default function BlogPage() {
                     >
                       Continue reading →
                     </Link>
-                  </Panel>
+                  </div>
                 ))}
               </div>
             </div>

@@ -3,9 +3,8 @@ title: "Fractional CMO: Complete Guide [2025]"
 description: "Everything you need to know about fractional CMOs: what they actually do, real pricing data, market trends, when to hire vs alternatives, and how to evaluate providers."
 publishedAt: "2025-10-01"
 author:
-  name: "Ryan"
-  title: "Partner"
-  image: "/team/ryan.png"
+  name: "Pattern Growth Team"
+  title: "Senior Partners"
 seo:
   title: "Fractional CMO Guide 2025: Pricing, Market Data & When to Hire"
   description: "Comprehensive fractional CMO guide with 2025 industry data: real pricing ($10K-$15K/month avg), market trends, ROI data (3x-10x returns), when to hire vs alternatives."

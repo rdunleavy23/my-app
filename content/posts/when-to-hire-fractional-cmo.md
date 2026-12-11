@@ -3,9 +3,8 @@ title: "When to Hire Fractional CMO vs Marketing Consultant: Decision Framework"
 description: "Choosing between fractional CMO retainers and project-based marketing consulting. Learn which model fits your growth stage and needs."
 publishedAt: "2025-10-23"
 author:
-  name: "Ryan"
-  title: "Partner"
-  image: "/team/ryan.png"
+  name: "Pattern Growth Team"
+  title: "Senior Partners"
 seo:
   title: "When to Hire Fractional CMO vs Consultant | Pattern Growth"
   description: "Decision framework for choosing fractional CMO vs marketing consultant. Compare costs, timelines, and deliverables for growth-stage companies."
@@ -249,16 +248,9 @@ Wrong choice means either paying for capabilities you don't need or missing stra
   "headline": "When to Hire Fractional CMO vs Marketing Consultant: Decision Framework",
   "description": "Choosing between fractional CMO retainers and project-based marketing consulting. Learn which model fits your growth stage and needs.",
   "author": {
-    "@type": "Person",
-    "name": "Ryan",
-    "jobTitle": "Partner",
-    "url": "https://www.patterngrowth.com/about",
-    "image": "https://www.patterngrowth.com/team/ryan.png",
-    "worksFor": {
-      "@type": "Organization",
-      "name": "Pattern Growth",
-      "url": "https://www.patterngrowth.com"
-    }
+    "@type": "Organization",
+    "name": "Pattern Growth",
+    "url": "https://www.patterngrowth.com"
   },
   "datePublished": "2025-10-23",
   "dateModified": "2025-10-23",

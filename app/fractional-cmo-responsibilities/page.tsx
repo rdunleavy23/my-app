@@ -1,4 +1,5 @@
 import { Metadata } from 'next'
+import { openGraphImages, twitterImages } from "@/lib/social"
 import Link from 'next/link'
 import { GetStartedButton } from '@/components/ui/get-started-button'
 import { ArticleLayout, ArticleSection } from '@/components/marketing/ArticleLayout'
@@ -13,10 +14,12 @@ export const metadata: Metadata = {
     url: 'https://www.patterngrowth.com/fractional-cmo-responsibilities',
     title: 'Fractional CMO Responsibilities: What They Do & Deliver',
     description: 'What does a fractional CMO do? Strategy, team oversight, measurement. Compare with sprint deliverables that transfer complete ownership in 8 weeks.',
-    siteName: 'Pattern Growth'
+    siteName: 'Pattern Growth',
+    images: openGraphImages,
   },
   twitter: {
     card: 'summary_large_image',
+    images: twitterImages,
     title: 'Fractional CMO Responsibilities: What They Do & Deliver',
     description: 'What does a fractional CMO do? Strategy, team oversight, measurement. Compare with sprint deliverables that transfer complete ownership in 8 weeks.'
   },

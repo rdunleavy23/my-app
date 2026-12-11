@@ -1,5 +1,6 @@
 // app/privacy/page.tsx
 import type { Metadata } from "next"
+import { openGraphImages, twitterImages } from "@/lib/social"
 import Link from "next/link"
 
 export const metadata: Metadata = {
@@ -14,9 +15,11 @@ export const metadata: Metadata = {
     description:
       "Learn how Pattern Growth collects, uses, and protects your personal information. Our privacy policy explains data practices for our growth strategy consulting services and website visitors.",
     siteName: "Pattern Growth",
+    images: openGraphImages,
   },
   twitter: {
     card: "summary_large_image",
+    images: twitterImages,
     title: "Privacy Policy | Pattern Growth",
     description:
       "Learn how Pattern Growth collects, uses, and protects your personal information. Our privacy policy explains data practices for our growth strategy consulting services and website visitors.",

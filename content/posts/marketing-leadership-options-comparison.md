@@ -3,9 +3,8 @@ title: "9 Marketing Leadership Options: From Custom-Scoped Sprints to $676K/Year
 description: "Full-time CMO ($676K, $50M+), VP Marketing ($280K, $10M+), fractional CMO ($180K, $2M-$50M), agency, advisor, strategy sprint. Wrong choice wastes $50K-$200K+ and 6-12 months."
 publishedAt: "2025-02-03"
 author:
-  name: "Ryan"
-  title: "Partner"
-  image: "/team/ryan.png"
+  name: "Pattern Growth Team"
+  title: "Senior Partners"
 seo:
   title: "Marketing Leadership Options 2025: 9 Options Compared (Revenue Guide)"
   description: "9 marketing leadership options by revenue stage: Strategy sprint (custom-scoped, $1M-$25M), Fractional CMO ($144K-$180K, $2M-$50M), Full-time CMO ($470K-$676K, $50M+). Complete comparison table."

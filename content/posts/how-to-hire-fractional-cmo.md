@@ -3,9 +3,8 @@ title: "How to Hire a Fractional CMO: 7-Step Process to Avoid $60K-$100K Mistake
 description: "Separate real fractional CMOs from marketing generalists rebranding themselves. Portfolio evaluation (need 3+ case studies with numbers), CEO references (not just marketers), trial periods."
 publishedAt: "2025-12-03"
 author:
-  name: "Ryan"
-  title: "Partner"
-  image: "/team/ryan.png"
+  name: "Pattern Growth Team"
+  title: "Senior Partners"
 seo:
   title: "How to Hire Fractional CMO 2025: 7-Step Vetting Guide (Avoid Imposters)"
   description: "How to hire fractional CMO: Define needs, source candidates, review portfolio (3+ case studies), interview (15 questions), check CEO references, run trial, negotiate contract. Avoid bad hires."

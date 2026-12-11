@@ -1,5 +1,6 @@
 // app/fractional-cmo-services/page.tsx
 import type { Metadata } from "next"
+import { openGraphImages, twitterImages } from "@/lib/social"
 import { createServiceSchema, createWebPageSchema, createFAQSchema, createBreadcrumbListSchema } from "@/lib/schemas"
 import { ArticleLayout, ArticleSection } from "@/components/marketing/ArticleLayout"
 import { Panel } from "@/components/marketing/Panel"
@@ -17,9 +18,11 @@ export const metadata: Metadata = {
     description:
       "Not all companies need ongoing CMO services. Learn which businesses benefit most from an 8-week marketing sprint vs traditional fractional CMO retainers.",
     siteName: "Pattern Growth",
+    images: openGraphImages,
   },
   twitter: {
     card: "summary_large_image",
+    images: twitterImages,
     title: "Which Businesses Should Choose an 8-Week Marketing Sprint",
     description:
       "Not all companies need ongoing CMO services. Learn which businesses benefit most from an 8-week marketing sprint vs traditional fractional CMO retainers.",

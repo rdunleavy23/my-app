@@ -142,12 +142,12 @@ I noticed your recent post on [topic]. I've written a complementary piece on [yo
 
 [Brief description of article]
 
-I'm Ryan from Pattern Growth, where we help $1-5M B2B companies build marketing infrastructure. I've [relevant credential/experience].
+I'm [Name] from Pattern Growth, where we help $1-5M B2B companies build marketing infrastructure. I've [relevant credential/experience].
 
 Would you be interested in this piece? I'm happy to tailor it to your audience.
 
 Best,
-Ryan
+[Name]
 ```
 
 **Topics That Work:**
@@ -257,7 +257,7 @@ We've created [specific resource] that might be valuable for your readers: [link
 Would you consider adding us? We're happy to share it with your audience.
 
 Best,
-Ryan
+[Name]
 ```
 
 **Expected Result:** 10-15 backlinks over 2-3 months

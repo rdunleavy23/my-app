@@ -117,8 +117,8 @@ Here's the link: [Google Review Link]
 Thank you for your trust and partnership!
 
 Best regards,
-Ryan
-Founder, Pattern Growth
+[Name]
+Pattern Growth
 ```
 
 #### **3. Respond to All Reviews**
