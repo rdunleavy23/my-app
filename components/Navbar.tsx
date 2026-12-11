@@ -126,6 +126,7 @@ export default function Navbar() {
             </Link>
             <Button
               type="button"
+              variant="accent"
               className="h-12 btn-hover-lift"
               onClick={() => handleCTAClick('navbar')}
             >
@@ -193,6 +194,7 @@ export default function Navbar() {
                     <div className="pt-16 pb-8">
                       <Button
                         type="button"
+                        variant="accent"
                         className="w-full h-14 text-base rounded-full btn-hover-lift"
                         onClick={() => handleCTAClick('mobile_menu')}
                         aria-label="Schedule a call"

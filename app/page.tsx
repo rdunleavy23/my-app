@@ -143,9 +143,6 @@ export default function HomePage() {
 
                     <div className="text-base sm:text-lg text-muted-foreground mb-8 leading-relaxed max-w-2xl space-y-4">
                       <p>
-                        Most B2B companies can't justify a $250K CMO hire. But they need more than a fractional consultant who stays on retainer indefinitely.
-                      </p>
-                      <p>
                         We build complete growth strategies in focused 8-week sprints, then hand over everything. Custom systems, clear documentation, measurable results—designed so you can run it without us.
                       </p>
                     </div>

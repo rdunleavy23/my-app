@@ -198,7 +198,7 @@ export default function BlogPage() {
           Get CMO-level strategy delivered in 8 weeks. No retainers, no dependency. You own the strategy, measurement systems, and playbooks.
         </p>
         <div className="flex flex-col sm:flex-row gap-4 justify-center">
-          <GetStartedButton className="bg-primary text-primary-foreground px-6 py-3 rounded-lg font-semibold btn-hover-lift sm:min-w-[200px]" size="lg" location="content">
+          <GetStartedButton className="px-6 py-3 rounded-lg font-semibold btn-hover-lift sm:min-w-[200px]" size="lg" location="content">
             Schedule a Call
           </GetStartedButton>
           <Link 

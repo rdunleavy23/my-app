@@ -39,6 +39,7 @@ img {
   --color-accent-foreground: var(--accent-foreground);
   --color-accent-deep-navy: var(--accent-deep-navy);
   --color-accent-deep-navy-foreground: var(--accent-deep-navy-foreground);
+  --color-accent-deep-navy-hover: var(--accent-deep-navy-hover);
   --color-accent-warm-taupe: var(--accent-warm-taupe);
   --color-accent-warm-taupe-foreground: var(--accent-warm-taupe-foreground);
   --color-accent-golden: var(--accent-golden);
@@ -61,6 +62,7 @@ img {
   --color-muted: var(--muted);
   --color-muted-foreground: var(--muted-foreground);
   --color-border: var(--border);
+  --color-icon: var(--icon);
   --color-input: var(--input);
   --color-ring: var(--ring);
   --color-destructive: var(--destructive);
@@ -128,10 +130,11 @@ img {
   --secondary: oklch(0.7401 0.0330 222.2168);
   --secondary-foreground: oklch(1.0000 0 0);
   --tertiary: oklch(0.936 0.041 89.4);
-  --tertiary-foreground: oklch(0.145 0.006 89.4);
+  --tertiary-foreground: oklch(0.280 0.008 247.8);
 
   --accent-deep-navy: oklch(0.174 0.041 241.3);
   --accent-deep-navy-foreground: oklch(0.985 0.001 241.3);
+  --accent-deep-navy-hover: oklch(0.220 0.041 241.3);
   --accent-warm-taupe: oklch(0.697 0.039 68.2);
   --accent-warm-taupe-foreground: oklch(0.145 0.006 68.2);
   --accent-golden: oklch(0.814 0.135 79.8);
@@ -163,7 +166,8 @@ img {
   --popover-foreground: oklch(0.4380 0.0343 227.9307);
   --muted: oklch(0.9551 0 0);
   --muted-foreground: oklch(0.6655 0.0254 232.0615);
-  --border: oklch(0.8717 0.0093 258.3382);
+  --border: oklch(0.800 0.015 247.8);
+  --icon: oklch(0.420 0.010 247.8);
   --input: oklch(0.9455 0.0378 86.8911);
   --ring: oklch(0.7401 0.0330 222.2168);
   --destructive: oklch(0.5771 0.2152 27.3250);
@@ -214,6 +218,7 @@ img {
 
   --accent-deep-navy: oklch(0.474 0.031 241.3);
   --accent-deep-navy-foreground: oklch(0.985 0.001 241.3);
+  --accent-deep-navy-hover: oklch(0.520 0.031 241.3);
   --accent-warm-taupe: oklch(0.597 0.029 68.2);
   --accent-warm-taupe-foreground: oklch(0.985 0.001 68.2);
   --accent-golden: oklch(0.714 0.101 79.8);
@@ -308,14 +313,20 @@ html:not(.dark) body { background: var(--background); }
 .prose {
   color: var(--muted-foreground);
   max-width: 65ch;
-  font-size: 1.0625rem;
-  line-height: 1.75;
+  font-size: 1rem;
+  line-height: 1.65;
+}
+
+@media (min-width: 768px) {
+  .prose {
+    font-size: 1.125rem;
+  }
 }
 
 .prose :where(p):not(:where([class~="not-prose"], [class~="not-prose"] *)) {
   margin-top: 1.25em;
   margin-bottom: 1.25em;
-  line-height: 1.75;
+  line-height: 1.65;
 }
 
 .prose :where(a):not(:where([class~="not-prose"], [class~="not-prose"] *)) {
@@ -343,6 +354,7 @@ html:not(.dark) body { background: var(--background); }
   margin-top: 0;
   margin-bottom: 0.8888889em;
   line-height: 1.1111111;
+  letter-spacing: -0.02em;
 }
 
 .prose :where(h2):not(:where([class~="not-prose"], [class~="not-prose"] *)) {
@@ -352,18 +364,18 @@ html:not(.dark) body { background: var(--background); }
   margin-top: 2.25em;
   margin-bottom: 1em;
   line-height: 1.3;
-  letter-spacing: -0.025em;
+  letter-spacing: -0.02em;
   scroll-margin-top: 5rem;
 }
 
 .prose :where(h3):not(:where([class~="not-prose"], [class~="not-prose"] *)) {
   color: var(--foreground);
-  font-weight: 650;
+  font-weight: 600;
   font-size: 1.375em;
   margin-top: 1.75em;
   margin-bottom: 0.75em;
   line-height: 1.4;
-  letter-spacing: -0.0125em;
+  letter-spacing: -0.02em;
   scroll-margin-top: 5rem;
 }
 

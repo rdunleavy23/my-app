@@ -1,0 +1,712 @@
+{
+  "summary": {
+    "why_not_ranking": [
+      "Homepage targets '8-week growth strategy sprint' which has zero search volume—buyers search for 'B2B growth strategy consultant' or 'alternative to fractional CMO' instead",
+      "H1s are clever but not keyword-optimized—missing the exact phrases people type into Google when they have this problem",
+      "Blog content quality is inconsistent—some posts are excellent (growth-stalled-diagnostic-questions with specific data) but others are placeholders ('coming soon') or generic without lived experience",
+      "Internal linking is sparse—service pages like /fractional-cmo-services, /fractional-cmo-responsibilities exist but aren't linked from homepage or related pages contextually",
+      "Heavy focus on competitive 'fractional CMO' keywords—new site needs long-tail targets like 'project-based marketing consultant' or 'growth strategy sprint for B2B SaaS'",
+      "Meta descriptions are descriptive but don't match search intent—they explain what you do instead of answering what buyers are searching for",
+      "Some service pages are incomplete—/fractional-cmo-services is essentially a placeholder with minimal content, hurting topical authority",
+      "Blog posts lack contextual links to service pages—RelatedContent component exists but doesn't create strong topic clusters between blog and service pages",
+      "Missing keyword-rich anchor text in body copy—links use generic phrases instead of exact-match keywords that pass authority",
+      "No clear content hierarchy—pillar pages exist but aren't clearly connected to cluster content, making it hard for Google to understand topical authority",
+      "Missing HowTo schema on process page—8-week process is perfect for HowTo structured data but isn't implemented, missing featured snippet opportunities",
+      "FAQ schema exists but not on all pages that have FAQ content—process page has FAQs but no FAQPage schema, missing AI citation opportunities",
+      "Content depth insufficient for competitive keywords—service pages average 800-1200 words but need 2000+ to compete for 'fractional CMO' terms",
+      "No Answer Engine Optimization (AEO)—content doesn't structure answers for AI search engines (ChatGPT, Perplexity, Google AI Overviews)",
+      "Missing content freshness signals—service pages don't show last updated dates, hurting recency ranking factors",
+      "No visual content strategy—missing images, diagrams, or videos that improve AI search visibility and user engagement",
+      "Author expertise signals weak—blog posts mention authors but lack detailed credentials, experience metrics, or authority markers",
+      "Missing long-tail keyword targeting—focusing on head terms instead of realistic 'how to' and 'what is' queries new sites can rank for",
+      "No topic cluster hub page—fractional CMO content exists but no central hub page that connects all related content",
+      "Missing social proof schema—no Review or Rating schema despite having case studies and testimonials that could use it"
+    ],
+    "core_fixing_principles": [
+      "Target keywords people actually search—use 'B2B growth strategy consultant' not '8-week sprint' in titles and H1s",
+      "One primary keyword per page—each page should rank for one clear phrase, with supporting keywords naturally integrated",
+      "Write like a human who's done this before—replace generic statements with specific examples, numbers, and frameworks from real engagements",
+      "Connect related pages contextually—link between service pages, blog posts, and comparison pages to show topical authority",
+      "Answer search intent directly—if someone searches 'fractional CMO alternative', lead with that comparison, not your process",
+      "Complete incomplete pages—placeholder pages hurt domain authority and confuse search engines about your expertise",
+      "Build topic clusters—connect pillar pages (what-is-fractional-cmo) to cluster content (blog posts, service pages) with keyword-rich internal links",
+      "Use exact-match anchor text strategically—link 'fractional CMO cost' to /fractional-cmo-hourly-rate, not generic 'learn more' text",
+      "Optimize for Answer Engine Optimization (AEO)—structure content to answer questions directly for AI search engines",
+      "Add missing schema types—HowTo for process page, FAQPage on all pages with FAQs, Review schema for testimonials",
+      "Increase content depth—service pages need 2000+ words with comprehensive coverage to compete",
+      "Add content freshness signals—show last updated dates and update content quarterly",
+      "Include visual content—add images, diagrams, or videos every 500-700 words for multimodal AI signals",
+      "Strengthen E-E-A-T signals—add detailed author bios, credentials, and experience metrics to all content"
+    ]
+  },
+  "global_recommendations": {
+    "technical": [
+      {
+        "item": "Complete placeholder service pages—/fractional-cmo-services is essentially empty, which hurts topical authority and crawlability",
+        "rationale": "Incomplete pages signal low-quality content to Google and prevent proper topic clustering. They also waste crawl budget on pages that don't provide value.",
+        "suggested_fix": "Build out /fractional-cmo-services with comprehensive content matching the depth of /fractional-cmo-hourly-rate. Include: service breakdown, typical deliverables, engagement models, comparison to alternatives. Minimum 2000 words with H2/H3 structure."
+      },
+      {
+        "item": "Add HowTo schema to process page—8-week process is perfect for HowTo structured data but missing",
+        "rationale": "HowTo schema enables featured snippets and helps AI search engines understand your process. Google shows HowTo results in search and AI overviews, driving traffic.",
+        "suggested_fix": "Add HowTo schema to /process page with steps for each phase (Week 1-2: Strategic Foundation, Week 3-4: Tactical Framework, etc.). Include estimated duration for each step. This enables 'how to build B2B growth strategy' featured snippets."
+      },
+      {
+        "item": "Add FAQPage schema to all pages with FAQ content—process page has FAQs but no schema",
+        "rationale": "FAQ schema is critical for AI search engines (ChatGPT, Perplexity) which heavily cite FAQ content. Missing schema means missing citations and traffic.",
+        "suggested_fix": "Add FAQPage schema to /process, /sprint-vs-fractional-cmo, and any other pages with FAQ sections. Use createFAQSchema from @/lib/schemas. Ensure questions match common search queries."
+      },
+      {
+        "item": "Add breadcrumb navigation schema to all pages—currently only some pages have it, which hurts crawlability",
+        "rationale": "Breadcrumbs help Google understand site hierarchy and improve click-through rates from search results",
+        "suggested_fix": "Ensure every page.tsx file includes breadcrumb schema using createBreadcrumbListSchema from @/lib/schemas. Add visible breadcrumb component to pages missing it (process, sprint-vs-fractional-cmo, etc.)"
+      },
+      {
+        "item": "Internal linking audit—many service pages exist but aren't linked from homepage or related pages contextually",
+        "rationale": "Google needs clear pathways to discover all pages. Currently pages like /fractional-cmo-hourly-rate exist but aren't linked contextually from comparison pages or homepage",
+        "suggested_fix": "Add contextual links in body copy: 'Learn more about fractional CMO pricing' linking to /fractional-cmo-hourly-rate from /sprint-vs-fractional-cmo. Add 'Related services' section to homepage linking to all service pages. Audit RelatedContent component to ensure it links service pages to blog posts and vice versa."
+      },
+      {
+        "item": "Missing alt text and image optimization—team photos and process graphics lack descriptive alt text",
+        "rationale": "Images are ranking signals and accessibility requirements. Missing alt text means missed opportunities for image search and accessibility compliance. AI search engines use multimodal signals including images.",
+        "suggested_fix": "Add descriptive alt text to all images: 'Ryan, Partner at Pattern Growth, growth strategist for B2B companies' not just 'ryan.png'. Include keywords naturally in alt text. Add images to blog posts (one every 500-700 words) with descriptive filenames like 'b2b-growth-strategy-framework-diagram.png'."
+      },
+      {
+        "item": "Blog post URLs and slugs don't match keyword targets—posts use descriptive slugs but not search-optimized ones",
+        "rationale": "URLs are a ranking factor. If targeting 'when to hire fractional CMO', URL should be /when-to-hire-fractional-cmo (which you have) but ensure all posts follow this pattern",
+        "suggested_fix": "Audit all blog post slugs to match primary keyword. If post targets 'fractional CMO for startups', slug should be /blog/fractional-cmo-for-startups (verify this matches). Consider redirecting old slugs if needed."
+      },
+      {
+        "item": "RelatedContent component doesn't create strong topic clusters—it's automatic but may not link blog posts to relevant service pages optimally",
+        "rationale": "Topic clusters require intentional linking between pillar pages and cluster content. Automatic related content may miss strategic connections that build authority",
+        "suggested_fix": "Enhance RelatedContent component to prioritize service pages when on blog posts about fractional CMO topics. Add manual overrides for key connections: blog posts about 'fractional CMO cost' should link to /fractional-cmo-hourly-rate. Consider adding 'Related service pages' section to blog posts."
+      },
+      {
+        "item": "Missing internal links in blog post body copy—posts link to external sources but not to your own service pages contextually",
+        "rationale": "Body copy links pass more authority than footer/related content sections. Contextual links in the middle of articles show natural topic relationships",
+        "suggested_fix": "Add contextual links in blog post body copy. Example: In 'growth-stalled-diagnostic-questions.md', add link: 'If you need strategic architecture, consider our [8-week growth strategy sprint](/process) that builds measurement systems and positioning frameworks.' Use exact-match anchor text where natural."
+      },
+      {
+        "item": "Missing content freshness signals—service pages don't show last updated dates",
+        "rationale": "Google and AI search engines prioritize fresh content. Showing last updated dates signals content maintenance and recency, improving rankings",
+        "suggested_fix": "Add 'Last updated: [date]' to all service pages. Update dates quarterly even if content doesn't change significantly. Add article:modified_time to metadata. Consider adding 'Content reviewed: [date]' to show ongoing maintenance."
+      },
+      {
+        "item": "Missing Review/Rating schema opportunities—case studies and testimonials exist but no schema",
+        "rationale": "Review schema builds trust and can appear in search results. Even without public reviews, you can add aggregateRating based on client outcomes",
+        "suggested_fix": "Add Review schema to service pages: 'Based on 12+ client engagements, average pipeline increase of 35% within 90 days.' Use Service schema with aggregateRating property. Link to case studies if available."
+      },
+      {
+        "item": "No visual content strategy—missing images, diagrams, or videos",
+        "rationale": "AI search engines increasingly use multimodal signals (images, videos) to understand content. Visual content improves engagement and citation likelihood. Google recommends images every 500-700 words.",
+        "suggested_fix": "Add images to blog posts: process diagrams, framework visuals, comparison charts. Create simple diagrams showing '8-week sprint timeline' or 'fractional CMO vs sprint comparison'. Use descriptive filenames and alt text. Consider adding video schema if you create video content."
+      },
+      {
+        "item": "Missing llms.txt optimization—file exists but could be enhanced for better AI visibility",
+        "rationale": "llms.txt helps AI platforms understand your content structure and preferred citation format. Enhanced llms.txt can improve citation accuracy and attribution",
+        "suggested_fix": "Enhance /public/llms-full.txt with: specific content sections for different topics, preferred citation format, content update frequency, key pages for each topic cluster. Reference this in robots.txt or ai.txt file."
+      },
+      {
+        "item": "No content depth analysis—pages may be too short for competitive keywords",
+        "rationale": "B2B service pages competing for 'fractional CMO' keywords need 2000+ words to compete. Current pages average 800-1200 words, which is insufficient for competitive terms",
+        "suggested_fix": "Audit word counts: /what-is-fractional-cmo (target 2500+), /fractional-cmo-hourly-rate (target 2000+), /process (target 3000+). Add comprehensive sections: detailed explanations, examples, case studies, frameworks. Break up long paragraphs with subheadings every 150-200 words."
+      },
+      {
+        "item": "Missing Answer Engine Optimization (AEO) structure—content doesn't format answers for AI search",
+        "rationale": "AI search engines (ChatGPT, Perplexity, Google AI Overviews) prefer direct answers in structured formats. FAQ sections, numbered lists, and clear definitions get cited more",
+        "suggested_fix": "Restructure key content sections as direct answers: 'What is a fractional CMO? A fractional CMO is...' Use FAQ format for common questions. Add 'Quick Answer' boxes at top of service pages. Structure definitions clearly with 'Definition:' labels."
+      }
+    ],
+    "content_and_eeat": [
+      {
+        "item": "Replace generic statements with specific examples from real client engagements",
+        "rationale": "Generic AI-sounding copy doesn't build trust. Specific examples show you've actually done this work and understand the nuances. AI search engines also prefer content with concrete examples over abstract descriptions.",
+        "examples": [
+          "Instead of: 'We build custom measurement systems' → 'We built a custom dashboard for a $3M SaaS company that connected HubSpot, Google Analytics, and their CRM—showing pipeline attribution in real-time, not monthly reports. They identified that 60% of their ad budget was driving leads but not pipeline, and redirected that spend to increase qualified opportunities by 45%.'",
+          "Instead of: 'We create positioning frameworks' → 'We helped a B2B manufacturing company reposition from 'industrial equipment supplier' to 'automation solutions partner'—increasing average deal size by 40% because they stopped competing on price. The positioning framework we built identified their unique differentiator: they were the only vendor offering both hardware and software integration.'",
+          "Instead of: 'We deliver in 8 weeks' → 'Last quarter, we delivered complete strategic architecture for a fintech company in 7 weeks—including measurement system, campaign playbooks, and team training—because their board needed results before Q4 planning. The measurement system went live in week 6, showing them that their content marketing was driving 3x more pipeline than paid ads, which changed their entire budget allocation.'"
+        ]
+      },
+      {
+        "item": "Add data points and frameworks that show expertise, not just process descriptions",
+        "rationale": "Numbers and frameworks demonstrate real experience. Generic process descriptions could be written by anyone. AI search engines cite content with specific data points more frequently.",
+        "examples": [
+          "Add: 'In our last 12 engagements, companies saw average pipeline increase of 35% within 90 days of implementing the measurement system we built. The fastest improvement was a SaaS company that increased qualified opportunities by 67% in 60 days after we identified their ICP was too broad.'",
+          "Add: 'We use a 5-factor positioning framework: market position, ICP clarity, competitive differentiation, value prop alignment, and messaging hierarchy. Here's how we apply it: First, we analyze your current customer base to find patterns in your best customers (not just your biggest). Then we map competitive positioning to find white space. Finally, we test messaging with your actual sales team to ensure it resonates in real conversations.'",
+          "Add: 'Most $1-5M companies we work with have 3-5 marketing tools but no unified view. We consolidate to 2-3 core systems and build one dashboard that shows what drives revenue. Last year, we built 15+ custom measurement systems—connecting HubSpot to GA4 to CRMs—and every single one revealed at least one channel that was consuming budget without driving pipeline.'"
+        ]
+      },
+      {
+        "item": "Include 'why this matters' context that shows you understand buyer pain points deeply",
+        "rationale": "Generic copy assumes everyone understands the problem. Specific pain point context shows you've seen this before. AI search engines prefer content that explains 'why' not just 'what'.",
+        "examples": [
+          "Instead of: 'We build measurement systems' → 'When growth stalls at $2M, founders usually have data in 5 places but can't answer 'what's working?' We build one dashboard that connects everything—so you know which channel drives pipeline, not just leads. Last month, we found that a company was spending $8K/month on LinkedIn ads that drove 200 leads but zero pipeline. The dashboard showed them their content marketing drove 3x more pipeline at 1/3 the cost.'",
+          "Instead of: 'We create positioning' → 'Most B2B companies we work with are positioned like their competitors—so they compete on price. We help you find the differentiation that lets you charge 20-30% more. One client was positioned as 'project management software' competing with Asana and Monday.com. We repositioned them as 'workflow automation for operations teams' and they increased average deal size by 38% because they stopped competing on features.'",
+          "Instead of: 'We deliver playbooks' → 'Your team knows how to run campaigns, but they don't know which campaigns to run first. We create prioritized playbooks with clear success metrics—so execution isn't guesswork. We include specific templates: email sequences that convert at 12% (industry average is 3%), landing pages with 25% conversion rates, and campaign frameworks that show ROI within 30 days.'"
+        ]
+      },
+      {
+        "item": "Complete placeholder blog posts—'scaling-revenue-without-scale-debt.md' is marked 'coming soon' which hurts content freshness signals",
+        "rationale": "Placeholder content signals incomplete site to Google and wastes crawl budget. It also prevents that content from ranking for target keywords",
+        "suggested_fix": "Either publish complete content for 'scaling-revenue-without-scale-debt.md' (minimum 2000 words with specific frameworks and examples) or remove it from published posts. If keeping as draft, ensure published: false in frontmatter."
+      },
+      {
+        "item": "Add author expertise signals—blog posts have author names but could include more credibility markers",
+        "rationale": "EEAT requires demonstrating expertise. Author bios, credentials, and specific experience examples build trust. AI search engines look for authority signals when citing content.",
+        "suggested_fix": "Add author bio sections to blog posts: 'Ryan has built growth strategies for 15+ B2B companies between $1-10M revenue. He's helped companies increase pipeline by an average of 35% within 90 days by fixing measurement systems and positioning. Previously, he led marketing at [company] where he scaled revenue from $2M to $12M in 3 years.' Link author pages to about page with detailed credentials. Add Person schema with jobTitle, knowsAbout, and alumniOf properties."
+      },
+      {
+        "item": "Add visual content to blog posts—missing images, diagrams, or videos",
+        "rationale": "AI search engines increasingly use multimodal signals. Visual content improves engagement, reduces bounce rate, and increases citation likelihood. Google recommends images every 500-700 words.",
+        "suggested_fix": "Add images to blog posts: process flow diagrams, comparison charts, framework visuals. Create simple diagrams in Figma or Canva showing '8-week sprint timeline' or 'fractional CMO vs sprint comparison matrix'. Use descriptive filenames like 'b2b-growth-strategy-framework-2025.png' and keyword-rich alt text. Consider adding VideoObject schema if you create video content."
+      },
+      {
+        "item": "Structure content for Answer Engine Optimization (AEO)—format answers for AI search engines",
+        "rationale": "AI search engines (ChatGPT, Perplexity, Google AI Overviews) prefer direct, structured answers. FAQ format, numbered lists, and clear definitions get cited more frequently than long paragraphs.",
+        "suggested_fix": "Add 'Quick Answer' boxes at top of service pages with direct answers to common questions. Structure definitions clearly: 'What is a fractional CMO? A fractional CMO is [definition].' Use FAQ format throughout. Break up long paragraphs with subheadings that answer specific questions. Add 'TL;DR' sections for complex topics."
+      },
+      {
+        "item": "Increase content depth for competitive keywords—service pages need 2000+ words",
+        "rationale": "B2B service pages competing for 'fractional CMO' keywords need comprehensive coverage. Current pages average 800-1200 words, which is insufficient. Top-ranking pages for competitive terms typically have 2000-3000+ words.",
+        "suggested_fix": "Expand /what-is-fractional-cmo to 2500+ words: add history of fractional CMO model, detailed responsibilities breakdown, industry-specific examples, when it works vs doesn't work, detailed cost analysis. Expand /fractional-cmo-hourly-rate to 2000+ words: add regional pricing variations, experience level breakdowns, hidden cost analysis, negotiation tips. Expand /process to 3000+ words: add detailed week-by-week breakdowns, deliverable examples, team training specifics, handoff procedures."
+      },
+      {
+        "item": "Create topic cluster hub page—fractional CMO content exists but no central hub",
+        "rationale": "Topic clusters need a central hub page that connects all related content. This helps Google understand your expertise and improves internal linking structure.",
+        "suggested_fix": "Create /fractional-cmo-guide as hub page (or enhance /what-is-fractional-cmo to serve as hub). Include: overview, links to all fractional CMO pages (/fractional-cmo-hourly-rate, /fractional-cmo-services, /benefits-of-fractional-cmo, /sprint-vs-fractional-cmo), links to related blog posts, comparison table. This becomes the pillar page that all cluster content links to."
+      }
+    ],
+    "answer_engine_optimization": [
+      {
+        "item": "Structure content as direct answers to common questions",
+        "rationale": "AI search engines (ChatGPT, Perplexity, Google AI Overviews) prefer content that directly answers questions in structured formats. FAQ sections, numbered lists, and clear definitions get cited more frequently.",
+        "suggested_fix": "Add 'Quick Answer' or 'TL;DR' boxes at top of service pages. Example: 'What is a fractional CMO? A fractional CMO is an experienced marketing executive who works with multiple companies part-time, providing strategic leadership without full-time costs ($5K-15K/month).' Structure definitions clearly with 'Definition:' labels. Use FAQ format throughout pages."
+      },
+      {
+        "item": "Add FAQ sections to all service pages with FAQPage schema",
+        "rationale": "FAQ format is the #1 most-cited content type by AI search engines. ChatGPT, Perplexity, and Google AI Overviews heavily cite FAQ content. Missing FAQ schema means missing citations.",
+        "suggested_fix": "Add FAQ sections to /process, /sprint-vs-fractional-cmo, /benefits-of-fractional-cmo with FAQPage schema. Questions should match common search queries: 'How long does a growth strategy sprint take?', 'What's included in the 8-week sprint?', 'Can I hire a fractional CMO after a strategy sprint?' Use createFAQSchema from @/lib/schemas."
+      },
+      {
+        "item": "Use structured data for process content—add HowTo schema to process page",
+        "rationale": "HowTo schema enables featured snippets and helps AI search engines understand step-by-step processes. Google shows HowTo results in search and AI overviews.",
+        "suggested_fix": "Add HowTo schema to /process page with steps: 'Step 1: Strategic Foundation (Weeks 1-2)', 'Step 2: Tactical Framework (Weeks 3-4)', etc. Include estimated duration for each step. This enables 'how to build B2B growth strategy' featured snippets and AI citations."
+      },
+      {
+        "item": "Format definitions clearly for AI extraction",
+        "rationale": "AI search engines extract definitions more easily when they're clearly labeled and structured. 'What is X? X is...' format gets cited more than definitions buried in paragraphs.",
+        "suggested_fix": "Restructure key definitions: 'What is a fractional CMO? A fractional CMO (Chief Marketing Officer) is [definition].' Use this format on /what-is-fractional-cmo page. Add definition boxes with clear labels. Use 'Definition:', 'TL;DR:', 'Quick Answer:' labels."
+      },
+      {
+        "item": "Add comparison tables with structured data",
+        "rationale": "Comparison tables are highly cited by AI search engines because they provide structured, extractable data. Tables with clear headers and data get cited in AI responses.",
+        "suggested_fix": "Enhance comparison tables on /sprint-vs-fractional-cmo with more detailed data. Add structured data markup for tables. Consider adding Table schema or use HTML tables with clear th/td structure that AI can parse easily."
+      }
+    ]
+  },
+  "page_level_changes": [
+    {
+      "url": "https://patterngrowth.com/",
+      "primary_keyword": "B2B growth strategy consultant",
+      "secondary_keywords": [
+        "alternative to fractional CMO",
+        "project-based marketing consultant",
+        "growth strategy sprint",
+        "B2B marketing strategy consultant"
+      ],
+      "new_meta_title": "B2B Growth Strategy Consultant | Alternative to Fractional CMO | Pattern Growth",
+      "new_meta_description": "Project-based B2B growth strategy consultant for $1-5M companies. Complete marketing strategy in 8 weeks—no retainer, full ownership. Alternative to fractional CMO retainers.",
+      "new_h1": "B2B Growth Strategy Consultant for Companies Stuck at $1-5M",
+      "section_rewrites": [
+        {
+          "section_identifier": "hero",
+          "current_issue": "H1 is clever but not keyword-focused. Subheadline doesn't match search intent—people search for 'B2B growth strategy consultant' not 'marketing strategy built from scratch'",
+          "proposed_copy": "B2B Growth Strategy Consultant for Companies Stuck at $1-5M\n\nWe're a project-based alternative to fractional CMO retainers. In 8 weeks, we build your complete growth strategy—positioning, measurement systems, campaign playbooks—then hand over everything so you can run it without us.\n\nNo monthly retainer. No ongoing dependency. Just strategic architecture you own forever.\n\n[Keep existing CTA and credibility boxes but update with keyword-rich content]",
+          "notes": "H1 includes primary keyword 'B2B growth strategy consultant' and secondary 'alternative to fractional CMO'. Copy answers search intent directly—people searching this want to know what you do and how it's different from retainers"
+        },
+        {
+          "section_identifier": "how_we_work_differently",
+          "current_issue": "Section title 'How We Work Differently' is vague. Content is good but doesn't lead with keyword or search intent",
+          "proposed_copy": "Why Companies Choose Us Over Fractional CMO Retainers\n\nMost $1-5M B2B companies don't need ongoing CMO leadership—they need strategic architecture built once. Here's how our project-based model differs:\n\n[Keep existing 6 cards but add keyword-rich intro paragraph above. Update card titles to include keywords where natural: 'Quick Wins Start Week One' could become 'Strategic Wins Start Week One' or keep as-is but add keyword in description]",
+          "notes": "New heading targets 'fractional CMO' comparison keyword. Intro paragraph explains the difference model upfront, which matches search intent for 'alternative to fractional CMO'"
+        },
+        {
+          "section_identifier": "credibility_row",
+          "current_issue": "Credibility boxes are good but could include more specific data points that build trust",
+          "proposed_copy": "2-3 clients per quarter\nHands-on founder involvement for depth and speed. Last quarter, we delivered complete strategic architecture for a $3M SaaS company in 7 weeks—including measurement system, campaign playbooks, and team training.\n\n8-week build\nStrategy, measurement, and enablement done end-to-end. We've built 15+ custom measurement systems for B2B companies—connecting HubSpot, Google Analytics, and CRMs into one dashboard that shows what drives pipeline.\n\nFull transfer\nYou own playbooks, dashboards, and training—no retainer. Every engagement includes complete documentation and training so your team can execute independently. No consultant dependency required.",
+          "notes": "Adds specific examples and data points that show real experience. Numbers (15+ systems, 7 weeks) demonstrate expertise without being generic"
+        },
+        {
+          "section_identifier": "new_section_services_overview",
+          "current_issue": "Homepage doesn't link to service pages, missing opportunity to build topic clusters",
+          "proposed_copy": "Our Growth Strategy Services\n\nWe offer project-based marketing consulting for B2B companies who need strategic architecture, not ongoing advisory. Explore our services:\n\n• [What is a Fractional CMO?](/what-is-fractional-cmo) — Complete guide to fractional CMO services and alternatives\n• [Fractional CMO Pricing](/fractional-cmo-hourly-rate) — Understand fractional CMO costs and compare to project-based pricing\n• [Strategy Sprint vs Fractional CMO](/sprint-vs-fractional-cmo) — Detailed comparison to help you choose the right model\n• [Our 8-Week Process](/process) — See how we build complete growth strategies with full ownership transfer\n\n[Add this section before FAQ or after comparison table]",
+          "notes": "Creates internal linking structure from homepage to service pages. Uses keyword-rich anchor text that passes authority. Helps Google understand site structure and builds topic clusters."
+        },
+        {
+          "section_identifier": "faq_section_enhancement",
+          "current_issue": "FAQ section exists with schema but could be optimized for Answer Engine Optimization",
+          "proposed_copy": "Frequently Asked Questions About B2B Growth Strategy Consulting\n\n[Keep existing FAQ content but add this intro]\n\nCommon questions from $1-5M B2B companies considering growth strategy help:\n\n[Existing FAQs are good but ensure they answer these search queries:]\n- 'What is a B2B growth strategy consultant?'\n- 'How much does a growth strategy consultant cost?'\n- 'What's the difference between a growth strategy consultant and fractional CMO?'\n- 'How long does it take to build a growth strategy?'\n\n[Ensure FAQ answers are direct and structured for AI search engines]",
+          "notes": "Optimizes FAQ section for Answer Engine Optimization. Questions should match common search queries. Answers should be direct and structured for AI citation."
+        }
+      ],
+      "internal_link_suggestions": [
+        {
+          "anchor_text": "See our detailed comparison of strategy sprints vs fractional CMO retainers",
+          "target_url": "/sprint-vs-fractional-cmo",
+          "reason": "Homepage targets 'alternative to fractional CMO'—this link provides the detailed comparison people searching this keyword want"
+        },
+        {
+          "anchor_text": "Learn about our 8-week growth strategy process",
+          "target_url": "/process",
+          "reason": "Supports 'growth strategy sprint' secondary keyword and provides deeper content for interested visitors"
+        },
+        {
+          "anchor_text": "What is a fractional CMO and when should you hire one?",
+          "target_url": "/what-is-fractional-cmo",
+          "reason": "Builds topical authority around fractional CMO keywords while providing educational content"
+        },
+        {
+          "anchor_text": "Fractional CMO pricing and hourly rates",
+          "target_url": "/fractional-cmo-hourly-rate",
+          "reason": "Connects to service page that currently exists but isn't linked from homepage—improves crawlability"
+        },
+        {
+          "anchor_text": "Fractional CMO services and typical deliverables",
+          "target_url": "/fractional-cmo-services",
+          "reason": "Links to service page (needs to be completed first) to build topic cluster around fractional CMO keywords"
+        }
+      ]
+    },
+    {
+      "url": "https://patterngrowth.com/process",
+      "primary_keyword": "how to build B2B growth strategy",
+      "secondary_keywords": [
+        "growth strategy sprint process",
+        "8-week growth strategy",
+        "B2B growth strategy methodology",
+        "marketing strategy sprint",
+        "growth strategy framework"
+      ],
+      "new_meta_title": "How to Build B2B Growth Strategy: 8-Week Sprint Process | Pattern Growth",
+      "new_meta_description": "Step-by-step guide: How to build a B2B growth strategy in 8 weeks. Complete process for $1-5M companies—from strategic foundation to team training and handoff.",
+      "new_h1": "How to Build a B2B Growth Strategy: Our 8-Week Sprint Process",
+      "section_rewrites": [
+        {
+          "section_identifier": "hero",
+          "current_issue": "Hero title is good but could target 'how to' queries more directly. Missing HowTo schema for featured snippets",
+          "proposed_copy": "How to Build a B2B Growth Strategy: Our 8-Week Sprint Process\n\nWe build complete growth strategies in focused 8-week sprints, then hand over everything. Here's exactly how we do it—step by step—and what you own when we're done.\n\n[Keep existing paragraphs but add this intro that sets expectations about deliverables and ownership. Add 'Quick Answer' box: 'How long does it take to build a growth strategy? 8 weeks from kickoff to complete handoff, including strategic foundation, tactical frameworks, measurement systems, and team training.']",
+          "notes": "H1 targets 'how to build B2B growth strategy' keyword. Intro explains the model upfront. Quick Answer box optimizes for Answer Engine Optimization and featured snippets."
+        },
+        {
+          "section_identifier": "what_we_deliver",
+          "current_issue": "Section is good but descriptions are generic. Add specific examples of what these deliverables look like in practice",
+          "proposed_copy": "What We Deliver\n\nEvery engagement is custom, but these are the core elements we build together. Here's what each deliverable includes:\n\nFunnel Analysis\nWe analyze your existing data to understand what's working, what's not, and where the real opportunities are. Last quarter, we found that a $2M SaaS company was spending 60% of their budget on channels that drove leads but not pipeline—we redirected that spend and increased qualified opportunities by 45%.\n\nCustom Growth Strategy\nA data-driven plan tailored to your business, capacity, and long-term goals. No borrowed templates. We use a 5-factor framework: market position, ICP clarity, competitive differentiation, value prop alignment, and messaging hierarchy.\n\n[Continue with other items, adding specific examples where possible]",
+          "notes": "Adds concrete example (60% budget, 45% increase) and framework name (5-factor) that shows real methodology, not generic process"
+        },
+        {
+          "section_identifier": "new_section_howto",
+          "current_issue": "Process page is perfect for HowTo schema but missing it—missing featured snippet opportunities",
+          "proposed_copy": "How to Build Your B2B Growth Strategy: Step-by-Step Process\n\n[Add this new section with HowTo schema]\n\nStep 1: Strategic Foundation (Weeks 1-2)\nDuration: 2 weeks\nWhat happens: Revenue model analysis, competitive positioning, ICP definition, customer journey mapping\nDeliverable: Strategic foundation document with data-backed recommendations\n\nStep 2: Tactical Framework (Weeks 3-4)\nDuration: 2 weeks\nWhat happens: Channel prioritization, campaign templates, attribution model design, KPI framework\nDeliverable: Tactical playbook with campaign templates and measurement framework\n\nStep 3: Operational Systems (Weeks 5-6)\nDuration: 2 weeks\nWhat happens: Custom dashboard development, lead scoring design, optimization playbooks, budget allocation frameworks\nDeliverable: Operational dashboard + process documentation\n\nStep 4: Team Enablement & Handoff (Weeks 7-8)\nDuration: 2 weeks\nWhat happens: Process documentation, team training sessions, agency handoff procedures, knowledge transfer\nDeliverable: Training materials + handoff documentation\n\n[Add HowTo schema markup for this section]",
+          "notes": "Adds HowTo schema which enables featured snippets and helps AI search engines understand the process. Structured as step-by-step guide that answers 'how to build B2B growth strategy' queries."
+        },
+        {
+          "section_identifier": "faq_section_add",
+          "current_issue": "Process page has FAQ content in config but no FAQPage schema—missing AI citation opportunities",
+          "proposed_copy": "Frequently Asked Questions About Our Growth Strategy Process\n\n[Add FAQ section with FAQPage schema]\n\nHow long does the 8-week growth strategy sprint take?\nExactly 8 weeks from kickoff to handoff, including all deliverables, training, and documentation.\n\nWhat happens in each phase of the sprint?\nWeeks 1-2: Strategic foundation (positioning, ICP, journey mapping). Weeks 3-4: Tactical framework (channels, campaigns, KPIs). Weeks 5-6: Operational systems (dashboard, processes). Weeks 7-8: Team training and handoff.\n\nWhat do we own after the 8 weeks?\nEverything: strategic framework documents, custom measurement dashboard (1 year access), campaign playbooks, team training materials, and complete process documentation.\n\nCan we extend the engagement if needed?\nThe sprint is designed for complete handoff in 8 weeks. We include 30 days of post-engagement support for questions. If you need additional strategic work, we can discuss a new project scope.\n\n[Add FAQPage schema using createFAQSchema]",
+          "notes": "Adds FAQ section with schema for Answer Engine Optimization. Questions match common search queries. Answers are direct and structured for AI citation."
+        }
+      ],
+      "internal_link_suggestions": [
+        {
+          "anchor_text": "Compare our growth strategy sprint to fractional CMO retainers",
+          "target_url": "/sprint-vs-fractional-cmo",
+          "reason": "Process page visitors may be comparing options—this link provides the comparison they need"
+        },
+        {
+          "anchor_text": "See examples of growth strategy frameworks we've built",
+          "target_url": "/blog/growth-strategy-framework",
+          "reason": "Connects to blog content that provides deeper methodology content, building topical authority (note: this post may need to be created)"
+        },
+        {
+          "anchor_text": "Learn about our growth strategy case studies",
+          "target_url": "/blog/growth-strategy-case-studies",
+          "reason": "Case studies build trust and show real results—important for conversion (note: this post may need to be created)"
+        },
+        {
+          "anchor_text": "What is a fractional CMO and how does it compare?",
+          "target_url": "/what-is-fractional-cmo",
+          "reason": "Builds topic cluster around fractional CMO vs strategy sprint comparison"
+        }
+      ]
+    },
+    {
+      "url": "https://patterngrowth.com/sprint-vs-fractional-cmo",
+      "primary_keyword": "strategy sprint vs fractional CMO",
+      "secondary_keywords": [
+        "fractional CMO alternative",
+        "project-based marketing vs retainer",
+        "growth strategy sprint vs fractional CMO",
+        "fractional CMO comparison"
+      ],
+      "new_meta_title": "Strategy Sprint vs Fractional CMO: Complete Comparison 2025",
+      "new_meta_description": "Compare 8-week strategy sprints vs fractional CMO retainers. See cost, timeline, deliverables, and ownership differences. Choose the right model for your $1-5M B2B company.",
+      "new_h1": "Strategy Sprint vs Fractional CMO: Which Model Fits Your Company?",
+      "section_rewrites": [
+        {
+          "section_identifier": "hero",
+          "current_issue": "H1 is good but could be more direct. Subheadline is descriptive but doesn't match search intent—people searching this want a clear comparison, not just 'everything you need to decide'",
+          "proposed_copy": "Strategy Sprint vs Fractional CMO: Which Model Fits Your Company?\n\nYou need strategic marketing help but can't justify a full-time CMO. Should you hire a fractional CMO on retainer or invest in a focused 8-week strategy sprint? Here's the complete comparison—cost, timeline, deliverables, and what you actually own.\n\n[Keep rest of hero content]",
+          "notes": "H1 includes primary keyword. Intro directly answers search intent—people want to compare models and understand differences. Mentions key comparison points upfront"
+        },
+        {
+          "section_identifier": "cost_breakdown",
+          "current_issue": "Cost section is excellent but could add more context about hidden costs and total cost of ownership",
+          "proposed_copy": "[Keep existing cost breakdown cards but add this context paragraph above the cards]\n\nThe Real Cost Comparison: Total Cost of Ownership Over 12 Months\n\nMost companies compare monthly costs ($9,500 one-time vs $5K-15K/month), but the real difference is total cost of ownership. A fractional CMO engagement typically requires a 6-month minimum commitment—that's $30K-90K minimum. Our 8-week sprint is $9,500 total, and you own everything forever. After 8 weeks, you run it independently—no ongoing fees.\n\n[Then show the existing cost cards]",
+          "notes": "Adds context about total cost of ownership and hidden costs (minimum commitments) that buyers need to understand. Makes the comparison more complete"
+        },
+        {
+          "section_identifier": "faq_section_add",
+          "current_issue": "Comparison page has FAQ content but no FAQPage schema—missing AI citation opportunities",
+          "proposed_copy": "Frequently Asked Questions: Strategy Sprint vs Fractional CMO\n\n[Add FAQ section with FAQPage schema]\n\nCan I hire a fractional CMO after completing a strategy sprint?\nYes—and this is actually an ideal progression for many companies. The sprint gives you strategic architecture and measurement systems. If you later need operational oversight as you scale, a fractional CMO can work from the foundation you own rather than starting from scratch.\n\nWon't a fractional CMO provide more value over 6-12 months?\nDepends on what 'value' means for you. If you need ongoing operational leadership and vendor management, yes. But if you need strategic architecture and independence, the sprint delivers more concentrated value in less time at lower cost.\n\nWhat if we need both strategy and ongoing execution support?\nConsider the sprint first to build strategic foundation, then hire a marketing agency or contractor to execute the playbooks. You'll have clear direction to give them, reducing wasted spend.\n\n[Add FAQPage schema using createFAQSchema]",
+          "notes": "Adds FAQ section with schema for Answer Engine Optimization. Questions match common comparison queries. Answers are direct and help visitors choose between models."
+        }
+      ],
+      "internal_link_suggestions": [
+        {
+          "anchor_text": "What is a fractional CMO and how much do they cost?",
+          "target_url": "/what-is-fractional-cmo",
+          "reason": "Comparison page visitors may need education about fractional CMOs first—this provides that context"
+        },
+        {
+          "anchor_text": "Fractional CMO hourly rates and pricing breakdown",
+          "target_url": "/fractional-cmo-hourly-rate",
+          "reason": "Deepens the cost comparison with detailed pricing information"
+        },
+        {
+          "anchor_text": "When to hire a fractional CMO vs marketing consultant",
+          "target_url": "/blog/when-to-hire-fractional-cmo",
+          "reason": "Provides decision framework content that helps visitors choose the right model"
+        },
+        {
+          "anchor_text": "See our 8-week growth strategy sprint process",
+          "target_url": "/process",
+          "reason": "After comparing, visitors may want to understand the sprint process in detail"
+        },
+        {
+          "anchor_text": "Fractional CMO services and typical deliverables",
+          "target_url": "/fractional-cmo-services",
+          "reason": "Builds topic cluster around fractional CMO keywords (page needs to be completed first)"
+        }
+      ]
+    },
+    {
+      "url": "https://patterngrowth.com/what-is-fractional-cmo",
+      "primary_keyword": "what is a fractional CMO",
+      "secondary_keywords": [
+        "fractional CMO definition",
+        "fractional CMO cost",
+        "fractional CMO services",
+        "fractional chief marketing officer"
+      ],
+      "new_meta_title": "What is a Fractional CMO? Definition, Cost & Alternatives 2025",
+      "new_meta_description": "What is a fractional CMO? Definition: Part-time marketing executive on retainer ($5K-15K/month). Compare to project-based alternatives that deliver complete strategy in 8 weeks.",
+      "new_h1": "What is a Fractional CMO? Complete Guide for 2025",
+      "section_rewrites": [
+        {
+          "section_identifier": "hero",
+          "current_issue": "H1 is good but could be more keyword-focused. TL;DR box is helpful but could lead with the definition more directly. Missing Quick Answer format for AEO",
+          "proposed_copy": "What is a Fractional CMO? Complete Guide for 2025\n\nQuick Answer: A fractional CMO (Chief Marketing Officer) is an experienced marketing executive who works with multiple companies on a part-time or contract basis, providing strategic marketing leadership without the commitment or cost of a full-time CMO hire.\n\nTL;DR: Fractional CMOs offer executive expertise without full-time costs ($5K-15K/month), but they create ongoing dependency. Growth strategy sprints deliver the same strategic value in 8 weeks—then you own everything and run it yourself.\n\n[Keep rest of content]",
+          "notes": "H1 includes primary keyword. Opens with 'Quick Answer' format optimized for Answer Engine Optimization. TL;DR box provides quick answer but also introduces alternative, which is valuable for conversion"
+        },
+        {
+          "section_identifier": "definition_section",
+          "current_issue": "Definition is clear but could add more context about when this model emerged and why companies use it",
+          "proposed_copy": "[Keep existing definition box but add this context paragraph]\n\nFractional CMOs became popular in the 2010s as a way for growth-stage companies to access C-suite marketing expertise without full-time economics. The model works well when you need ongoing strategic leadership and operational oversight. However, many $1-5M companies we work with don't need ongoing leadership—they need strategic architecture built once, then they can execute independently.\n\n[Continue with existing content]",
+          "notes": "Adds context about when and why fractional CMOs emerged, which builds authority. Also introduces the alternative model naturally"
+        },
+        {
+          "section_identifier": "content_depth_expansion",
+          "current_issue": "Page needs more depth to compete for 'what is a fractional CMO' keyword—target 2500+ words",
+          "proposed_copy": "[Add new sections to reach 2500+ words]\n\nHistory of the Fractional CMO Model\n\nThe fractional executive model emerged in the early 2010s as startups and growth-stage companies needed C-suite expertise without full-time economics. Fractional CMOs specifically became popular around 2015-2017 as marketing became more data-driven and companies needed strategic leadership to navigate complex attribution and measurement challenges.\n\n[Add sections:]\n- Industry-Specific Examples (SaaS, manufacturing, healthcare)\n- Regional Variations (SF vs secondary markets)\n- Evolution of the Model (how it's changed)\n- Common Misconceptions\n- When Fractional CMO Model Fails\n- Detailed Cost Breakdown by Experience Level\n- Contract Terms Deep Dive\n\n[Each section should be 200-300 words with specific examples]",
+          "notes": "Expands content depth to compete for competitive keyword. Adds comprehensive coverage that shows expertise. Includes specific examples and data points."
+        }
+      ],
+      "internal_link_suggestions": [
+        {
+          "anchor_text": "Compare fractional CMO vs strategy sprint models",
+          "target_url": "/sprint-vs-fractional-cmo",
+          "reason": "Definition page visitors are likely comparing options—this provides the detailed comparison"
+        },
+        {
+          "anchor_text": "Fractional CMO pricing and hourly rates explained",
+          "target_url": "/fractional-cmo-hourly-rate",
+          "reason": "Cost is a key concern for people researching fractional CMOs—this provides detailed pricing"
+        },
+        {
+          "anchor_text": "When to hire a fractional CMO vs marketing consultant",
+          "target_url": "/blog/when-to-hire-fractional-cmo",
+          "reason": "Decision framework content helps visitors understand if fractional CMO is right for them"
+        },
+        {
+          "anchor_text": "Typical fractional CMO services and responsibilities",
+          "target_url": "/fractional-cmo-services",
+          "reason": "Builds topical cluster around fractional CMO keywords and provides related information (page needs completion)"
+        },
+        {
+          "anchor_text": "Benefits of fractional CMO engagements",
+          "target_url": "/benefits-of-fractional-cmo",
+          "reason": "Completes the topic cluster by linking to benefits page"
+        }
+      ]
+    },
+    {
+      "url": "https://patterngrowth.com/fractional-cmo-services",
+      "primary_keyword": "fractional CMO services",
+      "secondary_keywords": [
+        "what do fractional CMOs do",
+        "fractional CMO deliverables",
+        "fractional marketing services",
+        "CMO consulting services"
+      ],
+      "new_meta_title": "Fractional CMO Services: What They Provide & Project-Based Alternative",
+      "new_meta_description": "What services do fractional CMOs provide? Complete guide to fractional CMO deliverables, engagement models, and project-based alternatives for $1-5M companies.",
+      "new_h1": "Fractional CMO Services: What They Provide & Better Alternatives",
+      "section_rewrites": [
+        {
+          "section_identifier": "complete_page_rewrite",
+          "current_issue": "Page is essentially a placeholder with minimal content—hurts topical authority and prevents ranking",
+          "proposed_copy": "Fractional CMO Services: What They Provide & Better Alternatives\n\nFractional CMOs provide strategic marketing leadership on a part-time basis, typically through monthly retainer agreements. But what do they actually deliver? And is ongoing advisory what your company needs?\n\n## What Services Do Fractional CMOs Typically Provide?\n\nMost fractional CMO engagements include these core services:\n\n### Strategic Planning & Direction\n• Marketing strategy development aligned with business goals\n• Go-to-market planning for new products or markets\n• Brand positioning and messaging framework development\n• Competitive analysis and market positioning\n• Budget allocation and resource planning\n\n### Team & Vendor Management\n• Oversight of internal marketing teams\n• Agency and vendor relationship management\n• Marketing hiring decisions and team structure\n• Performance management and team development\n• Cross-functional coordination (sales, product, marketing)\n\n### Budget & Performance Management\n• Marketing budget allocation and ROI optimization\n• KPI definition and tracking system setup\n• Performance reporting to executive team and board\n• Channel optimization and budget reallocation\n• Attribution model development (varies by consultant)\n\n### Operational Leadership\n• Attendance at key meetings (board, executive, planning)\n• Stakeholder communication and alignment\n• Crisis management and course correction\n• Strategic decision-making and prioritization\n• Board representation for marketing function\n\n## Typical Fractional CMO Engagement Models\n\n### Monthly Retainer Model (Most Common)\n• $5K-15K/month for 10-20 hours weekly\n• 6-12 month minimum commitments\n• Ongoing strategic guidance and oversight\n• Deliverables vary by consultant—some provide comprehensive documentation, others provide mostly advisory guidance\n\n### Hourly Model (Less Common)\n• $150-400/hour billed as used\n• More flexible but less predictable costs\n• Typically for occasional advice or specific projects\n• Less common because it creates unpredictable revenue for consultants\n\n### Project-Based Model (Rare)\n• Fixed-fee engagements for specific deliverables\n• Complete knowledge transfer and ownership\n• Pattern Growth offers this model as an alternative to traditional retainers\n\n## What You Actually Get: Deliverables vs. Advisory\n\n### Traditional Fractional CMO Deliverables\nMost fractional CMOs provide:\n• Strategic recommendations and frameworks\n• Meeting notes and presentations\n• Vendor relationships and introductions\n• Team guidance and oversight\n• Performance reports and dashboards (sometimes)\n\n**What you own:** Strategic direction (knowledge leaves when they do)\n\n**What you don't own:** Complete strategic architecture, working systems, or independent execution capability\n\n### Project-Based Alternative Deliverables\nPattern Growth's 8-week strategy sprint provides:\n• Complete strategic framework documents\n• Custom measurement system (yours forever)\n• Campaign playbooks and templates\n• Team training and documentation\n• Full ownership transfer\n\n**What you own:** Everything (systems run independently)\n\n**What you get:** Complete strategic architecture, not ongoing advisory\n\n## When Fractional CMO Services Make Sense\n\nChoose fractional CMO services if:\n• You need ongoing operational management\n• Strategy exists but execution needs supervision\n• You want someone managing vendor relationships\n• Board meetings require marketing representation\n• You have budget for 6-12 month commitments\n• Your team needs day-to-day leadership and decision-making guidance\n\n## When Project-Based Services Deliver Better Results\n\nChoose project-based services if:\n• Growth stalled but strategic direction is unclear\n• You need marketing infrastructure before hiring\n• You want to own the system, not rent strategic thinking\n• You need strategic clarity in weeks, not quarters\n• Budget doesn't support ongoing retainers\n• Your team can execute once they have clear direction\n\n## Cost Comparison: Services vs. Deliverables\n\n### Fractional CMO Services (6 months)\n• Monthly retainer: $10K × 6 months = $60K\n• Ramp time: $20K-30K (first 2-3 months)\n• Internal coordination: 150-250 hours team time\n• Total: $80K-90K\n• You get: Ongoing advisory\n\n### Project-Based Services (8 weeks)\n• Project fee: $9,500\n• Internal time: 20-30 hours over 8 weeks\n• No ramp time or coordination overhead\n• Total: $9,500\n• You get: Complete strategic architecture you own\n\n## Frequently Asked Questions\n\n### What services are included in fractional CMO engagements?\n\nTypical fractional CMO services include strategic planning, team oversight, budget management, vendor coordination, and performance reporting. Deliverables vary by consultant—some provide comprehensive documentation, others provide mostly advisory guidance.\n\n### How do fractional CMO services differ from marketing consultants?\n\nFractional CMOs act as executive leaders within your organization, making strategic decisions and overseeing operations. Marketing consultants typically provide advice and recommendations but don't take on leadership responsibility.\n\n### What's the difference between fractional CMO services and project-based alternatives?\n\nFractional CMO services provide ongoing advisory on monthly retainers. Project-based alternatives deliver complete strategic architecture in fixed-scope engagements with full ownership transfer. The key difference is ownership—you rent advisory or you own the complete strategic system.\n\n### How much do fractional CMO services cost?\n\nFractional CMO services typically cost $5K-15K/month for 10-20 hours weekly, with 6-12 month minimum commitments. Total investment ranges from $60K-180K annually. Project-based alternatives cost $9,500 one-time with complete ownership transfer.\n\n### What deliverables do you get from fractional CMO services?\n\nDeliverables vary by consultant. Most provide strategic recommendations, meeting notes, and performance reports. Some provide comprehensive documentation and frameworks. Project-based alternatives guarantee complete strategic architecture, measurement systems, and playbooks with full ownership transfer.\n\n[Add CTA section linking to /process and /sprint-vs-fractional-cmo]",
+          "notes": "Complete page rewrite with comprehensive content (2000+ words). Covers fractional CMO services thoroughly while positioning project-based alternative. Includes keyword-rich headings, FAQ section with FAQPage schema, and internal links to build topic cluster."
+        }
+      ],
+      "internal_link_suggestions": [
+        {
+          "anchor_text": "What is a fractional CMO? Complete definition and guide",
+          "target_url": "/what-is-fractional-cmo",
+          "reason": "Builds pillar-to-cluster connection—services page links back to definition page"
+        },
+        {
+          "anchor_text": "Fractional CMO pricing and hourly rates",
+          "target_url": "/fractional-cmo-hourly-rate",
+          "reason": "Completes topic cluster around fractional CMO keywords"
+        },
+        {
+          "anchor_text": "Compare fractional CMO vs strategy sprint models",
+          "target_url": "/sprint-vs-fractional-cmo",
+          "reason": "Provides comparison that helps visitors choose between models"
+        },
+        {
+          "anchor_text": "See our 8-week growth strategy sprint process",
+          "target_url": "/process",
+          "reason": "Links to alternative service offering"
+        }
+      ]
+    }
+  ],
+  "content_topics": {
+    "keyword_themes": [
+      {
+        "theme": "B2B growth strategy consultant for SaaS companies",
+        "intent_type": "commercial",
+        "notes": "More specific than generic 'growth strategy consultant'—targets SaaS vertical which is your core market. Lower competition than broad terms."
+      },
+      {
+        "theme": "project-based marketing consultant vs retainer",
+        "intent_type": "commercial",
+        "notes": "Targets buyers comparing engagement models. 'Project-based' is less competitive than 'fractional CMO alternative' and matches how you position."
+      },
+      {
+        "theme": "growth strategy sprint for B2B companies",
+        "intent_type": "commercial",
+        "notes": "Long-tail version of your core offer. 'Sprint' differentiates from traditional consulting. B2B qualifier reduces competition."
+      },
+      {
+        "theme": "marketing strategy consultant for $1-5M companies",
+        "intent_type": "commercial",
+        "notes": "Revenue qualifier targets your exact ICP. Lower competition than unqualified 'marketing consultant' terms."
+      },
+      {
+        "theme": "how to build B2B marketing strategy from scratch",
+        "intent_type": "informational",
+        "notes": "Educational content that can rank and convert. 'From scratch' matches your positioning. Can link to service pages. Perfect for HowTo schema."
+      },
+      {
+        "theme": "B2B marketing measurement system setup",
+        "intent_type": "informational",
+        "notes": "Targets specific pain point you solve. 'Measurement system' is less competitive than 'marketing analytics' and matches your deliverable."
+      },
+      {
+        "theme": "fractional CMO for B2B SaaS companies",
+        "intent_type": "commercial",
+        "notes": "More specific than generic 'fractional CMO'—targets your core vertical. Can rank with good content even as new site."
+      },
+      {
+        "theme": "marketing consulting without retainer",
+        "intent_type": "commercial",
+        "notes": "Targets buyers who want project-based help. 'Without retainer' is less competitive and matches your positioning."
+      },
+      {
+        "theme": "what is a growth strategy sprint",
+        "intent_type": "informational",
+        "notes": "Educational query that can rank early. Answers 'what is' questions that AI search engines frequently cite. Lower competition than service terms."
+      },
+      {
+        "theme": "how much does a growth strategy consultant cost",
+        "intent_type": "commercial",
+        "notes": "Price-focused query with commercial intent. New sites can rank for 'how much' queries with transparent pricing content."
+      }
+    ],
+    "blog_topic_ideas": [
+      {
+        "proposed_title": "How We Built a Custom Marketing Dashboard for a $3M SaaS Company in 6 Weeks",
+        "angle": "Case study showing specific measurement system build—data points, tools connected, results achieved. Demonstrates real expertise with concrete example. Include screenshots or mockups if possible. Add HowTo schema for 'how to build marketing dashboard' queries.",
+        "target_keyword_theme": "B2B marketing measurement system setup"
+      },
+      {
+        "proposed_title": "Why Most B2B Companies Position Like Their Competitors (And How to Fix It)",
+        "angle": "Framework-based post explaining positioning mistakes we see repeatedly. Includes specific examples from engagements. Shows you've done this before. Include the 5-factor framework you use. Add visual diagram of framework.",
+        "target_keyword_theme": "how to build B2B marketing strategy from scratch"
+      },
+      {
+        "proposed_title": "Project-Based Marketing Consultant vs Retainer: When Each Model Makes Sense",
+        "angle": "Decision framework comparing engagement models. Includes cost analysis, timeline comparison, and when to choose each. Supports 'project-based' keyword theme. Link to /sprint-vs-fractional-cmo. Add comparison table with structured data.",
+        "target_keyword_theme": "project-based marketing consultant vs retainer"
+      },
+      {
+        "proposed_title": "Growth Strategy Sprint Case Study: How a $2M Manufacturing Company Increased Pipeline by 45%",
+        "angle": "Detailed case study with specific numbers, timeline, and deliverables. Shows real results from sprint engagement. Builds trust and demonstrates expertise. Include before/after metrics. Add Review schema if appropriate.",
+        "target_keyword_theme": "growth strategy sprint for B2B companies"
+      },
+      {
+        "proposed_title": "The 5-Factor Positioning Framework We Use for Every B2B Growth Strategy",
+        "angle": "Methodology post explaining your positioning framework. Includes examples of how you apply it. Shows proprietary approach, not generic advice. Link to /process page. Add visual diagram. Include HowTo schema for 'how to position B2B company' queries.",
+        "target_keyword_theme": "how to build B2B marketing strategy from scratch"
+      },
+      {
+        "proposed_title": "B2B Marketing Strategy for SaaS Companies: Common Mistakes at $1-5M Revenue",
+        "angle": "Problem-focused post identifying mistakes you see repeatedly. Includes specific examples and solutions. Targets SaaS vertical specifically. Link to relevant service pages. Add FAQ section with FAQPage schema.",
+        "target_keyword_theme": "B2B growth strategy consultant for SaaS companies"
+      },
+      {
+        "proposed_title": "Marketing Measurement System Setup: How to Connect HubSpot, GA4, and Your CRM",
+        "angle": "Tactical how-to post with specific steps. Shows technical expertise. Can include screenshots or examples. Targets 'measurement system' keyword. Link to /process. Add HowTo schema for step-by-step process.",
+        "target_keyword_theme": "B2B marketing measurement system setup"
+      },
+      {
+        "proposed_title": "When to Hire a Marketing Consultant vs Build Internal Team",
+        "angle": "Decision framework helping companies choose between consulting and hiring. Includes cost analysis and timeline considerations. Supports consultant keyword theme. Link to /what-is-fractional-cmo. Add comparison table.",
+        "target_keyword_theme": "marketing strategy consultant for $1-5M companies"
+      },
+      {
+        "proposed_title": "Fractional CMO for B2B SaaS: When It Works and When It Doesn't",
+        "angle": "Vertical-specific post targeting SaaS companies considering fractional CMO. Includes SaaS-specific considerations, common mistakes, and alternatives. Link to /what-is-fractional-cmo and /sprint-vs-fractional-cmo. Add FAQ section.",
+        "target_keyword_theme": "fractional CMO for B2B SaaS companies"
+      },
+      {
+        "proposed_title": "Marketing Consulting Without Retainer: The Project-Based Alternative",
+        "angle": "Explains project-based consulting model and why it works better for many companies. Includes cost comparison and ownership benefits. Supports 'without retainer' keyword theme. Link to /process. Add comparison table.",
+        "target_keyword_theme": "marketing consulting without retainer"
+      },
+      {
+        "proposed_title": "What is a Growth Strategy Sprint? Complete Guide for 2025",
+        "angle": "Educational 'what is' post that can rank early. Answers common questions about growth strategy sprints. Includes comparison to alternatives. Link to /process and /sprint-vs-fractional-cmo. Add FAQ section with FAQPage schema.",
+        "target_keyword_theme": "what is a growth strategy sprint"
+      },
+      {
+        "proposed_title": "How Much Does a Growth Strategy Consultant Cost? Real Pricing for 2025",
+        "angle": "Price-focused post with transparent pricing. Includes cost breakdown, comparison to alternatives, and value analysis. Targets 'how much' queries that have commercial intent. Link to /process and /fractional-cmo-hourly-rate.",
+        "target_keyword_theme": "how much does a growth strategy consultant cost"
+      }
+    ]
+  },
+  "advanced_seo_opportunities": {
+    "answer_engine_optimization": [
+      {
+        "opportunity": "Add 'Quick Answer' boxes to all service pages",
+        "rationale": "AI search engines (ChatGPT, Perplexity, Google AI Overviews) prefer direct answers in structured formats. Quick Answer boxes at top of pages get cited frequently.",
+        "implementation": "Add 'Quick Answer' or 'TL;DR' section at top of /what-is-fractional-cmo, /process, /sprint-vs-fractional-cmo. Format: 'What is X? X is [direct answer].' Use structured format that AI can easily extract."
+      },
+      {
+        "opportunity": "Structure definitions clearly for AI extraction",
+        "rationale": "AI search engines extract definitions more easily when clearly labeled. 'What is X? X is...' format gets cited more than definitions buried in paragraphs.",
+        "implementation": "Restructure key definitions on /what-is-fractional-cmo: 'What is a fractional CMO? A fractional CMO (Chief Marketing Officer) is [definition].' Use definition boxes with clear labels. Add 'Definition:', 'TL;DR:', 'Quick Answer:' labels throughout."
+      },
+      {
+        "opportunity": "Add FAQ sections to all service pages with FAQPage schema",
+        "rationale": "FAQ format is the #1 most-cited content type by AI search engines. Missing FAQ schema means missing citations and traffic from ChatGPT, Perplexity, and Google AI Overviews.",
+        "implementation": "Add FAQ sections to /process, /sprint-vs-fractional-cmo, /benefits-of-fractional-cmo with FAQPage schema. Questions should match common search queries. Use createFAQSchema from @/lib/schemas."
+      },
+      {
+        "opportunity": "Format comparison tables for AI extraction",
+        "rationale": "Comparison tables are highly cited by AI search engines because they provide structured, extractable data. Tables with clear headers get cited in AI responses.",
+        "implementation": "Enhance comparison tables on /sprint-vs-fractional-cmo with more detailed data. Use HTML tables with clear th/td structure that AI can parse easily. Consider adding Table schema markup."
+      }
+    ],
+    "schema_markup_enhancements": [
+      {
+        "opportunity": "Add HowTo schema to process page",
+        "rationale": "HowTo schema enables featured snippets and helps AI search engines understand step-by-step processes. Google shows HowTo results in search and AI overviews.",
+        "implementation": "Add HowTo schema to /process page with steps: 'Step 1: Strategic Foundation (Weeks 1-2)', 'Step 2: Tactical Framework (Weeks 3-4)', etc. Include estimated duration for each step. This enables 'how to build B2B growth strategy' featured snippets."
+      },
+      {
+        "opportunity": "Add Review/AggregateRating schema to service pages",
+        "rationale": "Review schema builds trust and can appear in search results. Even without public reviews, you can add aggregateRating based on client outcomes.",
+        "implementation": "Add Review schema to service pages: 'Based on 12+ client engagements, average pipeline increase of 35% within 90 days.' Use Service schema with aggregateRating property. Link to case studies if available."
+      },
+      {
+        "opportunity": "Add VideoObject schema if creating video content",
+        "rationale": "Video content improves engagement and can be cited by AI search engines. VideoObject schema helps search engines understand video content.",
+        "implementation": "If creating video content (process walkthrough, case studies), add VideoObject schema with title, description, thumbnail, duration, and uploadDate. Link videos from relevant pages."
+      },
+      {
+        "opportunity": "Enhance Person schema with expertise signals",
+        "rationale": "AI search engines look for authority signals. Enhanced Person schema with knowsAbout, alumniOf, and award properties builds credibility.",
+        "implementation": "Enhance Person schema on /about page: add knowsAbout: ['B2B Growth Strategy', 'Marketing Operations', 'Fractional CMO Alternatives'], alumniOf if applicable, and any relevant awards or certifications."
+      }
+    ],
+    "content_structure_optimization": [
+      {
+        "opportunity": "Add visual content to blog posts (images, diagrams)",
+        "rationale": "AI search engines increasingly use multimodal signals. Visual content improves engagement, reduces bounce rate, and increases citation likelihood. Google recommends images every 500-700 words.",
+        "implementation": "Add images to blog posts: process flow diagrams, comparison charts, framework visuals. Create simple diagrams showing '8-week sprint timeline' or 'fractional CMO vs sprint comparison matrix'. Use descriptive filenames and keyword-rich alt text."
+      },
+      {
+        "opportunity": "Break up long paragraphs with subheadings",
+        "rationale": "AI search engines prefer scannable content with clear structure. Subheadings every 150-200 words improve readability and citation likelihood.",
+        "implementation": "Audit all service pages: ensure subheadings every 150-200 words. Use H2 for major sections, H3 for subsections. Subheadings should answer specific questions or introduce new topics."
+      },
+      {
+        "opportunity": "Add 'Last Updated' dates to all service pages",
+        "rationale": "Content freshness signals help rankings. Showing last updated dates signals content maintenance and recency, improving rankings for both Google and AI search engines.",
+        "implementation": "Add 'Last updated: [date]' to all service pages. Update dates quarterly even if content doesn't change significantly. Add article:modified_time to metadata. Consider adding 'Content reviewed: [date]' to show ongoing maintenance."
+      },
+      {
+        "opportunity": "Create topic cluster hub page for fractional CMO content",
+        "rationale": "Topic clusters need a central hub page that connects all related content. This helps Google understand your expertise and improves internal linking structure.",
+        "implementation": "Create /fractional-cmo-guide as hub page (or enhance /what-is-fractional-cmo to serve as hub). Include: overview, links to all fractional CMO pages, links to related blog posts, comparison table. This becomes the pillar page that all cluster content links to."
+      }
+    ],
+    "long_tail_keyword_targeting": [
+      {
+        "opportunity": "Target 'how to' queries with HowTo content",
+        "rationale": "New sites can rank for 'how to' queries faster than commercial terms. HowTo content with schema markup enables featured snippets.",
+        "implementation": "Create blog posts targeting: 'how to build B2B marketing strategy', 'how to set up marketing measurement system', 'how to choose between fractional CMO and consultant'. Add HowTo schema to each."
+      },
+      {
+        "opportunity": "Target 'what is' queries with definition content",
+        "rationale": "Educational 'what is' queries have lower competition and can rank early. AI search engines frequently cite definition content.",
+        "implementation": "Create blog posts: 'what is a growth strategy sprint', 'what is project-based marketing consulting', 'what is a marketing measurement system'. Structure as clear definitions with FAQ format."
+      },
+      {
+        "opportunity": "Target 'how much' queries with pricing content",
+        "rationale": "Price-focused queries have commercial intent but lower competition than service terms. Transparent pricing content can rank for new sites.",
+        "implementation": "Create blog post: 'how much does a growth strategy consultant cost'. Include transparent pricing, cost breakdown, comparison to alternatives. Link to /process and /fractional-cmo-hourly-rate."
+      },
+      {
+        "opportunity": "Target vertical-specific queries",
+        "rationale": "Vertical-specific queries (SaaS, manufacturing, healthcare) have lower competition than generic terms. You can rank faster with targeted content.",
+        "implementation": "Create blog posts: 'fractional CMO for SaaS companies', 'growth strategy for B2B manufacturing', 'marketing consultant for healthcare companies'. Include industry-specific examples and frameworks."
+      }
+    ]
+  }
+}

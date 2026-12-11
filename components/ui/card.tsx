@@ -3,10 +3,10 @@ import * as React from "react"
 import { cn } from "@/lib/utils"
 
 const cardVariantClasses: Record<"default" | "warm" | "outline" | "accent", string> = {
-  default: "border border-border bg-card text-card-foreground",
-  warm: "border border-primary/40 bg-tertiary text-tertiary-foreground",
-  outline: "border-2 border-primary bg-background text-foreground",
-  accent: "border border-primary bg-primary text-primary-foreground",
+  default: "border border-border bg-card text-card-foreground shadow-sm",
+  warm: "border border-primary/40 bg-tertiary text-tertiary-foreground shadow-sm",
+  outline: "border-2 border-primary bg-background text-foreground shadow-sm",
+  accent: "border border-primary bg-primary text-primary-foreground shadow-sm",
 }
 
 const Card = React.forwardRef<
